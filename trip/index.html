@@ -54,6 +54,18 @@ a{color:inherit}
 .pbtn.all{padding:8px 14px}
 .navlinks{margin-left:auto;display:flex;gap:14px;font-size:.85rem;font-weight:600;color:var(--ink2);white-space:nowrap}
 .navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}
+.people .wrap{scrollbar-width:none}.people .wrap::-webkit-scrollbar{display:none}
+.people #peoplebar{padding-bottom:3px}
+.people #partbar{padding-top:4px;gap:8px}
+.sbtn{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px 5px 6px;font:600 .8rem Inter,sans-serif;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.15s}
+.sbtn.all{padding-left:12px}
+.sbtn .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sc);color:#fff;font-size:.7rem}
+.sbtn .r{color:var(--ink3);font-weight:500}
+.sbtn.on{border-color:var(--sc);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 18%,transparent)}
+.hide{display:none!important}
+@media (max-width:1100px){.sbtn .r{display:none}}
+.partnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.partnav:empty{display:none}
 
 /* ---------- sections ---------- */
 section{padding:48px 0 8px}
@@ -64,6 +76,7 @@ section{padding:48px 0 8px}
 /* ---------- matrix ---------- */
 .matrix{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
 .matrix table{border-collapse:separate;border-spacing:0;min-width:1080px;width:100%}
+.matrix table.part{min-width:0;width:auto}
 .matrix th,.matrix td{padding:6px 4px;text-align:center;font-size:.72rem}
 .matrix thead th{font-weight:600;color:var(--ink2);position:sticky;top:0;background:#fff}
 .matrix thead th .d{display:block;font-size:.95rem;color:var(--ink);font-weight:700}
@@ -94,7 +107,7 @@ tr.dim{opacity:.28}
 .seg h3{font-size:1.45rem}
 .seg .who{color:var(--ink2);font-size:.9rem}
 .days{display:grid;gap:16px}
-.day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:118px 1fr;overflow:hidden;scroll-margin-top:72px;transition:opacity .2s}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:118px 1fr;overflow:hidden;scroll-margin-top:112px;transition:opacity .2s}
 .day.dim{opacity:.35}
 .day.today{box-shadow:0 0 0 3px var(--ink),var(--shadow)}
 .day .date{background:var(--sc);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:2px}
@@ -189,9 +202,12 @@ footer{padding:48px 0 60px;color:var(--ink3);font-size:.8rem}
   </div>
 </header>
 
-<nav class="people" aria-label="Filter by person">
+<nav class="people" aria-label="Filter by person and trip part">
   <div class="wrap" id="peoplebar">
     <span class="label">Show:</span>
+  </div>
+  <div class="wrap" id="partbar">
+    <span class="label">Part:</span>
   </div>
 </nav>
 
@@ -227,6 +243,7 @@ footer{padding:48px 0 60px;color:var(--ink3);font-size:.8rem}
       <button class="pill" id="jumpToday" style="border:0;cursor:pointer;display:none">Jump to today ↓</button>
     </div>
     <div id="days"></div>
+    <div class="partnav" id="partnav"></div>
   </section>
 
   <section id="guides">
@@ -449,12 +466,12 @@ const PLACES = {
    Days (from the planning sheet). where = night location per person.
    ============================================================ */
 const SEGMENTS = {
-  1:{name:'China & Melbourne', range:'Dec 17–24', who:'Shane & Sharon (Huiling at home in Shenyang)', color:'#475569'},
-  2:{name:'NZ: Queenstown → Tekapo → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea joins on Waiheke Dec 30', color:'#047857'},
-  3:{name:'NZ: Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone (Chelsea stays behind when the rest fly to Sydney Jan 2)', color:'#0369a1'},
-  4:{name:'Australia', range:'Jan 3–9', who:'Sharon & Huiling (Shane until Jan 4)', color:'#b45309'},
+  1:{name:'China & Melbourne', short:'China & Melbourne', range:'Dec 17–24', who:'Shane & Sharon (Huiling at home in Shenyang)', color:'#475569'},
+  2:{name:'NZ: Queenstown → Tekapo → Napier', short:'Queenstown → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea joins on Waiheke Dec 30', color:'#047857'},
+  3:{name:'NZ: Auckland & Rotorua', short:'Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone (Chelsea stays behind when the rest fly to Sydney Jan 2)', color:'#0369a1'},
+  4:{name:'Australia', short:'Australia', range:'Jan 3–9', who:'Sharon & Huiling (Shane until Jan 4)', color:'#b45309'},
 };
-const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'];
+const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'], ALL4 = ['shane','sharon','huiling','chelsea'];
 const DAYS = [
   {d:'2026-12-17', seg:1, type:'Remote work', title:'Fly to Asia', wx:null,
    where:{shane:{p:'air',label:'SJC → Seoul'}, sharon:{p:'air',label:'SJC → Seoul'}, huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
@@ -540,12 +557,12 @@ const DAYS = [
    acts:['11:00 AM – 1:00 PM|Wai Whakaora (The Restorative Journey)','1:00 PM – 2:30 PM|Drive to Hobbiton','3:00 PM – 5:30 PM|Hobbiton Movie Set tour 🧙'],
    booked:['Hobbiton tour'],
    tips:['New Year\'s Day public holiday: many cafés add a surcharge (often ~15%).']},
-  {d:'2027-01-02', seg:3, type:'Weekend', title:'Rafting, then Sydney', wx:'rot', stops:['kai','akl','syd'],
-   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,label:'Leaves the group in Auckland'}},
+  {d:'2027-01-02', seg:3, type:'Weekend', title:'Rafting, then Sydney', wx:'rot', stops:[{p:'kai',who:ALL4},{p:'akl',who:ALL4},'syd'],
+   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,label:'Rafting, then leaves the group in Auckland',with:true}},
    flights:[[SSH,'QF 116 · AKL 5:30 PM → SYD 7:05 PM']],
    car:'Return the Avis at Auckland Airport',
    stay:'Hyatt Regency Sydney (2 nights)',
-   acts:['9:45 AM – 12:00 PM|Kaituna River white-water rafting 🚣','1:00 PM – 4:00 PM|Drive to Auckland Airport & return the car (3 hrs)','5:30 PM|QF 116 to Sydney','9:30 PM – 11:00 PM|Late dinner at Bar Totti\'s'],
+   acts:['9:45 AM – 12:00 PM|Kaituna River white-water rafting, all four of you (Chelsea too) 🚣','1:00 PM – 4:00 PM|Drive to Auckland Airport & return the car (3 hrs)','5:30 PM|QF 116 to Sydney','9:30 PM – 11:00 PM|Late dinner at Bar Totti\'s'],
    booked:['Kaituna rafting',"Bar Totti's"],
    tips:['The Kaituna includes Tutea Falls, a 7 m drop. Bring a full change of clothes.','Tight day: rafting ends at noon, the drive is about 3 hrs, and QF 116 leaves 5:30 PM. Don\'t linger.']},
 
@@ -660,19 +677,27 @@ const todayStr = ymd(new Date());
     applyFilter();
   });
 })();
+const startPart = (q => SEGMENTS[q] ? q : 'all')(new URLSearchParams(location.search).get('part'));
+let part = 'all';
+(function partbar(){
+  const el = $('#partbar');
+  el.insertAdjacentHTML('beforeend', `<button class="sbtn all${startPart==='all'?' on':''}" data-s="all" style="--sc:#0f172a">All parts</button>` +
+    Object.entries(SEGMENTS).map(([n, S]) => `<button class="sbtn${startPart===n?' on':''}" data-s="${n}" style="--sc:${S.color}"><span class="n">${n}</span>${S.short}<span class="r">${S.range}</span></button>`).join(''));
+  el.addEventListener('click', e => { const b = e.target.closest('.sbtn'); if (b) setPart(b.dataset.s, true); });
+})();
 
 /* ============================================================
    Who's-where matrix
    ============================================================ */
 (function matrix(){
-  let h = '<thead><tr><th></th>' + DAYS.map(d => {
+  let h = '<thead><tr><th></th>' + DAYS.map((d, i) => {
     const dt = parseD(d.d);
-    return `<th class="${d.d===todayStr?'today':''}">${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span>${dt.getDate()===1||d===DAYS[0]?MONTHS[dt.getMonth()]:''}</th>`;
+    return `<th data-seg="${d.seg}" class="${d.d===todayStr?'today':''}">${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span>${dt.getDate()===1||i===0||DAYS[i-1].seg!==d.seg?MONTHS[dt.getMonth()]:''}</th>`;
   }).join('') + '</tr></thead><tbody>';
   PEOPLE.forEach(p => {
     h += `<tr data-p="${p.id}"><th><div>${avatar(p.id)}${p.name}</div></th>` + DAYS.map(d => {
       const w = W(d, p.id), c = cellInfo(w);
-      return `<td><a class="cell ${c.cls}${w.unsure?' unsure':''}" href="#day-${d.d}" title="${p.name}, ${d.d}: ${placeLabel(w)}">${c.txt}</a></td>`;
+      return `<td data-seg="${d.seg}"><a class="cell ${c.cls}${w.unsure?' unsure':''}" href="#day-${d.d}" title="${p.name}, ${d.d}: ${placeLabel(w)}">${c.txt}</a></td>`;
     }).join('') + '</tr>';
   });
   $('#matrix').innerHTML = h + '</tbody>';
@@ -688,12 +713,12 @@ const todayStr = ymd(new Date());
     if (d.seg !== seg) {
       if (seg) html += '</div>';
       seg = d.seg;
-      html += `<div class="seg" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days">`;
+      html += `<div class="seg" data-seg="${seg}" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days" data-seg="${seg}">`;
     }
     const dt = parseD(d.d);
     // group people by where
     const groups = {};
-    PEOPLE.forEach(p => { const w = W(d, p.id); if (!w.p || w.p === 'home') return;
+    PEOPLE.forEach(p => { const w = W(d, p.id); if ((!w.p && !w.with) || w.p === 'home') return;
       const k = placeLabel(w) + (w.unsure ? '?' : ''); (groups[k] = groups[k] || {ids:[], unsure:w.unsure}).ids.push(p.id); });
     const whereHtml = Object.entries(groups).map(([k, g]) =>
       `<span class="grp${g.unsure?' unsure':''}">${faces(g.ids)}${k.replace(/\?$/, '')}${g.unsure?' <span class="faint">(confirm)</span>':''}</span>`).join('');
@@ -705,7 +730,7 @@ const todayStr = ymd(new Date());
       d.stay && `<div class="box"><div class="k">🏨 Stay</div>${d.stay}</div>`,
       d.car && `<div class="box"><div class="k">🚗 Car</div>${d.car}</div>`,
     ].filter(Boolean).join('');
-    html += `<article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return w.p && w.p !== 'home'; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
+    html += `<article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return (w.p && w.p !== 'home') || w.with; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
       <div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${MONTHS[dt.getMonth()]} ${dt.getFullYear()}</span><span class="type">${d.type}</span></div>
       <div class="body">
         <div class="top"><div><h4>${d.title}</h4></div>
@@ -718,7 +743,7 @@ const todayStr = ymd(new Date());
       </div></article>`;
   });
   $('#days').innerHTML = html + '</div>';
-  $('#jumpToday').addEventListener('click', () => { const el = document.getElementById('day-' + todayStr); if (el) el.scrollIntoView(); });
+  $('#jumpToday').addEventListener('click', () => { showDay(todayStr); const el = document.getElementById('day-' + todayStr); if (el) el.scrollIntoView(); });
   const t = document.getElementById('day-' + todayStr); if (t) t.classList.add('today');
 })();
 
@@ -729,17 +754,17 @@ const todayStr = ymd(new Date());
   const order = ['she','sha','pek','mel','zqn','dsd','tek','chc','npe','akl','wai','rot','hob','syd','gc','gor','phi'];
   const html = order.map(id => {
     const pl = PLACES[id];
-    const dates = [], who = new Set();
+    const dates = [], who = new Set(), segs = new Set();
     DAYS.forEach(d => {
       (d.stops||[]).forEach(s => { const sp = typeof s === 'string' ? s : s.p; if (sp !== id) return;
-        dates.push(d.d);
+        dates.push(d.d); segs.add(d.seg);
         const ws = typeof s === 'string' ? PEOPLE.map(p => p.id).filter(pid => { const w = W(d,pid); return w.p && w.p!=='home' && w.p!=='air'; }) : s.who;
         ws.forEach(x => who.add(x)); });
     });
     const fmt = s => { const t = parseD(s); return `${MONTHS[t.getMonth()]} ${t.getDate()}`; };
     const when = dates.length ? (dates.length === 1 ? fmt(dates[0]) : `${fmt(dates[0])} – ${fmt(dates[dates.length-1])}`) : '';
     const list = (h, arr) => arr && arr.length ? `<h5>${h}</h5><ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
-    return `<div class="guide" data-who="${[...who].join(' ')}">
+    return `<div class="guide" data-who="${[...who].join(' ')}" data-seg="${[...segs].join(' ')}">
       <div class="gh"><div><h3>${pl.name}</h3><div class="when">${when}</div></div><div class="gfaces">${[...who].map(avatar).join('')}</div></div>
       <div class="clim"><span>${typical(pl)}</span>${pl.sunset?`<span>🌅 Sunset ${pl.sunset}</span>`:''}</div>
       <div class="muted" style="font-size:.85rem">${pl.note}</div>
@@ -799,11 +824,58 @@ function applyFilter(){
   document.querySelectorAll('#matrix tbody tr').forEach(tr => tr.classList.toggle('dim', active !== 'all' && tr.dataset.p !== active));
   document.querySelectorAll('.day, .guide').forEach(el => el.classList.toggle('dim', active !== 'all' && !el.dataset.who.split(' ').includes(active)));
   drawRoutes();
-  if (map && active !== 'all') {
-    const pts = ROUTES[active].map(id => [PLACES[id].lat, PLACES[id].lon]);
-    map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
-  } else if (map) zoom('all');
+  fitMap();
 }
+const stopWho = (d, s) => typeof s === 'string' ? PEOPLE.map(p => p.id).filter(pid => { const w = W(d,pid); return w.p && w.p!=='home' && w.p!=='air'; }) : s.who;
+function fitMap(){
+  if (!map) return;
+  if (part === 'all') {
+    Object.values(layers).forEach(m => m.setOpacity(1));
+    if (active !== 'all') map.fitBounds(L.latLngBounds(ROUTES[active].map(id => [PLACES[id].lat, PLACES[id].lon])), {padding:[30,30]});
+    else zoom('all');
+    return;
+  }
+  const inPart = new Set(), mine = new Set();
+  DAYS.filter(d => String(d.seg) === part).forEach(d => (d.stops||[]).forEach(s => {
+    const id = typeof s === 'string' ? s : s.p; inPart.add(id);
+    if (active === 'all' || stopWho(d, s).includes(active)) mine.add(id);
+  }));
+  Object.entries(layers).forEach(([id, m]) => m.setOpacity(inPart.has(id) ? 1 : .35));
+  const ids = [...(mine.size ? mine : inPart)].filter(id => layers[id]);
+  if (!ids.length) return zoom('all');
+  if (ids.length === 1) return map.setView([PLACES[ids[0]].lat, PLACES[ids[0]].lon], 9);
+  map.fitBounds(L.latLngBounds(ids.map(id => [PLACES[id].lat, PLACES[id].lon])), {padding:[30,30]});
+}
+
+/* ============================================================
+   Trip parts: show one part at a time
+   ============================================================ */
+function setPart(s, scroll){
+  part = SEGMENTS[s] ? String(s) : 'all';
+  const bar = $('#partbar');
+  bar.querySelectorAll('.sbtn').forEach(b => b.classList.toggle('on', b.dataset.s === part));
+  const on = bar.querySelector('.on');
+  if (on) bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left - 56;
+  document.querySelectorAll('[data-seg]').forEach(el => el.classList.toggle('hide', part !== 'all' && !el.dataset.seg.split(' ').includes(part)));
+  $('#matrix').classList.toggle('part', part !== 'all');
+  const nav = $('#partnav'), n = +part;
+  if (part === 'all') nav.innerHTML = '';
+  else {
+    const btn = (k, txt) => { const S = SEGMENTS[k]; return `<button class="sbtn${S?'':' all'}" data-go="${k}" style="--sc:${S ? S.color : '#0f172a'}">${txt}</button>`; };
+    nav.innerHTML = (SEGMENTS[n-1] ? btn(n-1, `← Part ${n-1}: ${SEGMENTS[n-1].short}`) : '<span></span>') +
+                    (SEGMENTS[n+1] ? btn(n+1, `Part ${n+1}: ${SEGMENTS[n+1].short} →`) : btn('all', 'See all parts'));
+  }
+  history.replaceState(null, '', part === 'all' ? location.pathname : `${location.pathname}?part=${part}`);
+  fitMap();
+  if (scroll) {
+    const top = $('#itinerary').getBoundingClientRect().top + window.scrollY - document.querySelector('.people').offsetHeight;
+    if (window.scrollY > top) window.scrollTo({top, behavior:'instant'});
+  }
+}
+function showDay(ds){ const d = DAYS.find(x => x.d === ds); if (d && part !== 'all' && String(d.seg) !== part) setPart(d.seg); }
+$('#partnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) setPart(b.dataset.go, true); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#day-"]'); if (a) showDay(a.getAttribute('href').slice(5)); });
+if (startPart !== 'all') setPart(startPart);
 
 /* ============================================================
    Live forecasts (Open-Meteo, up to ~16 days ahead)
