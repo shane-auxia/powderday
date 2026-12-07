@@ -24,7 +24,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 17px/1.47059 var(--font);letter-spacing:-.022em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-h1,h2,h3,h4,h5{font-weight:600;line-height:1.1;letter-spacing:-.015em}
+h1,h2,h3,h4,h5{font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+p,li,.tip,.lk-when{text-wrap:pretty}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font-family:var(--font);letter-spacing:inherit}
@@ -41,8 +42,9 @@ button{font-family:var(--font);letter-spacing:inherit}
 .hero::before{content:"";position:absolute;left:50%;bottom:-38%;width:150%;height:85%;transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(41,151,255,.20),rgba(48,209,88,.09) 55%,rgba(255,159,10,.05) 70%,transparent 80%)}
 .hero .wrap{position:relative}
-.hero .eyebrow{font-size:17px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
-.hero h1{font-size:clamp(48px,8.4vw,96px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:14px 0 20px}
+.hero .eyebrow{font-size:17px;font-weight:600;color:var(--ink3);letter-spacing:-.022em}
+.hero .eyebrow .nw{white-space:nowrap}
+.hero h1{font-size:clamp(48px,8.4vw,96px);line-height:1.05;letter-spacing:-.015em;font-weight:700;margin:14px 0 20px}
 .hero h1 .grad{background:linear-gradient(90deg,#64d2ff 0%,#30d158 48%,#ff9f0a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{font-size:clamp(19px,2.1vw,24px);line-height:1.33;letter-spacing:.009em;color:#a1a1a6;max-width:760px;margin:0 auto}
 .ctas{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:32px}
@@ -52,7 +54,7 @@ button{font-family:var(--font);letter-spacing:inherit}
 .status .now{display:flex;align-items:center;gap:8px;color:#f5f5f7}
 .status .now svg{width:26px;height:26px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;max-width:920px;margin:56px auto 0;padding-top:40px;border-top:1px solid #333336}
-.stat b{display:block;font-size:clamp(34px,4.2vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.05;color:#f5f5f7}
+.stat b{display:block;font-size:clamp(34px,4.2vw,48px);font-weight:600;letter-spacing:-.003em;line-height:1.05;color:#f5f5f7}
 .stat span{display:block;font-size:14px;line-height:1.35;color:var(--ink3);margin-top:8px}
 
 /* ---------- local nav (sticky) ---------- */
@@ -96,6 +98,9 @@ section{padding:96px 0 0}
 .matrix table.part{min-width:0;width:auto}
 .matrix th,.matrix td{padding:5px 3px;text-align:center;font-size:12px}
 .matrix thead th{font-weight:400;color:var(--ink3);background:#fff;padding-top:18px;padding-bottom:8px;line-height:1.3}
+.matrix thead th .m{display:block;font-size:11px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.matrix thead th .m.ps{visibility:hidden}
+.matrix table.part thead th .m.ps{visibility:visible}
 .matrix thead th .d{display:block;font-size:17px;font-weight:600;color:var(--ink);margin:2px auto;width:fit-content}
 .matrix thead th.today .d{color:#fff;background:var(--blue);border-radius:999px;padding:0 7px}
 .matrix tbody th{position:sticky;left:0;background:#fff;z-index:1;text-align:left;padding:5px 14px 5px 20px;min-width:144px}
@@ -138,13 +143,13 @@ tr.dim{opacity:.3}
 .day.today{box-shadow:0 0 0 2px var(--blue)}
 .day .date{padding:30px 0 30px 30px;display:flex;flex-direction:column;gap:2px}
 .day .date .dow{font-size:14px;font-weight:600;color:var(--sc)}
-.day .date .dn{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink);margin:4px 0 2px}
+.day .date .dn{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.005em;color:var(--ink);margin:4px 0 2px}
 .day .date .mo{font-size:14px;color:var(--ink2)}
 .day .date .type{margin-top:auto;font-size:12px;color:var(--ink2);background:var(--fill);border-radius:999px;padding:4px 10px;align-self:flex-start;white-space:nowrap}
 .day .body{padding:30px 30px 30px 6px;display:grid;gap:18px;min-width:0}
 .day .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
 .day h4{font-size:28px;line-height:1.14;letter-spacing:.004em}
-.wx{font-size:14px;font-weight:600;background:var(--fill);border-radius:12px;padding:8px 12px;text-align:right;letter-spacing:-.01em}
+.wx{font-size:14px;font-weight:600;background:var(--fill);border-radius:12px;padding:8px 12px;letter-spacing:-.016em}
 .wx .src{display:block;font-weight:400;font-size:12px;color:var(--ink3)}
 .where{display:flex;flex-wrap:wrap;gap:8px}
 .grp{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;font-weight:600;letter-spacing:-.01em}
@@ -180,6 +185,26 @@ tr.dim{opacity:.3}
 .guide h5{font-size:14px;color:var(--ink);margin-top:8px;letter-spacing:-.01em}
 .guide ul{padding-left:18px;font-size:15px;display:grid;gap:4px;color:var(--body2);letter-spacing:-.01em}
 
+/* ---------- lookbook ---------- */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.look{background:#fff;border-radius:var(--radius);padding:28px;display:grid;gap:16px;align-content:start;transition:opacity .25s}
+@supports (grid-template-rows:subgrid){.look{grid-row:span 5;grid-template-rows:subgrid;row-gap:16px}}
+.look.dim{opacity:.35}
+.lk-eyebrow{font-size:14px;font-weight:600;color:var(--sc);letter-spacing:-.016em}
+.look h3{font-size:24px;letter-spacing:.009em;margin:4px 0 2px}
+.lk-when{font-size:14px;color:var(--ink2);letter-spacing:-.016em}
+.lk-stage{display:flex;justify-content:center;gap:4px;border-radius:14px;padding:20px 8px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 9%,#fff),var(--fill))}
+.lk-stage figure{display:grid;justify-items:center;gap:4px;flex:1;min-width:0}
+.lk-stage svg{height:236px;width:auto;max-width:100%}
+.lk-stage figcaption{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+.lk-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk-temp{font-size:14px;font-weight:600;background:var(--fill);border-radius:999px;padding:5px 12px;letter-spacing:-.016em}
+.lk-faces{display:flex}
+.lk-faces svg{width:26px;height:26px;margin-left:-7px;border:2px solid #fff;border-radius:50%}
+.lk-pack{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.lk-pack li{font-size:13px;background:var(--fill);border-radius:999px;padding:4px 11px;letter-spacing:-.01em}
+.lk-tip{font-size:14px;line-height:1.43;color:var(--body2);letter-spacing:-.016em}
+
 /* ---------- good to know ---------- */
 .prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 .pcard{background:#fff;border-radius:var(--radius);padding:30px}
@@ -187,7 +212,7 @@ tr.dim{opacity:.3}
 .pcard ul{padding-left:18px;font-size:15px;display:grid;gap:6px;color:var(--body2);letter-spacing:-.01em}
 .pcard table{width:100%;border-collapse:collapse;font-size:14px}
 .pcard td{padding:8px 0;border-bottom:1px solid var(--hair)}
-.pcard td:last-child{text-align:right;font-weight:600}
+.pcard td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
 footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--ink2)}
 
 @media (max-width:1068px){
@@ -197,9 +222,14 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
   #partbar{justify-self:center;padding:4px 0 10px}
 }
 @media (max-width:734px){
+  #partbar{justify-self:stretch;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
+@media (max-width:734px){
   .hero{padding:72px 0 52px}
-  .hero h1{font-size:38px;letter-spacing:-.025em}
-  .hero .eyebrow{font-size:14px}
+  .hero h1{font-size:40px;letter-spacing:-.01em}
+  .hero .eyebrow{font-size:14px;letter-spacing:-.016em}
+  .hero .eyebrow .nw{display:block}
+  .hero .eyebrow .sep{display:none}
   .stats{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin-top:44px;padding-top:32px}
   section{padding-top:72px}
   .sh{margin-bottom:24px}
@@ -222,7 +252,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Dec 17, 2026 – Jan 9, 2027 · China · New Zealand · Australia</p>
+    <p class="eyebrow"><span class="nw">Dec 17, 2026 – Jan 9, 2027</span><span class="sep"> · </span><span class="nw">China · New Zealand · Australia</span></p>
     <h1>Winter up north,<br><span class="grad">summer down under.</span></h1>
     <p class="sub">Shenyang snow and Shanghai wedding lights, Christmas on a Queenstown gondola, New Year's Eve in geothermal Rotorua, then koalas, surf and penguins across Australia.</p>
     <div class="ctas"><a class="btn" href="#itinerary">See the plan</a><a class="lnk" href="#whos-where">Who's where ›</a></div>
@@ -234,7 +264,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
 <nav class="people" aria-label="Trip navigation and filters">
   <div class="wrap navgrid">
     <a class="title" href="#top">NZ &amp; Australia<span>2026–27</span></a>
-    <div class="navlinks"><a href="#whos-where">Who's where</a><a href="#map-section">Map</a><a href="#itinerary">Days</a><a href="#guides">Guide</a><a href="#practical">Good to know</a></div>
+    <div class="navlinks"><a href="#whos-where">Who's where</a><a href="#map-section">Map</a><a href="#itinerary">Days</a><a href="#guides">Guide</a><a href="#lookbook">Lookbook</a><a href="#practical">Good to know</a></div>
     <div id="peoplebar" role="group" aria-label="Show one person"></div>
     <div id="partbar" role="group" aria-label="Show one part of the trip"></div>
   </div>
@@ -247,7 +277,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
     </div>
     <div class="matrix"><table id="matrix"></table>
       <div class="legend">
-        <span><i style="background:var(--cn)"></i>China / Korea (winter)</span>
+        <span><i style="background:var(--cn)"></i>China (winter)</span>
         <span><i style="background:var(--nz)"></i>New Zealand</span>
         <span><i style="background:var(--au)"></i>Australia</span>
         <span><i style="background:var(--air)"></i>In the air</span>
@@ -282,6 +312,11 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
     <div class="guides" id="guideList"></div>
   </section>
 
+  <section id="lookbook">
+    <div class="sh"><div><h2>Lookbook</h2><p>One trip, two seasons. Outfit ideas and packing lists for each part, from Shenyang snow to Gold Coast sun.</p></div></div>
+    <div class="looks" id="lookList"></div>
+  </section>
+
   <section id="practical">
     <div class="sh"><div><h2>Good to know</h2><p>Rules change, so double-check entry requirements on the official sites before flying.</p></div></div>
     <div class="prac">
@@ -290,7 +325,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
         <ul>
           <li><b>New Zealand:</b> US passport holders need an <b>NZeTA</b> (plus the visitor levy), applied for in the NZeTA app before departure. Other passports, e.g. Chinese, usually need a visitor visa. Check <a href="https://www.immigration.govt.nz">immigration.govt.nz</a>.</li>
           <li><b>Australia:</b> US passports need an <b>ETA</b> through the AustralianETA app. Other passports may need a visitor visa. Check <a href="https://immi.homeaffairs.gov.au">homeaffairs.gov.au</a>.</li>
-          <li><b>China:</b> depends on passport. Coming from Korea and leaving for Australia may qualify for China's <b>240-hour visa-free transit</b>. Confirm with the airline or consulate before booking.</li>
+          <li><b>China:</b> depends on passport. Flying in via Seoul and out to Australia may qualify for China's <b>240-hour visa-free transit</b>. Confirm with the airline or consulate before booking.</li>
           <li>Passports should be valid for at least 6 months past the return date.</li>
         </ul>
       </div>
@@ -298,7 +333,6 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
         <h3>🕒 Time zones</h3>
         <table>
           <tr><td>California (PST)</td><td>UTC−8</td></tr>
-          <tr><td>Seoul (layover)</td><td>UTC+9 · +17 h</td></tr>
           <tr><td>Shenyang / Shanghai / Beijing</td><td>UTC+8 · +16 h</td></tr>
           <tr><td>New Zealand (summer time)</td><td>UTC+13 · +21 h</td></tr>
           <tr><td>Sydney & Melbourne (summer time)</td><td>UTC+11 · +19 h</td></tr>
@@ -425,7 +459,6 @@ function avatar(id){
    Places (typical weather = seasonal averages, °C)
    ============================================================ */
 const PLACES = {
-  icn:{name:'Seoul (Incheon)', code:'ICN', region:'kr', lat:37.46, lon:126.44, hi:3, lo:-5, icon:'🥶', note:'Layover only'},
   she:{name:'Shenyang', code:'SHE', region:'cn', lat:41.81, lon:123.43, hi:-4, lo:-15, icon:'❄️', note:'Bitterly cold, dry, windy', sunset:'~4:20 PM',
        todo:['Mukden Palace (Shenyang Imperial Palace), a UNESCO site','Zhongjie pedestrian street for snacks and shopping','Beiling Park and the Zhaoling tomb, beautiful in snow'],
        eat:['锅包肉 Guobaorou (crispy sweet-and-sour pork)','老边饺子 Laobian dumplings','东北烧烤 Dongbei barbecue'],
@@ -496,76 +529,76 @@ const PLACES = {
    ============================================================ */
 const SEGMENTS = {
   1:{name:'China & Melbourne', short:'China & Melbourne', range:'Dec 17–24', who:'Shane & Sharon (Huiling at home in Shenyang)', color:'#0071e3'},
-  2:{name:'NZ: Queenstown → Tekapo → Napier', short:'Queenstown → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea joins on Waiheke Dec 30', color:'#248a3d'},
+  2:{name:'NZ: Queenstown → Tekapo → Napier', short:'Queenstown → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea lands in Auckland Dec 27 and heads to Waiheke with Huiling Dec 29', color:'#248a3d'},
   3:{name:'NZ: Auckland & Rotorua', short:'Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone (Chelsea stays behind when the rest fly to Sydney Jan 2)', color:'#8944ab'},
   4:{name:'Australia', short:'Australia', range:'Jan 3–9', who:'Sharon & Huiling (Shane until Jan 4)', color:'#b64400'},
 };
 const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'], ALL4 = ['shane','sharon','huiling','chelsea'];
 const DAYS = [
   {d:'2026-12-17', seg:1, type:'Remote work', title:'Fly to Asia', wx:null,
-   where:{shane:{p:'air',label:'SJC → Seoul'}, sharon:{p:'air',label:'SJC → Seoul'}, huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   where:{shane:{p:'air',label:'Flying to Shenyang'}, sharon:{p:'air',label:'Flying to Shenyang'}, huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'AS 762 / AS 119 · SJC 6:15 AM → ICN 5:35 PM (+1)']],
    acts:['6:15 AM|Depart San Jose (SJC)','In transit|Remote work during layovers & transit (8 hrs)'],
    tips:['Long haul: download work files for offline use and keep a power bank handy.']},
-  {d:'2026-12-18', seg:1, type:'Out of office', title:'Seoul layover → Shenyang', wx:'she', stops:['icn','she'],
-   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+  {d:'2026-12-18', seg:1, type:'Out of office', title:'Arrive in Shenyang', wx:'she', stops:['she'],
+   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'CZ 672 · ICN 9:50 PM → SHE 10:50 PM']], stay:'Shenyang',
-   acts:['9:00 AM – 5:00 PM|Remote work during the Seoul layover (8 hrs)','5:35 PM|Arrive Seoul Incheon (ICN) · 4h 15m layover','10:50 PM|Arrive Shenyang (SHE)','11:30 PM|Late-night food & check-in'],
+   acts:['5:35 PM|Connect at Incheon (ICN), staying airside · 4h 15m','9:50 PM|CZ 672 to Shenyang','10:50 PM|Arrive Shenyang (SHE)','11:30 PM|Late-night food & check-in'],
    tips:['Shenyang nights drop to about −15 °C (5 °F). Keep the down jacket in your carry-on.']},
   {d:'2026-12-19', seg:1, type:'Weekend', title:'Shenyang with Huiling', wx:'she', stops:['she'],
-   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Shenyang',
+   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}}, stay:'Shenyang',
    acts:['10:00 AM – 6:00 PM|Family visit & activities with Huiling','6:30 PM – 8:30 PM|Welcome dinner in Shenyang']},
   {d:'2026-12-20', seg:1, type:'Weekend', title:"Shanghai: Cora's wedding", wx:'sha', stops:['sha'],
-   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'MU 5602 · SHE 9:15 AM → PVG 11:40 AM']], stay:'Shanghai',
    acts:['11:40 AM|Arrive Shanghai Pudong (PVG) & check in','1:00 PM – 4:30 PM|Rest & wedding prep','5:30 PM – 9:30 PM|Cora\'s wedding banquet & reception 💍']},
   {d:'2026-12-21', seg:1, type:'Remote work', title:'Shanghai', wx:'sha', stops:['sha'],
-   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Shanghai',
+   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}}, stay:'Shanghai',
    acts:['9:00 AM – 5:00 PM|Remote work','6:00 PM – 9:30 PM|Dinner & hangout with the YY family']},
   {d:'2026-12-22', seg:1, type:'Remote work', title:'Fly to Beijing', wx:'pek', stops:['pek'],
-   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'MU 5153 · SHA 9:30 AM → PEK 12:00 PM']], stay:'Beijing',
    acts:['9:30 AM|Fly Shanghai Hongqiao (SHA) → Beijing (PEK)','1:30 PM – 5:30 PM|Remote work & errands','6:00 PM – 8:30 PM|Family dinner in Beijing']},
   {d:'2026-12-23', seg:1, type:'Remote work', title:'Beijing', wx:'pek', stops:['pek'],
-   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Beijing (until the red-eye)',
+   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}}, stay:'Beijing (until the red-eye)',
    acts:['9:00 AM – 5:00 PM|Remote work','6:00 PM – 9:00 PM|Final packing & pre-flight rest'],
    tips:['Red-eye: CA 165 departs 1:15 AM, just after midnight tonight. Head to Beijing Capital (PEK) this evening.']},
   {d:'2026-12-24', seg:1, type:'Holiday', title:'Christmas Eve in Melbourne', wx:'mel', stops:['mel'],
-   where:{shane:'mel', sharon:'mel', huiling:{p:'she',label:'Shenyang → NZ'}, chelsea:{p:null,label:'Joins Dec 30'}},
+   where:{shane:'mel', sharon:'mel', huiling:{p:'she',label:'Shenyang → NZ'}, chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'CA 165 · PEK 1:15 AM → MEL 3:40 PM']], stay:'PARKROYAL Melbourne Airport (1 night)',
    acts:['3:40 PM|Arrive Melbourne Airport (MEL T2)','4:30 PM|Check in to PARKROYAL Melbourne Airport','6:00 PM – 8:30 PM|Dinner & an early night'],
    booked:['PARKROYAL Melbourne Airport'],
    tips:['The airport hotel sets up the 8:00 AM flight to Queenstown tomorrow. 🎄']},
 
   {d:'2026-12-25', seg:2, type:'Holiday', title:'Christmas in Queenstown', wx:'zqn', stops:['zqn'],
-   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}},
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'VA 143 · MEL 8:00 AM → ZQN 1:10 PM'],[['huiling'],'Shenyang → ZQN · arrives 12:40 PM']], stay:'Queenstown Airbnb (3 nights)',
    acts:['1:30 PM|Meet at the airport & taxi to town (30 min)','3:00 PM|Check in to the Queenstown Airbnb','5:15 PM – 7:30 PM|Skyline Gondola & Christmas dinner 🎄','7:30 PM – 8:30 PM|Skyline Luge rides'],
    booked:['Skyline Gondola & Christmas dinner'],
    tips:['Huiling lands 12:40 PM and Shane & Sharon 1:10 PM, so meet at arrivals.','Christmas Day: most NZ shops and supermarkets are closed. Grab breakfast supplies at the airport.']},
   {d:'2026-12-26', seg:2, type:'Weekend', title:'Doubtful Sound', wx:'dsd', stops:['dsd','zqn'],
-   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Queenstown Airbnb',
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Arrives Dec 27'}}, stay:'Queenstown Airbnb',
    acts:['7:30 AM – 7:30 PM|Doubtful Sound full-day wilderness cruise (12 hrs)'],
    booked:['Doubtful Sound cruise'],
    tips:['Fiordland is one of the wettest places in NZ: bring a rain jacket, warm layer and sandfly repellent.']},
-  {d:'2026-12-27', seg:2, type:'Weekend', title:'Nevis Swing & Shotover Jet', wx:'zqn', stops:['zqn'],
-   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Queenstown Airbnb',
+  {d:'2026-12-27', seg:2, type:'Weekend', title:'Nevis Swing & Shotover Jet', wx:'zqn', stops:['zqn',{p:'akl',who:['chelsea']}],
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:'akl',label:'Auckland (lands tonight)'}}, stay:'Queenstown Airbnb · Chelsea: Auckland',
    car:'Avis one-way ZQN → Christchurch: pick up Dec 27, 7:00 PM',
-   acts:['9:30 AM – 1:00 PM|Nevis Swing 🎢','Afternoon|Shotover Jet through the Shotover River canyons 🚤 (exact time on the booking)','Late afternoon|Queenstown Gardens & waterfront walk','7:00 PM – 7:45 PM|Pick up the Avis rental at ZQN Airport'],
+   acts:['9:30 AM – 1:00 PM|Nevis Swing 🎢','Afternoon|Shotover Jet through the Shotover River canyons 🚤 (exact time on the booking)','Late afternoon|Queenstown Gardens & waterfront walk','7:00 PM – 7:45 PM|Pick up the Avis rental at ZQN Airport','Night|Chelsea lands in Auckland ✈️'],
    booked:['Nevis Swing','Shotover Jet','Avis (ZQN → CHC)'],
    tips:['Shotover Jet leaves from Arthurs Point, about 10 min from town. Expect spray, so wear layers you don\'t mind getting damp.']},
-  {d:'2026-12-28', seg:2, type:'Out of office', title:'Golf, Lindis Pass & the stars', wx:'tek', stops:['zqn','tek'],
-   where:{shane:'tek', sharon:'tek', huiling:'tek', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Lake Tekapo Airbnb (1 night)',
+  {d:'2026-12-28', seg:2, type:'Out of office', title:'Golf, Lindis Pass & the stars', wx:'tek', stops:['zqn','tek',{p:'akl',who:['chelsea']}],
+   where:{shane:'tek', sharon:'tek', huiling:'tek', chelsea:'akl'}, stay:'Lake Tekapo Airbnb (1 night) · Chelsea: Auckland',
    acts:['8:00 AM – 12:30 PM|Golf at Jack\'s Point (18 holes) ⛳','1:30 PM – 5:00 PM|Scenic drive to Lake Tekapo via Lindis Pass (3.5 hrs)','10:30 PM – 11:45 PM|Tekapo stargazing (Chinese-language tour) ✨'],
    booked:["Jack's Point golf",'Stargazing'],
    tips:['Fuel up in Cromwell or Omarama: Lindis Pass is a long mountain stretch.','Stargazing starts after 10:30 PM and it gets cold, so bring the warmest layer.']},
   {d:'2026-12-29', seg:2, type:'Out of office', title:'Farm day, then the group splits', wx:'chc',
-   stops:['chc',{p:'npe',who:SS},{p:'akl',who:['huiling']}],
-   where:{shane:'npe', sharon:'npe', huiling:'akl', chelsea:{p:null,label:'Joins Dec 30'}},
+   stops:['chc',{p:'npe',who:SS},{p:'akl',who:['huiling','chelsea']},{p:'wai',who:['huiling','chelsea']}],
+   where:{shane:'npe', sharon:'npe', huiling:'wai', chelsea:'wai'},
    flights:[[SS,'NZ 5776 · CHC 6:40 PM → NPE 8:15 PM'],[['huiling'],'NZ 566 · CHC 6:10 PM → AKL 7:35 PM']],
    car:'Return the Avis in Christchurch by 5:30 PM · Shane & Sharon pick up Avis at Napier Airport',
-   stay:'Shane & Sharon: Swiss-Belhotel Napier (1 night)',
-   acts:['11:45 AM – 1:45 PM|Hay Station farm experience 🐑','2:00 PM – 5:00 PM|Scenic drive to Christchurch; return the car by 5:30 PM','6:10 PM|Huiling flies Christchurch → Auckland','6:40 PM|Shane & Sharon fly Christchurch → Napier','8:15 PM – 9:00 PM|Pick up the Avis at Napier Airport & check in'],
+   stay:'Shane & Sharon: Swiss-Belhotel Napier (1 night) · Huiling & Chelsea: Waiheke Island',
+   acts:['11:45 AM – 1:45 PM|Hay Station farm experience 🐑','2:00 PM – 5:00 PM|Scenic drive to Christchurch; return the car by 5:30 PM','6:10 PM|Huiling flies Christchurch → Auckland','6:40 PM|Shane & Sharon fly Christchurch → Napier','7:35 PM|Huiling lands in Auckland and meets Chelsea','8:15 PM – 9:00 PM|Shane & Sharon pick up the Avis at Napier Airport & check in','Evening|Huiling & Chelsea take the ferry to Waiheke Island ⛴️'],
    booked:['Hay Station','Air NZ flights','Avis Napier','Swiss-Belhotel Napier']},
   {d:'2026-12-30', seg:2, type:'Out of office', title:'Cape Kidnappers & Waiheke', wx:'akl',
    stops:[{p:'cap',who:SS},{p:'akl',who:SS},{p:'wai',who:['huiling','chelsea']}],
@@ -639,7 +672,7 @@ const ROUTES = {
   shane:  ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd'],
   sharon: ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel'],
   huiling:['she','zqn','dsd','zqn','tek','chc','akl','wai','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel','she'],
-  chelsea:['wai','akl','rot','hob','rot','kai','akl'],
+  chelsea:['akl','wai','akl','rot','hob','rot','kai','akl'],
 };
 
 /* ============================================================
@@ -661,7 +694,8 @@ function cellInfo(w){
 }
 const faces = ids => `<span class="faces">${ids.map(avatar).join('')}</span>`;
 const names = ids => ids.map(i => P[i].name).join(ids.length === 2 ? ' & ' : ', ').replace(/, ([^,]*)$/, ' & $1');
-const typical = pl => `${pl.icon} ${toF(pl.hi)}°/${toF(pl.lo)}°F · ${pl.hi}°/${pl.lo}°C`;
+const num = n => n < 0 ? '−' + Math.abs(n) : String(n);
+const typical = pl => `${pl.icon} ${num(toF(pl.hi))}°/${num(toF(pl.lo))}°F · ${num(pl.hi)}°/${num(pl.lo)}°C`;
 let active = 'all';
 const todayStr = ymd(new Date());
 
@@ -672,7 +706,7 @@ const todayStr = ymd(new Date());
   const flights = new Set(); DAYS.forEach(d => (d.flights||[]).forEach(f => flights.add(f[1])));
   const booked = DAYS.reduce((n, d) => n + (d.booked||[]).length, 0);
   const stops = new Set(); DAYS.forEach(d => (d.stops||[]).forEach(s => stops.add(typeof s === 'string' ? s : s.p)));
-  $('#stats').innerHTML = [[DAYS.length,'days'],[3,'countries + a Seoul layover'],[stops.size,'stops'],[flights.size,'flights'],[booked,'bookings confirmed']]
+  $('#stats').innerHTML = [[DAYS.length,'days'],[3,'countries'],[stops.size,'stops'],[flights.size,'flights'],[booked,'bookings confirmed']]
     .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   const first = parseD(DAYS[0].d), last = parseD(DAYS[DAYS.length-1].d), now = parseD(todayStr);
   const msDay = 86400000;
@@ -723,7 +757,7 @@ let part = 'all';
 (function matrix(){
   let h = '<thead><tr><th></th>' + DAYS.map((d, i) => {
     const dt = parseD(d.d);
-    return `<th data-seg="${d.seg}" class="${d.d===todayStr?'today':''}">${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span>${dt.getDate()===1||i===0||DAYS[i-1].seg!==d.seg?MONTHS[dt.getMonth()]:''}</th>`;
+    return `<th data-seg="${d.seg}" class="${d.d===todayStr?'today':''}">${dt.getDate()===1||i===0 ? `<span class="m">${MONTHS[dt.getMonth()]}</span>` : DAYS[i-1].seg!==d.seg ? `<span class="m ps">${MONTHS[dt.getMonth()]}</span>` : '<span class="m">&nbsp;</span>'}${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span></th>`;
   }).join('') + '</tr></thead><tbody>';
   PEOPLE.forEach(p => {
     h += `<tr data-p="${p.id}"><th><div>${avatar(p.id)}${p.name}</div></th>` + DAYS.map(d => {
@@ -756,10 +790,17 @@ let part = 'all';
     const wx = d.wx ? PLACES[d.wx] : null;
     const flights = (d.flights||[]).map(([who, txt, unsure]) =>
       `<div class="row">${faces(who)}<span>${txt}${unsure&&unsure.length?` <span class="faint">(${names(unsure)}: confirm)</span>`:''}</span></div>`).join('');
+    // "Shane & Sharon: Napier hotel · Chelsea: Auckland" -> one row per group, with faces
+    const byName = Object.fromEntries(PEOPLE.map(p => [p.name, p.id]));
+    const lines = txt => txt.split(' · ').map(part => {
+      const m = part.match(/^([A-Z][a-z]+(?: & [A-Z][a-z]+)*): (.+)$/);
+      const ids = m && m[1].split(' & ').map(n => byName[n]);
+      return ids && ids.every(Boolean) ? `<div class="row">${faces(ids)}<span>${m[2]}</span></div>` : `<div class="row"><span>${part}</span></div>`;
+    }).join('');
     const logistics = [
-      flights && `<div class="box"><div class="k">✈️ Flights</div>${flights}</div>`,
-      d.stay && `<div class="box"><div class="k">🏨 Stay</div>${d.stay}</div>`,
-      d.car && `<div class="box"><div class="k">🚗 Car</div>${d.car}</div>`,
+      flights && `<div class="box"><div class="k">Flights</div>${flights}</div>`,
+      d.stay && `<div class="box"><div class="k">Stay</div>${lines(d.stay)}</div>`,
+      d.car && `<div class="box"><div class="k">Car</div>${lines(d.car)}</div>`,
     ].filter(Boolean).join('');
     html += `<article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return (w.p && w.p !== 'home') || w.with; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
       <div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${MONTHS[dt.getMonth()]} ${dt.getFullYear()}</span><span class="type">${d.type}</span></div>
@@ -806,6 +847,194 @@ let part = 'all';
 })();
 
 /* ============================================================
+   Lookbook: flat fashion illustrations (drawn in code)
+   ============================================================ */
+let figSeq = 0;
+function figure(o){
+  const u = 'fg' + (figSeq++), F = o.g === 'f';
+  const skin = o.skin || '#f0c9a8', hair = o.hair || '#2a211d', dk = c => shade(c, -.18);
+  const S = F ? 24 : 30, sx = F ? 58 : 52, len = F ? 112 : 118, aw = F ? 11 : 13;
+  const lx = F ? 72 : 71.5, rx = F ? 88 : 88.5;
+  const out = [];
+  let defs = '';
+  if (o.pattern) defs += `<pattern id="${u}p" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${o.pattern.bg}"/><circle cx="2.2" cy="2.2" r="1.5" fill="${o.pattern.a}"/><circle cx="6.7" cy="6.7" r="1.3" fill="${o.pattern.b}"/></pattern>`;
+  const dressFill = o.pattern ? `url(#${u}p)` : (o.dress && o.dress.c);
+  out.push(`<ellipse cx="80" cy="333" rx="38" ry="5" fill="rgba(0,0,0,.07)"/>`);
+  // hair (back)
+  const hs = o.hairStyle || (F ? 'long' : 'short');
+  if (hs === 'long') out.push(`<path d="M63 42 Q61 20 80 21 Q99 20 97 42 L100 94 Q80 101 60 94 Z" fill="${hair}"/>`);
+  if (hs === 'updo') out.push(`<circle cx="80" cy="21" r="9" fill="${hair}"/>`);
+  if (hs === 'pony') out.push(`<path d="M91 27 Q107 33 103 62 Q101 76 97 84 Q99 62 89 43 Z" fill="${hair}"/>`);
+  // legs
+  out.push(`<path d="${F ? 'M60 160 L79 160 L77 322 L67 322 Z M81 160 L100 160 L93 322 L83 322 Z' : 'M57 160 L79 160 L78 322 L65 322 Z M81 160 L103 160 L95 322 L82 322 Z'}" fill="${skin}"/>`);
+  // bottoms
+  const b = o.bottom;
+  if (b) {
+    const P = {
+      pants: F ? 'M58 150 L102 150 L95 319 L83 319 L80 188 L77 319 L65 319 Z' : 'M55 150 L105 150 L97 319 L82 319 L80 190 L78 319 L63 319 Z',
+      wide:  'M58 150 L102 150 L107 319 L82 319 L80 192 L78 319 L53 319 Z',
+      shorts: F ? 'M58 150 L102 150 L104 210 L83 210 L80 180 L77 210 L56 210 Z' : 'M55 150 L105 150 L107 232 L83 232 L80 186 L77 232 L53 232 Z',
+    };
+    if (P[b.type]) out.push(`<path d="${P[b.type]}" fill="${b.c}"/>`);
+  }
+  // shoes
+  const shoe = (x, t, c) => {
+    if (t === 'boots') return `<rect x="${x-8.5}" y="290" width="17" height="38" rx="4" fill="${c}"/><rect x="${x-9}" y="325" width="18" height="5" rx="2" fill="${dk(c)}"/>`;
+    if (t === 'heels') return `<path d="M${x-6} 327 L${x-5} 319 L${x+5} 319 L${x+7} 327 Z" fill="${c}"/><rect x="${x+3.5}" y="326" width="2.2" height="6" fill="${dk(c)}"/>`;
+    if (t === 'wedges') return `<path d="M${x-7} 318 L${x+7} 318 L${x+8} 331 L${x-7} 331 Z" fill="${c}"/><path d="M${x-6} 321 H${x+6}" stroke="${dk(c)}" stroke-width="2"/>`;
+    if (t === 'sandals') return `<rect x="${x-6}" y="317" width="12" height="11" rx="4" fill="${skin}"/><path d="M${x-6} 320.5 H${x+6} M${x-6} 325 H${x+6}" stroke="${c}" stroke-width="2.2"/><rect x="${x-7}" y="327.5" width="14" height="3" rx="1.5" fill="${dk(c)}"/>`;
+    if (t === 'loafers') return `<rect x="${x-8}" y="318" width="16" height="11" rx="5" fill="${c}"/>`;
+    return `<rect x="${x-9}" y="317" width="18" height="12" rx="5.5" fill="${c}"/><rect x="${x-9}" y="326" width="18" height="3.5" rx="1.7" fill="${c === '#ffffff' || c === '#f5f5f7' ? '#d2d2d7' : '#f5f5f7'}"/>`;
+  };
+  if (o.shoes) out.push(shoe(lx, o.shoes.type, o.shoes.c) + shoe(rx, o.shoes.type, o.shoes.c));
+  // neck
+  out.push(`<rect x="75" y="50" width="10" height="20" fill="${skin}"/>`);
+  // top or dress bodice
+  const tucked = o.top && o.top.tucked;
+  const torso = F ? (tucked ? 'M56 72 Q80 64 104 72 L100 112 Q97 126 97 136 L99 152 L61 152 L63 136 Q63 126 60 112 Z' : 'M56 72 Q80 64 104 72 L100 112 Q97 126 97 136 L104 166 L56 166 L63 136 Q63 126 60 112 Z')
+                  : (tucked ? 'M50 72 Q80 64 110 72 L107 140 L105 154 L55 154 L53 140 Z' : 'M50 72 Q80 64 110 72 L107 140 L104 166 L56 166 L53 140 Z');
+  const topC = o.dress ? dressFill : o.top.c;
+  out.push(`<path d="${torso}" fill="${topC}"/>`);
+  const neck = o.dress ? o.dress.neck : o.top.neck;
+  if (o.dress) out.push(`<path d="M62 132 L98 132 L${98 + o.dress.fl} ${o.dress.len} Q80 ${o.dress.len + 4} ${62 - o.dress.fl} ${o.dress.len} Z" fill="${dressFill}"/>`);
+  if (b && b.type === 'skirt') out.push(`<path d="M62 132 L98 132 L${98 + b.fl} ${b.len} Q80 ${b.len + 3} ${62 - b.fl} ${b.len} Z" fill="${b.c}"/>`);
+  if (neck === 'v') out.push(`<path d="M73.5 67 L86.5 67 L80 82 Z" fill="${skin}"/>`);
+  if (neck === 'turtle') out.push(`<rect x="72" y="55" width="16" height="17" rx="5" fill="${topC}"/>`);
+  if (neck === 'polo' || neck === 'shirt') {
+    const cc = neck === 'shirt' ? shade(o.top.c, -.06) : dk(o.top.c);
+    out.push(`<path d="M71 65 L80 75 L73 80 Z M89 65 L80 75 L87 80 Z" fill="${cc}"/>`);
+    out.push(neck === 'polo' ? `<path d="M80 75 V92" stroke="${dk(o.top.c)}" stroke-width="1.2"/><circle cx="80" cy="81" r="1.1" fill="${dk(o.top.c)}"/><circle cx="80" cy="88" r="1.1" fill="${dk(o.top.c)}"/>`
+                             : `<path d="M80 75 V${tucked ? 152 : 164}" stroke="${shade(o.top.c, -.1)}" stroke-width="1"/>`);
+  }
+  if (o.tie) out.push(`<path d="M78 70 L82 70 L83 74 L81.6 106 L80 111 L78.4 106 L77 74 Z" fill="${o.tie}"/>`);
+  if (o.belt) out.push(F ? `<rect x="62" y="130" width="36" height="4" fill="${o.belt}"/>` : `<rect x="55" y="149" width="50" height="5" fill="${o.belt}"/>`);
+  // coat
+  const c = o.coat;
+  if (c) {
+    const Y = {hip:176, mid:214, knee:250, long:286}[c.len], H = S + ({hip:2, mid:5, knee:8, long:10}[c.len]);
+    const closed = `M${80-S-3} 73 Q80 63 ${80+S+3} 73 L${80+H} ${Y} Q80 ${Y+4} ${80-H} ${Y} Z`;
+    const open = `M${80-S-3} 73 Q${80-S/2} 66 74 66 L${71} ${Y} L${80-H} ${Y} Z M${80+S+3} 73 Q${80+S/2} 66 86 66 L${89} ${Y} L${80+H} ${Y} Z`;
+    const shape = c.open ? open : closed;
+    defs += `<clipPath id="${u}c"><path d="${shape}"/></clipPath>`;
+    out.push(`<path d="${shape}" fill="${c.c}"/>`);
+    if (c.puffer) { let q = ''; for (let y = 92; y < Y - 4; y += 19) q += `M40 ${y} H120 `; out.push(`<path d="${q}" stroke="${dk(c.c)}" stroke-width="1.4" clip-path="url(#${u}c)"/>`); }
+    if (!c.open) out.push(`<path d="M80 68 V${Y}" stroke="${dk(c.c)}" stroke-width="1.4"/>`);
+    if (c.open) out.push(`<path d="M74 66 L66 75 L73 100 Z M86 66 L94 75 L87 100 Z" fill="${dk(c.c)}" opacity=".55"/>`);
+    if (c.belt) out.push(`<rect x="${80-S-1}" y="136" width="${2*S+2}" height="5" fill="${dk(c.c)}" clip-path="url(#${u}c)"/><rect x="76" y="134.5" width="8" height="8" rx="1" fill="none" stroke="${shade(c.c,-.35)}" stroke-width="1.4"/>`);
+  }
+  // arms
+  const sleeveC = c ? c.c : (o.dress ? dressFill : o.top.c);
+  const sleeve = c ? 'long' : (o.dress ? o.dress.sleeve : o.top.sleeve);
+  const sl = {long: len - 4, short: 36, cap: 18, none: 0}[sleeve] || 0;
+  [[sx, 9], [160 - sx, -9]].forEach(([x, a]) => {
+    let g = `<rect x="${-aw/2}" y="-4" width="${aw}" height="${len}" rx="${aw/2}" fill="${skin}"/>`;
+    if (sl) g += `<rect x="${-aw/2 - .5}" y="-5" width="${aw + 1}" height="${sl}" rx="${aw/2}" fill="${sleeveC}"/>`;
+    if (c && c.puffer) for (let y = 18; y < len - 10; y += 19) g += `<path d="M${-aw/2} ${y} H${aw/2}" stroke="${dk(c.c)}" stroke-width="1.3"/>`;
+    g += `<circle cx="0" cy="${len + 1}" r="6" fill="${o.gloves || skin}"/>`;
+    out.push(`<g transform="translate(${x} 74) rotate(${a})">${g}</g>`);
+  });
+  // scarf
+  if (o.scarf) out.push(`<rect x="66" y="58" width="28" height="13" rx="6.5" fill="${o.scarf}"/><rect x="69" y="64" width="11" height="56" rx="4" fill="${o.scarf}" transform="rotate(5 74 64)"/><path d="M71 112 H81" stroke="${dk(o.scarf)}" stroke-width="2" transform="rotate(5 74 64)"/>`);
+  // head + hair (front)
+  out.push(`<circle cx="80" cy="40" r="15.5" fill="${skin}"/>`);
+  out.push(`<path d="${hs === 'short' ? 'M63.5 39 Q62 23 80 23 Q98 23 96.5 39 Q95 30 88 29.5 Q80 31.5 71 29.5 Q65 31 63.5 39 Z'
+                    : hs === 'long' ? 'M64 41 Q65 24 80 24 Q95 24 96 41 Q93 31 85 29 Q76 35 64 41 Z'
+                    : 'M64 40 Q65 24 80 24 Q95 24 96 40 Q89 30 80 30 Q71 30 64 40 Z'}" fill="${hair}"/>`);
+  // hats
+  const h = o.hat;
+  if (h) {
+    const hc = h.c, hd = dk(hc);
+    out.push({
+      beanie: `<path d="M63 38 Q62 17 80 17 Q98 17 97 38 Z" fill="${hc}"/><rect x="62" y="31" width="36" height="9" rx="3" fill="${hd}"/><circle cx="80" cy="16" r="5.5" fill="${hd}"/>`,
+      sun: `<path d="M66 31 Q67 14 80 14 Q93 14 94 31 Z" fill="${hc}"/><rect x="66" y="25" width="28" height="5" fill="${hd}"/><ellipse cx="80" cy="31" rx="31" ry="6" fill="${hc}"/>`,
+      panama: `<path d="M68 29 Q69 15 80 15 Q91 15 92 29 Z" fill="${hc}"/><rect x="68" y="23.5" width="24" height="5" fill="${hd}"/><ellipse cx="80" cy="29" rx="22" ry="4.5" fill="${hc}"/>`,
+      cap: `<path d="M63 37 Q63 18 80 18 Q97 18 97 37 Z" fill="${hc}"/><ellipse cx="80" cy="37" rx="19" ry="4.5" fill="${hd}"/><circle cx="80" cy="18.5" r="2" fill="${hd}"/>`,
+      visor: `<rect x="63" y="29" width="34" height="6" rx="3" fill="${hc}"/><ellipse cx="80" cy="35.5" rx="18" ry="4.5" fill="${hd}"/>`,
+    }[h.type]);
+  }
+  if (o.glasses) out.push(`<rect x="69" y="36" width="9.5" height="6" rx="3" fill="#1d1d1f"/><rect x="81.5" y="36" width="9.5" height="6" rx="3" fill="#1d1d1f"/><path d="M78.5 38.5 H81.5" stroke="#1d1d1f" stroke-width="1.2"/>`);
+  // bags
+  const bg = o.bag;
+  if (bg) {
+    const s9 = Math.sin(9 * Math.PI / 180), c9 = Math.cos(9 * Math.PI / 180);
+    const hx = 160 - sx + len * s9, hy = 74 + len * c9, lhx = sx - len * s9;
+    if (bg.type === 'crossbody') out.push(`<path d="M${80 + S - 5} 73 L66 150" stroke="${dk(bg.c)}" stroke-width="2"/><rect x="53" y="146" width="22" height="17" rx="4" fill="${bg.c}"/>`);
+    if (bg.type === 'tote') out.push(`<path d="M${hx - 7} ${hy + 6} Q${hx} ${hy - 6} ${hx + 7} ${hy + 6}" stroke="${dk(bg.c)}" stroke-width="2" fill="none"/><rect x="${hx - 12}" y="${hy + 5}" width="24" height="28" rx="3" fill="${bg.c}"/>`);
+    if (bg.type === 'clutch') out.push(`<rect x="${lhx - 10}" y="${hy - 4}" width="20" height="11" rx="2.5" fill="${bg.c}"/>`);
+  }
+  return `<svg viewBox="0 0 160 340" role="img" aria-label="${o.alt || 'Outfit illustration'}">${defs ? `<defs>${defs}</defs>` : ''}${out.join('')}</svg>`;
+}
+
+const LOOKS = [
+  {seg:'1', who:['shane','sharon','huiling'], places:['she','pek'], title:'Northern China winter', when:'Dec 18–23 · Shenyang & Beijing',
+   figs:[['Her', {g:'f', top:{c:'#efe6da', sleeve:'long', neck:'turtle'}, bottom:{type:'pants', c:'#2c2c2e'}, coat:{c:'#2b2d31', len:'long', puffer:true}, scarf:'#c9a27e', hat:{type:'beanie', c:'#ece6dc'}, gloves:'#3a3a3c', shoes:{type:'boots', c:'#6b5040'}, alt:'Long black puffer, cream beanie, camel scarf, snow boots'}],
+         ['Him', {g:'m', top:{c:'#7d8a96', sleeve:'long', neck:'turtle'}, bottom:{type:'pants', c:'#2f3d52'}, coat:{c:'#1f3a5f', len:'mid', puffer:true}, scarf:'#8e8e93', hat:{type:'beanie', c:'#3a3a3c'}, gloves:'#2c2c2e', shoes:{type:'boots', c:'#5a4332'}, alt:'Navy puffer, gray scarf, dark jeans, boots'}]],
+   pack:['Long down parka','Thermal base layers','Beanie, scarf & touchscreen gloves','Insulated boots with grip','Lip balm & hand cream'],
+   tip:'Buildings are heated hard, so wear layers you can peel off indoors. Sidewalks get icy: grippy soles matter more than looks.'},
+  {seg:'1', who:['shane','sharon'], places:['sha'], title:"Cora's wedding banquet", when:'Sun, Dec 20 · Shanghai',
+   figs:[['Her', {g:'f', hairStyle:'updo', dress:{c:'#1f6f5c', sleeve:'long', len:262, fl:12, neck:'v'}, shoes:{type:'heels', c:'#c9a46a'}, bag:{type:'clutch', c:'#d4b06a'}, alt:'Emerald long-sleeve midi dress, gold heels and clutch'}],
+         ['Him', {g:'m', top:{c:'#ffffff', sleeve:'long', neck:'shirt'}, tie:'#7a1f3d', bottom:{type:'pants', c:'#1e2a44'}, coat:{c:'#1e2a44', len:'hip', open:true}, shoes:{type:'loafers', c:'#3b2a20'}, alt:'Navy suit, white shirt, burgundy tie, brown loafers'}]],
+   pack:['Midi dress or suit','Warm coat for outside (about 11°C)','Dress shoes','Red envelope (hongbao) gift'],
+   tip:"Skip white (the bride's color) and all-black. Red is lucky but can compete with the bride, so jewel tones like emerald, navy or burgundy are the safe bet."},
+  {seg:'1 2 3 4', who:['shane','sharon','huiling','chelsea'], places:[], title:'Travel days', when:'All 16 flights',
+   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#ffffff', sleeve:'long'}, coat:{c:'#d9cfc2', len:'mid', open:true}, bottom:{type:'pants', c:'#6e6e73'}, shoes:{type:'sneakers', c:'#f5f5f7'}, bag:{type:'tote', c:'#a2845e'}, alt:'Oatmeal long cardigan, gray joggers, white sneakers, tote'}],
+         ['Him', {g:'m', top:{c:'#5e6b7a', sleeve:'long'}, bottom:{type:'pants', c:'#2c2c2e'}, shoes:{type:'sneakers', c:'#f5f5f7'}, hat:{type:'cap', c:'#1d1d1f'}, bag:{type:'crossbody', c:'#1d1d1f'}, alt:'Slate sweatshirt, black joggers, cap, crossbody bag'}]],
+   pack:['Soft layers for cold cabins','Compression socks','Slip-on sneakers','Neck pillow & eye mask','Refillable water bottle'],
+   tip:'You go from −15°C Shenyang to summer in Queenstown, so keep a warm layer in your carry-on and wear shoes that come off easily at security.'},
+  {seg:'2', who:['shane','sharon','huiling'], places:['zqn','dsd','tek'], title:'Queenstown, Fiordland & Tekapo', when:'Dec 25–28 · incl. Doubtful Sound',
+   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#f5f5f7', sleeve:'long'}, coat:{c:'#e4573d', len:'hip'}, bottom:{type:'pants', c:'#2c2c2e'}, shoes:{type:'sneakers', c:'#8e8e93'}, hat:{type:'cap', c:'#2c2c2e'}, glasses:true, alt:'Coral rain shell, black leggings, trail shoes, cap'}],
+         ['Him', {g:'m', top:{c:'#d8d2c6', sleeve:'long'}, coat:{c:'#2f6f4f', len:'hip'}, bottom:{type:'pants', c:'#6b6255'}, shoes:{type:'sneakers', c:'#6b4f3a'}, glasses:true, alt:'Forest-green rain shell, khaki hiking pants, trail shoes'}]],
+   pack:['Waterproof rain shell','Fleece or light down','Quick-dry pants','Trail shoes','Sunglasses & SPF 50','Insect repellent (sandflies)'],
+   tip:'It is summer, but Fiordland rains most days and Tekapo drops to about 6°C after dark. Bring the China puffer for stargazing.'},
+  {seg:'2', who:['shane','sharon'], places:['zqn','npe'], title:'On the golf course', when:"Dec 28 Jack's Point · Dec 30 Cape Kidnappers",
+   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#ffffff', sleeve:'short', neck:'polo'}, bottom:{type:'skirt', c:'#1f2a44', len:212, fl:5}, hat:{type:'visor', c:'#ffffff'}, shoes:{type:'sneakers', c:'#ffffff'}, glasses:true, alt:'White polo, navy skort, white visor, golf shoes'}],
+         ['Him', {g:'m', top:{c:'#6fa0d8', sleeve:'short', neck:'polo', tucked:true}, belt:'#5a4332', bottom:{type:'pants', c:'#cbbd9f'}, hat:{type:'cap', c:'#1f2a44'}, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Light-blue polo, stone chinos, brown belt, navy cap'}]],
+   pack:['Collared polo','Tailored shorts, skort or trousers','Soft-spike golf shoes','Cap or visor','Sunscreen'],
+   tip:'NZ clubs usually expect collared shirts and tailored shorts or trousers, with no denim. Check each club’s dress code before you go.'},
+  {seg:'2', who:['huiling','chelsea'], places:['wai'], title:'Waiheke vineyard wedding', when:'Dec 29–30 · Huiling & Chelsea',
+   figs:[['Option A', {g:'f', dress:{c:'#f3b7c3', sleeve:'cap', len:258, fl:14, neck:'v'}, pattern:{bg:'#f3b7c3', a:'#ffffff', b:'#e98aa0'}, hat:{type:'sun', c:'#e6d3ad'}, shoes:{type:'wedges', c:'#c79f7a'}, bag:{type:'clutch', c:'#e6d3ad'}, alt:'Blush floral midi dress, straw sun hat, wedges'}],
+         ['Option B', {g:'f', hairStyle:'updo', top:{c:'#bcd6f0', sleeve:'none', neck:'v', tucked:true}, bottom:{type:'wide', c:'#e4d6c1'}, shoes:{type:'sandals', c:'#b98a5e'}, glasses:true, bag:{type:'clutch', c:'#b98a5e'}, alt:'Powder-blue top, sand wide-leg trousers, flat sandals'}]],
+   pack:['Floral midi or dressy separates','Block heels or wedges','Light wrap for the evening','Sun hat & SPF','Wedding gift'],
+   tip:'Vineyards mean grass and gravel, so skip stilettos. Avoid white, and bring a wrap for the breezy ferry and evening.'},
+  {seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot','hob'], title:"Rotorua New Year's & Hobbiton", when:'Dec 31–Jan 1',
+   figs:[['Her', {g:'f', top:{c:'#ffffff', sleeve:'short'}, coat:{c:'#b9a888', len:'hip', open:true}, bottom:{type:'pants', c:'#3d5a80'}, shoes:{type:'sneakers', c:'#ffffff'}, bag:{type:'crossbody', c:'#a2845e'}, alt:'Khaki utility jacket, white tee, jeans, sneakers'}],
+         ['Him', {g:'m', top:{c:'#ece6da', sleeve:'short'}, coat:{c:'#2c3e50', len:'hip', open:true}, bottom:{type:'pants', c:'#8a7f6d'}, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Navy bomber, cream tee, chinos, sneakers'}]],
+   pack:['Light jacket for the Redwoods at night','Comfortable walking shoes','Jeans or chinos','Something sparkly for New Year ✨'],
+   tip:"Leave silver jewelry at the hotel: Rotorua's geothermal air tarnishes it. Nights drop to about 12°C."},
+  {seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot'], title:'White-water rafting', when:'Sat, Jan 2 · Kaituna River',
+   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#1f8a8a', sleeve:'long'}, bottom:{type:'shorts', c:'#1d1d1f'}, shoes:{type:'sandals', c:'#2c2c2e'}, alt:'Teal rash guard, black quick-dry shorts, sport sandals'}],
+         ['Him', {g:'m', top:{c:'#2c2c2e', sleeve:'short'}, bottom:{type:'shorts', c:'#e07b39'}, shoes:{type:'sandals', c:'#2c2c2e'}, alt:'Black rash guard, orange board shorts, sport sandals'}]],
+   pack:['Swimwear to wear underneath','Quick-dry shorts or rash guard','Shoes that strap on','Full change of clothes & towel','Dry bag for phones'],
+   tip:"Operators usually supply wetsuits, helmets and life jackets. Skip cotton and anything you'd mind losing over the 7 m Tutea Falls."},
+  {seg:'4', who:['shane','sharon','huiling'], places:['syd','gc'], title:'Sydney & Gold Coast summer', when:'Jan 3–5',
+   figs:[['Her', {g:'f', dress:{c:'#f2c14e', sleeve:'none', len:236, fl:10, neck:'v'}, hat:{type:'sun', c:'#e6d3ad'}, glasses:true, shoes:{type:'sandals', c:'#b98a5e'}, bag:{type:'tote', c:'#e6d3ad'}, alt:'Yellow sundress, straw hat, sunglasses, sandals, tote'}],
+         ['Him', {g:'m', top:{c:'#dbe8f4', sleeve:'short', neck:'shirt'}, bottom:{type:'shorts', c:'#cbbd9f'}, hat:{type:'panama', c:'#e6d3ad'}, glasses:true, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Sky-blue linen shirt, stone shorts, panama hat, white sneakers'}]],
+   pack:['Linen & breathable cotton','Swimwear & rash guard','Wide-brim hat','Sunglasses & SPF 50+','One smart-casual outfit for dinners'],
+   tip:'January UV is extreme, so reapply sunscreen every 2 hours. Beachwear is fine at the beach, but restaurants like Rick Shores expect smart casual.'},
+  {seg:'4', who:['sharon','huiling'], places:['mel','gor','phi'], title:'Melbourne, coast & penguins', when:'Jan 6–8 · Sharon & Huiling',
+   figs:[['Daytime', {g:'f', top:{c:'#ffffff', sleeve:'long'}, coat:{c:'#c8a978', len:'knee', belt:true}, bottom:{type:'pants', c:'#2f3e55'}, shoes:{type:'sneakers', c:'#ffffff'}, bag:{type:'crossbody', c:'#1d1d1f'}, alt:'Belted trench, dark jeans, white sneakers'}],
+         ['Penguin Parade night', {g:'f', hairStyle:'pony', top:{c:'#efe6da', sleeve:'long'}, coat:{c:'#2b2d31', len:'hip', puffer:true}, bottom:{type:'pants', c:'#2f3e55'}, hat:{type:'beanie', c:'#c9a27e'}, scarf:'#ece6dc', shoes:{type:'sneakers', c:'#8e8e93'}, alt:'Short black puffer, camel beanie, cream scarf, jeans'}]],
+   pack:['Trench or light jacket','Jeans + layers','Puffer & beanie for the penguins','Comfortable shoes for lookouts'],
+   tip:'Melbourne can do "four seasons in one day", and the Phillip Island beach stands get cold and windy after sunset.'},
+];
+
+(function lookbook(){
+  const deg = n => (n < 0 ? '−' + Math.abs(n) : n) + '°';
+  $('#lookList').innerHTML = LOOKS.map(L => {
+    const segs = L.seg.split(' '), S = segs.length === 1 ? SEGMENTS[segs[0]] : null;
+    const pl = L.places.map(id => PLACES[id]).filter(p => p && p.hi !== undefined);
+    const temp = pl.length ? (() => { const lo = Math.min(...pl.map(p => p.lo)), hi = Math.max(...pl.map(p => p.hi)); return `${deg(lo)} to ${deg(hi)}C · ${deg(toF(lo))} to ${deg(toF(hi))}F`; })() : 'Cabins run cool';
+    return `<article class="look" data-seg="${L.seg}" data-who="${L.who.join(' ')}" style="--sc:${S ? S.color : '#1d1d1f'}">
+      <div><div class="lk-eyebrow">${S ? `Part ${segs[0]} · ${S.short}` : 'Every part'}</div><h3>${L.title}</h3><div class="lk-when">${L.when}</div></div>
+      <div class="lk-stage">${L.figs.map(([label, o]) => `<figure>${figure(o)}<figcaption>${label}</figcaption></figure>`).join('')}</div>
+      <div class="lk-meta"><span class="lk-temp">${temp}</span><span class="lk-faces">${L.who.map(avatar).join('')}</span></div>
+      <ul class="lk-pack">${L.pack.map(x => `<li>${x}</li>`).join('')}</ul>
+      <p class="lk-tip">${L.tip}</p>
+    </article>`;
+  }).join('');
+})();
+
+/* ============================================================
    Map
    ============================================================ */
 let map, layers = {}, routeLayer;
@@ -843,7 +1072,7 @@ function drawRoutes(){
 }
 function zoom(z){
   if (!map) return;
-  const sets = {cn:['she','sha','pek','icn'], nz:['zqn','dsd','tek','chc','npe','akl','wai','rot','hob'], au:['syd','gc','mel','gor','phi']};
+  const sets = {cn:['she','sha','pek'], nz:['zqn','dsd','tek','chc','npe','akl','wai','rot','hob'], au:['syd','gc','mel','gor','phi']};
   const ids = z === 'all' ? Object.keys(layers) : sets[z].filter(id => layers[id]);
   map.fitBounds(L.latLngBounds(ids.map(id => [PLACES[id].lat, PLACES[id].lon])), {padding:[30,30]});
 }
@@ -853,7 +1082,7 @@ function zoom(z){
    ============================================================ */
 function applyFilter(){
   document.querySelectorAll('#matrix tbody tr').forEach(tr => tr.classList.toggle('dim', active !== 'all' && tr.dataset.p !== active));
-  document.querySelectorAll('.day, .guide').forEach(el => el.classList.toggle('dim', active !== 'all' && !el.dataset.who.split(' ').includes(active)));
+  document.querySelectorAll('.day, .guide, .look').forEach(el => el.classList.toggle('dim', active !== 'all' && !el.dataset.who.split(' ').includes(active)));
   drawRoutes();
   fitMap();
 }
@@ -931,7 +1160,7 @@ if (startPart !== 'all') setPart(startPart);
         const hi = Math.round(dd.temperature_2m_max[i]), lo = Math.round(dd.temperature_2m_min[i]);
         const rain = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
         const el = document.getElementById('wx-' + ds); if (!el) return;
-        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${toF(hi)}°/${toF(lo)}°F · ${hi}°/${lo}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
+        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${num(toF(hi))}°/${num(toF(lo))}°F · ${num(hi)}°/${num(lo)}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
       });
     } catch (e) { /* keep typical values */ }
   }));
