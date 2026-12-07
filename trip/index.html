@@ -137,7 +137,6 @@ tr.dim{opacity:.3}
 .seg .num{display:block;font-size:17px;font-weight:600;color:var(--sc);letter-spacing:-.01em}
 .seg h3{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:0;margin:4px 0 8px}
 .seg .who{display:block;font-size:17px;color:var(--ink2)}
-.days{display:grid;gap:20px}
 .day{background:#fff;border-radius:var(--radius);display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;scroll-margin-top:120px;transition:opacity .25s,box-shadow .25s}
 .day.dim,.guide.dim{opacity:.35}
 .day.today{box-shadow:0 0 0 2px var(--blue)}
@@ -185,25 +184,42 @@ tr.dim{opacity:.3}
 .guide h5{font-size:14px;color:var(--ink);margin-top:8px;letter-spacing:-.01em}
 .guide ul{padding-left:18px;font-size:15px;display:grid;gap:4px;color:var(--body2);letter-spacing:-.01em}
 
-/* ---------- lookbook ---------- */
-.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.look{background:#fff;border-radius:var(--radius);padding:28px;display:grid;gap:16px;align-content:start;transition:opacity .25s}
-@supports (grid-template-rows:subgrid){.look{grid-row:span 5;grid-template-rows:subgrid;row-gap:16px}}
+/* ---------- lookbook, beside the days ---------- */
+.days{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.daycol{display:grid;gap:20px;min-width:0}
+.lookrail{align-self:stretch}
+.lookrail .stack{position:sticky;top:calc(var(--navh,110px) + 20px);display:grid}
+.lookrail .look{grid-area:1/1;transition:opacity .35s,visibility .35s}
+.lookrail .look:not(.on){opacity:0;visibility:hidden}
+.look.inline{display:none}
+.look{background:#fff;border-radius:var(--radius);padding:14px;display:grid;gap:14px;align-content:start;transition:opacity .25s}
 .look.dim{opacity:.35}
-.lk-eyebrow{font-size:14px;font-weight:600;color:var(--sc);letter-spacing:-.016em}
-.look h3{font-size:24px;letter-spacing:.009em;margin:4px 0 2px}
-.lk-when{font-size:14px;color:var(--ink2);letter-spacing:-.016em}
-.lk-stage{display:flex;justify-content:center;gap:4px;border-radius:14px;padding:20px 8px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 9%,#fff),var(--fill))}
-.lk-stage figure{display:grid;justify-items:center;gap:4px;flex:1;min-width:0}
-.lk-stage svg{height:236px;width:auto;max-width:100%}
-.lk-stage figcaption{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+.lk-stage{position:relative;margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--sc) 9%,var(--fill))}
+.lk-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.lk-stage figcaption{position:absolute;inset:auto 0 0 0;padding:56px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.lk-eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.look h3{font-size:21px;line-height:1.14;letter-spacing:.004em;margin:3px 0 2px;color:#fff;text-wrap:balance}
+.lk-when{display:block;font-size:13px;color:rgba(255,255,255,.85);letter-spacing:-.01em}
+.lk-body{display:grid;gap:12px;padding:0 4px 4px;align-content:start}
 .lk-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.lk-temp{font-size:14px;font-weight:600;background:var(--fill);border-radius:999px;padding:5px 12px;letter-spacing:-.016em}
+.lk-temp{font-size:13px;font-weight:600;background:var(--fill);border-radius:999px;padding:5px 12px;letter-spacing:-.01em}
 .lk-faces{display:flex}
 .lk-faces svg{width:26px;height:26px;margin-left:-7px;border:2px solid #fff;border-radius:50%}
 .lk-pack{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.lk-pack li{font-size:13px;background:var(--fill);border-radius:999px;padding:4px 11px;letter-spacing:-.01em}
-.lk-tip{font-size:14px;line-height:1.43;color:var(--body2);letter-spacing:-.016em}
+.lk-pack li{font-size:12px;background:var(--fill);border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.lk-tip{font-size:13px;line-height:1.45;color:var(--body2);letter-spacing:-.01em}
+.lk-credit{font-size:11px;color:var(--ink3)}
+.lk-credit a{color:inherit}
+@media (max-width:1068px){
+  .days{grid-template-columns:minmax(0,1fr)}
+  .lookrail{display:none}
+  .look.inline{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;padding:16px}
+  .look.inline .lk-body{padding:6px 6px 6px 0}
+}
+@media (max-width:734px){
+  .look.inline{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}
+  .look.inline .lk-body{padding:0 6px 8px}
+}
 
 /* ---------- good to know ---------- */
 .prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
@@ -264,7 +280,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
 <nav class="people" aria-label="Trip navigation and filters">
   <div class="wrap navgrid">
     <a class="title" href="#top">NZ &amp; Australia<span>2026–27</span></a>
-    <div class="navlinks"><a href="#whos-where">Who's where</a><a href="#map-section">Map</a><a href="#itinerary">Days</a><a href="#guides">Guide</a><a href="#lookbook">Lookbook</a><a href="#practical">Good to know</a></div>
+    <div class="navlinks"><a href="#whos-where">Who's where</a><a href="#map-section">Map</a><a href="#itinerary">Days</a><a href="#guides">Guide</a><a href="#practical">Good to know</a></div>
     <div id="peoplebar" role="group" aria-label="Show one person"></div>
     <div id="partbar" role="group" aria-label="Show one part of the trip"></div>
   </div>
@@ -298,7 +314,7 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
 
   <section id="itinerary">
     <div class="sh">
-      <div><h2>Day by day</h2><p>Times are local. Weather shows a live forecast once a day is within about two weeks; before that, it's the typical range for the season.</p></div>
+      <div><h2>Day by day</h2><p>Times are local. Weather shows a live forecast once a day is within about two weeks; before that, it's the typical range for the season. Outfit ideas sit alongside each stretch of the trip.</p></div>
       <button class="btn sm" id="jumpToday" style="display:none">Jump to today</button>
     </div>
     <div id="days"></div>
@@ -310,11 +326,6 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
       <div><h2>Local guide</h2><p>Typical weather, what to do and what to eat in each stop, beyond what's already booked.</p></div>
     </div>
     <div class="guides" id="guideList"></div>
-  </section>
-
-  <section id="lookbook">
-    <div class="sh"><div><h2>Lookbook</h2><p>One trip, two seasons. Outfit ideas and packing lists for each part, from Shenyang snow to Gold Coast sun.</p></div></div>
-    <div class="looks" id="lookList"></div>
   </section>
 
   <section id="practical">
@@ -544,7 +555,7 @@ const DAYS = [
    where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}},
    flights:[[SS,'CZ 672 · ICN 9:50 PM → SHE 10:50 PM']], stay:'Shenyang',
    acts:['5:35 PM|Connect at Incheon (ICN), staying airside · 4h 15m','9:50 PM|CZ 672 to Shenyang','10:50 PM|Arrive Shenyang (SHE)','11:30 PM|Late-night food & check-in'],
-   tips:['Shenyang nights drop to about −15 °C (5 °F). Keep the down jacket in your carry-on.']},
+   tips:['Shenyang nights drop to about −15 °C. Keep the down jacket in your carry-on.']},
   {d:'2026-12-19', seg:1, type:'Weekend', title:'Shenyang with Huiling', wx:'she', stops:['she'],
    where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Arrives Dec 27'}}, stay:'Shenyang',
    acts:['10:00 AM – 6:00 PM|Family visit & activities with Huiling','6:30 PM – 8:30 PM|Welcome dinner in Shenyang']},
@@ -679,7 +690,6 @@ const ROUTES = {
    Helpers
    ============================================================ */
 const $ = s => document.querySelector(s);
-const toF = c => Math.round(c * 9 / 5 + 32);
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function parseD(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
@@ -695,7 +705,7 @@ function cellInfo(w){
 const faces = ids => `<span class="faces">${ids.map(avatar).join('')}</span>`;
 const names = ids => ids.map(i => P[i].name).join(ids.length === 2 ? ' & ' : ', ').replace(/, ([^,]*)$/, ' & $1');
 const num = n => n < 0 ? '−' + Math.abs(n) : String(n);
-const typical = pl => `${pl.icon} ${num(toF(pl.hi))}°/${num(toF(pl.lo))}°F · ${num(pl.hi)}°/${num(pl.lo)}°C`;
+const typical = pl => `${pl.icon} ${num(pl.hi)}°/${num(pl.lo)}°C`;
 let active = 'all';
 const todayStr = ymd(new Date());
 
@@ -769,17 +779,93 @@ let part = 'all';
 })();
 
 /* ============================================================
+   Lookbook: free photos from Unsplash (hotlinked, credited)
+   ============================================================ */
+const LOOKS = [
+  {id:'winter', seg:'1', who:['shane','sharon','huiling'], places:['she','pek'], title:'Northern China winter', when:'Dec 18–23 · Shenyang & Beijing',
+   photo:{id:'1764773965092-29a2d16db1f4', page:'20klmeZyuac', by:'Hanna Lazar', alt:'Woman in a white puffer jacket, red hood and jeans in a snowy forest', pos:'50% 45%'},
+   pack:['Long down parka','Thermal base layers','Beanie, scarf & touchscreen gloves','Insulated boots with grip','Lip balm & hand cream'],
+   tip:'Buildings are heated hard, so wear layers you can peel off indoors. Sidewalks get icy: grippy soles matter more than looks.'},
+  {id:'banquet', seg:'1', who:['shane','sharon'], places:['sha'], title:"Cora's wedding banquet", when:'Sun, Dec 20 · Shanghai',
+   photo:{id:'1765229280659-d35a2467b976', page:'er3bBysHPI8', by:'Fotografía Editorial', alt:'Woman in a long emerald-green lace gown', pos:'50% 35%'},
+   pack:['Midi dress or suit','Warm coat for outside (about 11°C)','Dress shoes','Red envelope (hongbao) gift'],
+   tip:"Skip white (the bride's color) and all-black. Red is lucky but can compete with the bride, so jewel tones like emerald, navy or burgundy are the safe bet."},
+  {id:'travel', seg:'1 2 3 4', who:['shane','sharon','huiling','chelsea'], places:[], title:'Travel days', when:'All 16 flights',
+   photo:{id:'1738170213099-91f7f6c5ddd0', page:'XRbFhUv505A', by:'Rozzy Sidhu', alt:'Woman in comfortable layers walking through an airport terminal', pos:'50% 50%'},
+   pack:['Soft layers for cold cabins','Compression socks','Slip-on sneakers','Neck pillow & eye mask','Refillable water bottle'],
+   tip:'You go from −15°C Shenyang to summer in Queenstown, so keep a warm layer in your carry-on and wear shoes that come off easily at security.'},
+  {id:'nz', seg:'2', who:['shane','sharon','huiling'], places:['zqn','dsd','tek'], title:'Queenstown, Fiordland & Tekapo', when:'Dec 25–28 · incl. Doubtful Sound',
+   photo:{id:'1605733150368-c2b342e5681c', page:'GkQusVoViVw', by:'Nico Smit', alt:'Woman in a black jacket on the lakeshore in Queenstown, New Zealand', pos:'50% 50%'},
+   pack:['Waterproof rain shell','Fleece or light down','Quick-dry pants','Trail shoes','Sunglasses & SPF 50','Insect repellent (sandflies)'],
+   tip:'It is summer, but Fiordland rains most days and Tekapo drops to about 6°C after dark. Bring the China puffer for stargazing.'},
+  {id:'golf', seg:'2', who:['shane','sharon'], places:['zqn','npe'], title:'On the golf course', when:"Dec 28 Jack's Point · Dec 30 Cape Kidnappers",
+   photo:{id:'1692195400719-81a66b4fde89', page:'TdnAvQUjsGg', by:'Brandon Williams', alt:'Golfer in a pink polo, navy skort and white visor mid-swing', pos:'50% 50%'},
+   pack:['Collared polo','Tailored shorts, skort or trousers','Soft-spike golf shoes','Cap or visor','Sunscreen'],
+   tip:'NZ clubs usually expect collared shirts and tailored shorts or trousers, with no denim. Check each club’s dress code before you go.'},
+  {id:'vineyard', seg:'2', who:['huiling','chelsea'], places:['wai'], title:'Waiheke vineyard wedding', when:'Dec 29–30 · Huiling & Chelsea',
+   photo:{id:'1691013360203-89d94e142dea', page:'ot-uZeOnYxA', by:'Sadie Coulter', alt:'Woman in a green floral dress beside grapevines', pos:'50% 40%'},
+   pack:['Floral midi or dressy separates','Block heels or wedges','Light wrap for the evening','Sun hat & SPF','Wedding gift'],
+   tip:'Vineyards mean grass and gravel, so skip stilettos. Avoid white, and bring a wrap for the breezy ferry and evening.'},
+  {id:'rotorua', seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot','hob'], title:"Rotorua New Year's & Hobbiton", when:'Dec 31–Jan 1',
+   photo:{id:'1602531986441-5dd44f6996a3', page:'K1OQd06uYc8', by:'Kateryna Hliznitsova', alt:'Woman in an oversized denim jacket and dark trousers outdoors', pos:'50% 50%'},
+   pack:['Light jacket for the Redwoods at night','Comfortable walking shoes','Jeans or chinos','Something sparkly for New Year ✨'],
+   tip:"Leave silver jewelry at the hotel: Rotorua's geothermal air tarnishes it. Nights drop to about 12°C."},
+  {id:'rafting', seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot'], title:'White-water rafting', when:'Sat, Jan 2 · Kaituna River',
+   photo:{id:'1760904591523-b70b6bceeb1e', page:'d-6k5KRsUL8', by:'Michael Clair', alt:'Rafters in helmets and life jackets riding white water', pos:'62% 50%'},
+   pack:['Swimwear to wear underneath','Quick-dry shorts or rash guard','Shoes that strap on','Full change of clothes & towel','Dry bag for phones'],
+   tip:"Operators usually supply wetsuits, helmets and life jackets. Skip cotton and anything you'd mind losing over the 7 m Tutea Falls."},
+  {id:'summer', seg:'4', who:['shane','sharon','huiling'], places:['syd','gc'], title:'Sydney & Gold Coast summer', when:'Jan 3–5',
+   photo:{id:'1774507194383-7c6780abf1e5', page:'U5w-qMa1J5w', by:'CR', alt:'Woman in a floral sundress and straw sun hat by the water', pos:'50% 40%'},
+   pack:['Linen & breathable cotton','Swimwear & rash guard','Wide-brim hat','Sunglasses & SPF 50+','One smart-casual outfit for dinners'],
+   tip:'January UV is extreme, so reapply sunscreen every 2 hours. Beachwear is fine at the beach, but restaurants like Rick Shores expect smart casual.'},
+  {id:'melbourne', seg:'4', who:['sharon','huiling'], places:['mel','gor','phi'], title:'Melbourne, coast & penguins', when:'Jan 6–8 · Sharon & Huiling',
+   photo:{id:'1777445700185-57679b35df41', page:'LA0bzRHvdI8', by:'Mark Aliiev', alt:'Woman in a beige trench coat in the city', pos:'50% 35%'},
+   pack:['Trench or light jacket','Jeans + layers','Puffer & beanie for the penguins','Comfortable shoes for lookouts'],
+   tip:'Melbourne can do "four seasons in one day", and the Phillip Island beach stands get cold and windy after sunset.'},
+];
+const LOOK = Object.fromEntries(LOOKS.map(L => [L.id, L]));
+// Which outfit sits beside each day
+const LOOK_BY_DAY = {
+  '2026-12-17':'travel', '2026-12-18':'winter', '2026-12-19':'winter', '2026-12-20':'banquet', '2026-12-21':'winter',
+  '2026-12-22':'winter', '2026-12-23':'winter', '2026-12-24':'travel',
+  '2026-12-25':'nz', '2026-12-26':'nz', '2026-12-27':'nz', '2026-12-28':'golf', '2026-12-29':'nz', '2026-12-30':'vineyard',
+  '2026-12-31':'rotorua', '2027-01-01':'rotorua', '2027-01-02':'rafting',
+  '2027-01-03':'summer', '2027-01-04':'summer', '2027-01-05':'summer', '2027-01-06':'melbourne', '2027-01-07':'melbourne',
+  '2027-01-08':'melbourne', '2027-01-09':'travel',
+};
+function lookCard(L, cls, color){
+  const pl = L.places.map(id => PLACES[id]).filter(p => p && p.hi !== undefined);
+  const temp = pl.length ? `${num(Math.min(...pl.map(p => p.lo)))}° to ${num(Math.max(...pl.map(p => p.hi)))}°C` : 'Cabins run cool';
+  const utm = 'utm_source=powderday&utm_medium=referral';
+  return `<article class="look ${cls}" data-look="${L.id}" data-who="${L.who.join(' ')}" style="--sc:${color}">
+    <figure class="lk-stage"><img src="https://images.unsplash.com/photo-${L.photo.id}?auto=format&q=70&h=1000" alt="${L.photo.alt}" style="object-position:${L.photo.pos}" loading="lazy" decoding="async">
+      <figcaption><span class="lk-eyebrow">What to wear</span><h3>${L.title}</h3><span class="lk-when">${L.when}</span></figcaption></figure>
+    <div class="lk-body">
+      <div class="lk-meta"><span class="lk-temp">${temp}</span><span class="lk-faces">${L.who.map(avatar).join('')}</span></div>
+      <ul class="lk-pack">${L.pack.map(x => `<li>${x}</li>`).join('')}</ul>
+      <p class="lk-tip">${L.tip}</p>
+      <p class="lk-credit">Photo: <a href="https://unsplash.com/photos/${L.photo.page}?${utm}" target="_blank" rel="noopener">${L.photo.by}</a> / <a href="https://unsplash.com/?${utm}" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </article>`;
+}
+
+/* ============================================================
    Day cards
    ============================================================ */
 (function days(){
-  let html = '', seg = 0;
+  let html = '', seg = 0, rail = [];
+  // each part: day cards on the left, a sticky "what to wear" card on the right
+  const closePart = () => { html += `</div><aside class="lookrail" aria-label="What to wear"><div class="stack">${rail.map((id, i) => lookCard(LOOK[id], i ? '' : 'on', SEGMENTS[seg].color)).join('')}</div></aside></div>`; };
   DAYS.forEach(d => {
     const S = SEGMENTS[d.seg];
     if (d.seg !== seg) {
-      if (seg) html += '</div>';
-      seg = d.seg;
-      html += `<div class="seg" data-seg="${seg}" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days" data-seg="${seg}">`;
+      if (seg) closePart();
+      seg = d.seg; rail = [];
+      html += `<div class="seg" data-seg="${seg}" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days" data-seg="${seg}"><div class="daycol">`;
     }
+    const lk = LOOK_BY_DAY[d.d];
+    // narrow screens: the outfit shows inline before the first day it applies to
+    if (lk && !rail.includes(lk)) { rail.push(lk); html += lookCard(LOOK[lk], 'inline', S.color); }
     const dt = parseD(d.d);
     // group people by where
     const groups = {};
@@ -802,7 +888,7 @@ let part = 'all';
       d.stay && `<div class="box"><div class="k">Stay</div>${lines(d.stay)}</div>`,
       d.car && `<div class="box"><div class="k">Car</div>${lines(d.car)}</div>`,
     ].filter(Boolean).join('');
-    html += `<article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return (w.p && w.p !== 'home') || w.with; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
+    html += `<article class="day" id="day-${d.d}" data-look="${lk || ''}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return (w.p && w.p !== 'home') || w.with; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
       <div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${MONTHS[dt.getMonth()]} ${dt.getFullYear()}</span><span class="type">${d.type}</span></div>
       <div class="body">
         <div class="top"><div><h4>${d.title}</h4></div>
@@ -814,7 +900,16 @@ let part = 'all';
         ${(d.tips||[]).map(t => `<div class="tip">💡 ${t}</div>`).join('')}
       </div></article>`;
   });
-  $('#days').innerHTML = html + '</div>';
+  closePart();
+  $('#days').innerHTML = html;
+  // swap the outfit card to match the day being read
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || !e.target.dataset.look) return;
+    e.target.closest('.days').querySelectorAll('.lookrail .look').forEach(c => c.classList.toggle('on', c.dataset.look === e.target.dataset.look));
+  }), {rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('#days .day').forEach(el => io.observe(el));
+  const navh = () => document.documentElement.style.setProperty('--navh', document.querySelector('.people').offsetHeight + 'px');
+  navh(); addEventListener('resize', navh);
   $('#jumpToday').addEventListener('click', () => { showDay(todayStr); const el = document.getElementById('day-' + todayStr); if (el) el.scrollIntoView(); });
   const t = document.getElementById('day-' + todayStr); if (t) t.classList.add('today');
 })();
@@ -846,193 +941,6 @@ let part = 'all';
   $('#guideList').innerHTML = html;
 })();
 
-/* ============================================================
-   Lookbook: flat fashion illustrations (drawn in code)
-   ============================================================ */
-let figSeq = 0;
-function figure(o){
-  const u = 'fg' + (figSeq++), F = o.g === 'f';
-  const skin = o.skin || '#f0c9a8', hair = o.hair || '#2a211d', dk = c => shade(c, -.18);
-  const S = F ? 24 : 30, sx = F ? 58 : 52, len = F ? 112 : 118, aw = F ? 11 : 13;
-  const lx = F ? 72 : 71.5, rx = F ? 88 : 88.5;
-  const out = [];
-  let defs = '';
-  if (o.pattern) defs += `<pattern id="${u}p" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${o.pattern.bg}"/><circle cx="2.2" cy="2.2" r="1.5" fill="${o.pattern.a}"/><circle cx="6.7" cy="6.7" r="1.3" fill="${o.pattern.b}"/></pattern>`;
-  const dressFill = o.pattern ? `url(#${u}p)` : (o.dress && o.dress.c);
-  out.push(`<ellipse cx="80" cy="333" rx="38" ry="5" fill="rgba(0,0,0,.07)"/>`);
-  // hair (back)
-  const hs = o.hairStyle || (F ? 'long' : 'short');
-  if (hs === 'long') out.push(`<path d="M63 42 Q61 20 80 21 Q99 20 97 42 L100 94 Q80 101 60 94 Z" fill="${hair}"/>`);
-  if (hs === 'updo') out.push(`<circle cx="80" cy="21" r="9" fill="${hair}"/>`);
-  if (hs === 'pony') out.push(`<path d="M91 27 Q107 33 103 62 Q101 76 97 84 Q99 62 89 43 Z" fill="${hair}"/>`);
-  // legs
-  out.push(`<path d="${F ? 'M60 160 L79 160 L77 322 L67 322 Z M81 160 L100 160 L93 322 L83 322 Z' : 'M57 160 L79 160 L78 322 L65 322 Z M81 160 L103 160 L95 322 L82 322 Z'}" fill="${skin}"/>`);
-  // bottoms
-  const b = o.bottom;
-  if (b) {
-    const P = {
-      pants: F ? 'M58 150 L102 150 L95 319 L83 319 L80 188 L77 319 L65 319 Z' : 'M55 150 L105 150 L97 319 L82 319 L80 190 L78 319 L63 319 Z',
-      wide:  'M58 150 L102 150 L107 319 L82 319 L80 192 L78 319 L53 319 Z',
-      shorts: F ? 'M58 150 L102 150 L104 210 L83 210 L80 180 L77 210 L56 210 Z' : 'M55 150 L105 150 L107 232 L83 232 L80 186 L77 232 L53 232 Z',
-    };
-    if (P[b.type]) out.push(`<path d="${P[b.type]}" fill="${b.c}"/>`);
-  }
-  // shoes
-  const shoe = (x, t, c) => {
-    if (t === 'boots') return `<rect x="${x-8.5}" y="290" width="17" height="38" rx="4" fill="${c}"/><rect x="${x-9}" y="325" width="18" height="5" rx="2" fill="${dk(c)}"/>`;
-    if (t === 'heels') return `<path d="M${x-6} 327 L${x-5} 319 L${x+5} 319 L${x+7} 327 Z" fill="${c}"/><rect x="${x+3.5}" y="326" width="2.2" height="6" fill="${dk(c)}"/>`;
-    if (t === 'wedges') return `<path d="M${x-7} 318 L${x+7} 318 L${x+8} 331 L${x-7} 331 Z" fill="${c}"/><path d="M${x-6} 321 H${x+6}" stroke="${dk(c)}" stroke-width="2"/>`;
-    if (t === 'sandals') return `<rect x="${x-6}" y="317" width="12" height="11" rx="4" fill="${skin}"/><path d="M${x-6} 320.5 H${x+6} M${x-6} 325 H${x+6}" stroke="${c}" stroke-width="2.2"/><rect x="${x-7}" y="327.5" width="14" height="3" rx="1.5" fill="${dk(c)}"/>`;
-    if (t === 'loafers') return `<rect x="${x-8}" y="318" width="16" height="11" rx="5" fill="${c}"/>`;
-    return `<rect x="${x-9}" y="317" width="18" height="12" rx="5.5" fill="${c}"/><rect x="${x-9}" y="326" width="18" height="3.5" rx="1.7" fill="${c === '#ffffff' || c === '#f5f5f7' ? '#d2d2d7' : '#f5f5f7'}"/>`;
-  };
-  if (o.shoes) out.push(shoe(lx, o.shoes.type, o.shoes.c) + shoe(rx, o.shoes.type, o.shoes.c));
-  // neck
-  out.push(`<rect x="75" y="50" width="10" height="20" fill="${skin}"/>`);
-  // top or dress bodice
-  const tucked = o.top && o.top.tucked;
-  const torso = F ? (tucked ? 'M56 72 Q80 64 104 72 L100 112 Q97 126 97 136 L99 152 L61 152 L63 136 Q63 126 60 112 Z' : 'M56 72 Q80 64 104 72 L100 112 Q97 126 97 136 L104 166 L56 166 L63 136 Q63 126 60 112 Z')
-                  : (tucked ? 'M50 72 Q80 64 110 72 L107 140 L105 154 L55 154 L53 140 Z' : 'M50 72 Q80 64 110 72 L107 140 L104 166 L56 166 L53 140 Z');
-  const topC = o.dress ? dressFill : o.top.c;
-  out.push(`<path d="${torso}" fill="${topC}"/>`);
-  const neck = o.dress ? o.dress.neck : o.top.neck;
-  if (o.dress) out.push(`<path d="M62 132 L98 132 L${98 + o.dress.fl} ${o.dress.len} Q80 ${o.dress.len + 4} ${62 - o.dress.fl} ${o.dress.len} Z" fill="${dressFill}"/>`);
-  if (b && b.type === 'skirt') out.push(`<path d="M62 132 L98 132 L${98 + b.fl} ${b.len} Q80 ${b.len + 3} ${62 - b.fl} ${b.len} Z" fill="${b.c}"/>`);
-  if (neck === 'v') out.push(`<path d="M73.5 67 L86.5 67 L80 82 Z" fill="${skin}"/>`);
-  if (neck === 'turtle') out.push(`<rect x="72" y="55" width="16" height="17" rx="5" fill="${topC}"/>`);
-  if (neck === 'polo' || neck === 'shirt') {
-    const cc = neck === 'shirt' ? shade(o.top.c, -.06) : dk(o.top.c);
-    out.push(`<path d="M71 65 L80 75 L73 80 Z M89 65 L80 75 L87 80 Z" fill="${cc}"/>`);
-    out.push(neck === 'polo' ? `<path d="M80 75 V92" stroke="${dk(o.top.c)}" stroke-width="1.2"/><circle cx="80" cy="81" r="1.1" fill="${dk(o.top.c)}"/><circle cx="80" cy="88" r="1.1" fill="${dk(o.top.c)}"/>`
-                             : `<path d="M80 75 V${tucked ? 152 : 164}" stroke="${shade(o.top.c, -.1)}" stroke-width="1"/>`);
-  }
-  if (o.tie) out.push(`<path d="M78 70 L82 70 L83 74 L81.6 106 L80 111 L78.4 106 L77 74 Z" fill="${o.tie}"/>`);
-  if (o.belt) out.push(F ? `<rect x="62" y="130" width="36" height="4" fill="${o.belt}"/>` : `<rect x="55" y="149" width="50" height="5" fill="${o.belt}"/>`);
-  // coat
-  const c = o.coat;
-  if (c) {
-    const Y = {hip:176, mid:214, knee:250, long:286}[c.len], H = S + ({hip:2, mid:5, knee:8, long:10}[c.len]);
-    const closed = `M${80-S-3} 73 Q80 63 ${80+S+3} 73 L${80+H} ${Y} Q80 ${Y+4} ${80-H} ${Y} Z`;
-    const open = `M${80-S-3} 73 Q${80-S/2} 66 74 66 L${71} ${Y} L${80-H} ${Y} Z M${80+S+3} 73 Q${80+S/2} 66 86 66 L${89} ${Y} L${80+H} ${Y} Z`;
-    const shape = c.open ? open : closed;
-    defs += `<clipPath id="${u}c"><path d="${shape}"/></clipPath>`;
-    out.push(`<path d="${shape}" fill="${c.c}"/>`);
-    if (c.puffer) { let q = ''; for (let y = 92; y < Y - 4; y += 19) q += `M40 ${y} H120 `; out.push(`<path d="${q}" stroke="${dk(c.c)}" stroke-width="1.4" clip-path="url(#${u}c)"/>`); }
-    if (!c.open) out.push(`<path d="M80 68 V${Y}" stroke="${dk(c.c)}" stroke-width="1.4"/>`);
-    if (c.open) out.push(`<path d="M74 66 L66 75 L73 100 Z M86 66 L94 75 L87 100 Z" fill="${dk(c.c)}" opacity=".55"/>`);
-    if (c.belt) out.push(`<rect x="${80-S-1}" y="136" width="${2*S+2}" height="5" fill="${dk(c.c)}" clip-path="url(#${u}c)"/><rect x="76" y="134.5" width="8" height="8" rx="1" fill="none" stroke="${shade(c.c,-.35)}" stroke-width="1.4"/>`);
-  }
-  // arms
-  const sleeveC = c ? c.c : (o.dress ? dressFill : o.top.c);
-  const sleeve = c ? 'long' : (o.dress ? o.dress.sleeve : o.top.sleeve);
-  const sl = {long: len - 4, short: 36, cap: 18, none: 0}[sleeve] || 0;
-  [[sx, 9], [160 - sx, -9]].forEach(([x, a]) => {
-    let g = `<rect x="${-aw/2}" y="-4" width="${aw}" height="${len}" rx="${aw/2}" fill="${skin}"/>`;
-    if (sl) g += `<rect x="${-aw/2 - .5}" y="-5" width="${aw + 1}" height="${sl}" rx="${aw/2}" fill="${sleeveC}"/>`;
-    if (c && c.puffer) for (let y = 18; y < len - 10; y += 19) g += `<path d="M${-aw/2} ${y} H${aw/2}" stroke="${dk(c.c)}" stroke-width="1.3"/>`;
-    g += `<circle cx="0" cy="${len + 1}" r="6" fill="${o.gloves || skin}"/>`;
-    out.push(`<g transform="translate(${x} 74) rotate(${a})">${g}</g>`);
-  });
-  // scarf
-  if (o.scarf) out.push(`<rect x="66" y="58" width="28" height="13" rx="6.5" fill="${o.scarf}"/><rect x="69" y="64" width="11" height="56" rx="4" fill="${o.scarf}" transform="rotate(5 74 64)"/><path d="M71 112 H81" stroke="${dk(o.scarf)}" stroke-width="2" transform="rotate(5 74 64)"/>`);
-  // head + hair (front)
-  out.push(`<circle cx="80" cy="40" r="15.5" fill="${skin}"/>`);
-  out.push(`<path d="${hs === 'short' ? 'M63.5 39 Q62 23 80 23 Q98 23 96.5 39 Q95 30 88 29.5 Q80 31.5 71 29.5 Q65 31 63.5 39 Z'
-                    : hs === 'long' ? 'M64 41 Q65 24 80 24 Q95 24 96 41 Q93 31 85 29 Q76 35 64 41 Z'
-                    : 'M64 40 Q65 24 80 24 Q95 24 96 40 Q89 30 80 30 Q71 30 64 40 Z'}" fill="${hair}"/>`);
-  // hats
-  const h = o.hat;
-  if (h) {
-    const hc = h.c, hd = dk(hc);
-    out.push({
-      beanie: `<path d="M63 38 Q62 17 80 17 Q98 17 97 38 Z" fill="${hc}"/><rect x="62" y="31" width="36" height="9" rx="3" fill="${hd}"/><circle cx="80" cy="16" r="5.5" fill="${hd}"/>`,
-      sun: `<path d="M66 31 Q67 14 80 14 Q93 14 94 31 Z" fill="${hc}"/><rect x="66" y="25" width="28" height="5" fill="${hd}"/><ellipse cx="80" cy="31" rx="31" ry="6" fill="${hc}"/>`,
-      panama: `<path d="M68 29 Q69 15 80 15 Q91 15 92 29 Z" fill="${hc}"/><rect x="68" y="23.5" width="24" height="5" fill="${hd}"/><ellipse cx="80" cy="29" rx="22" ry="4.5" fill="${hc}"/>`,
-      cap: `<path d="M63 37 Q63 18 80 18 Q97 18 97 37 Z" fill="${hc}"/><ellipse cx="80" cy="37" rx="19" ry="4.5" fill="${hd}"/><circle cx="80" cy="18.5" r="2" fill="${hd}"/>`,
-      visor: `<rect x="63" y="29" width="34" height="6" rx="3" fill="${hc}"/><ellipse cx="80" cy="35.5" rx="18" ry="4.5" fill="${hd}"/>`,
-    }[h.type]);
-  }
-  if (o.glasses) out.push(`<rect x="69" y="36" width="9.5" height="6" rx="3" fill="#1d1d1f"/><rect x="81.5" y="36" width="9.5" height="6" rx="3" fill="#1d1d1f"/><path d="M78.5 38.5 H81.5" stroke="#1d1d1f" stroke-width="1.2"/>`);
-  // bags
-  const bg = o.bag;
-  if (bg) {
-    const s9 = Math.sin(9 * Math.PI / 180), c9 = Math.cos(9 * Math.PI / 180);
-    const hx = 160 - sx + len * s9, hy = 74 + len * c9, lhx = sx - len * s9;
-    if (bg.type === 'crossbody') out.push(`<path d="M${80 + S - 5} 73 L66 150" stroke="${dk(bg.c)}" stroke-width="2"/><rect x="53" y="146" width="22" height="17" rx="4" fill="${bg.c}"/>`);
-    if (bg.type === 'tote') out.push(`<path d="M${hx - 7} ${hy + 6} Q${hx} ${hy - 6} ${hx + 7} ${hy + 6}" stroke="${dk(bg.c)}" stroke-width="2" fill="none"/><rect x="${hx - 12}" y="${hy + 5}" width="24" height="28" rx="3" fill="${bg.c}"/>`);
-    if (bg.type === 'clutch') out.push(`<rect x="${lhx - 10}" y="${hy - 4}" width="20" height="11" rx="2.5" fill="${bg.c}"/>`);
-  }
-  return `<svg viewBox="0 0 160 340" role="img" aria-label="${o.alt || 'Outfit illustration'}">${defs ? `<defs>${defs}</defs>` : ''}${out.join('')}</svg>`;
-}
-
-const LOOKS = [
-  {seg:'1', who:['shane','sharon','huiling'], places:['she','pek'], title:'Northern China winter', when:'Dec 18–23 · Shenyang & Beijing',
-   figs:[['Her', {g:'f', top:{c:'#efe6da', sleeve:'long', neck:'turtle'}, bottom:{type:'pants', c:'#2c2c2e'}, coat:{c:'#2b2d31', len:'long', puffer:true}, scarf:'#c9a27e', hat:{type:'beanie', c:'#ece6dc'}, gloves:'#3a3a3c', shoes:{type:'boots', c:'#6b5040'}, alt:'Long black puffer, cream beanie, camel scarf, snow boots'}],
-         ['Him', {g:'m', top:{c:'#7d8a96', sleeve:'long', neck:'turtle'}, bottom:{type:'pants', c:'#2f3d52'}, coat:{c:'#1f3a5f', len:'mid', puffer:true}, scarf:'#8e8e93', hat:{type:'beanie', c:'#3a3a3c'}, gloves:'#2c2c2e', shoes:{type:'boots', c:'#5a4332'}, alt:'Navy puffer, gray scarf, dark jeans, boots'}]],
-   pack:['Long down parka','Thermal base layers','Beanie, scarf & touchscreen gloves','Insulated boots with grip','Lip balm & hand cream'],
-   tip:'Buildings are heated hard, so wear layers you can peel off indoors. Sidewalks get icy: grippy soles matter more than looks.'},
-  {seg:'1', who:['shane','sharon'], places:['sha'], title:"Cora's wedding banquet", when:'Sun, Dec 20 · Shanghai',
-   figs:[['Her', {g:'f', hairStyle:'updo', dress:{c:'#1f6f5c', sleeve:'long', len:262, fl:12, neck:'v'}, shoes:{type:'heels', c:'#c9a46a'}, bag:{type:'clutch', c:'#d4b06a'}, alt:'Emerald long-sleeve midi dress, gold heels and clutch'}],
-         ['Him', {g:'m', top:{c:'#ffffff', sleeve:'long', neck:'shirt'}, tie:'#7a1f3d', bottom:{type:'pants', c:'#1e2a44'}, coat:{c:'#1e2a44', len:'hip', open:true}, shoes:{type:'loafers', c:'#3b2a20'}, alt:'Navy suit, white shirt, burgundy tie, brown loafers'}]],
-   pack:['Midi dress or suit','Warm coat for outside (about 11°C)','Dress shoes','Red envelope (hongbao) gift'],
-   tip:"Skip white (the bride's color) and all-black. Red is lucky but can compete with the bride, so jewel tones like emerald, navy or burgundy are the safe bet."},
-  {seg:'1 2 3 4', who:['shane','sharon','huiling','chelsea'], places:[], title:'Travel days', when:'All 16 flights',
-   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#ffffff', sleeve:'long'}, coat:{c:'#d9cfc2', len:'mid', open:true}, bottom:{type:'pants', c:'#6e6e73'}, shoes:{type:'sneakers', c:'#f5f5f7'}, bag:{type:'tote', c:'#a2845e'}, alt:'Oatmeal long cardigan, gray joggers, white sneakers, tote'}],
-         ['Him', {g:'m', top:{c:'#5e6b7a', sleeve:'long'}, bottom:{type:'pants', c:'#2c2c2e'}, shoes:{type:'sneakers', c:'#f5f5f7'}, hat:{type:'cap', c:'#1d1d1f'}, bag:{type:'crossbody', c:'#1d1d1f'}, alt:'Slate sweatshirt, black joggers, cap, crossbody bag'}]],
-   pack:['Soft layers for cold cabins','Compression socks','Slip-on sneakers','Neck pillow & eye mask','Refillable water bottle'],
-   tip:'You go from −15°C Shenyang to summer in Queenstown, so keep a warm layer in your carry-on and wear shoes that come off easily at security.'},
-  {seg:'2', who:['shane','sharon','huiling'], places:['zqn','dsd','tek'], title:'Queenstown, Fiordland & Tekapo', when:'Dec 25–28 · incl. Doubtful Sound',
-   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#f5f5f7', sleeve:'long'}, coat:{c:'#e4573d', len:'hip'}, bottom:{type:'pants', c:'#2c2c2e'}, shoes:{type:'sneakers', c:'#8e8e93'}, hat:{type:'cap', c:'#2c2c2e'}, glasses:true, alt:'Coral rain shell, black leggings, trail shoes, cap'}],
-         ['Him', {g:'m', top:{c:'#d8d2c6', sleeve:'long'}, coat:{c:'#2f6f4f', len:'hip'}, bottom:{type:'pants', c:'#6b6255'}, shoes:{type:'sneakers', c:'#6b4f3a'}, glasses:true, alt:'Forest-green rain shell, khaki hiking pants, trail shoes'}]],
-   pack:['Waterproof rain shell','Fleece or light down','Quick-dry pants','Trail shoes','Sunglasses & SPF 50','Insect repellent (sandflies)'],
-   tip:'It is summer, but Fiordland rains most days and Tekapo drops to about 6°C after dark. Bring the China puffer for stargazing.'},
-  {seg:'2', who:['shane','sharon'], places:['zqn','npe'], title:'On the golf course', when:"Dec 28 Jack's Point · Dec 30 Cape Kidnappers",
-   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#ffffff', sleeve:'short', neck:'polo'}, bottom:{type:'skirt', c:'#1f2a44', len:212, fl:5}, hat:{type:'visor', c:'#ffffff'}, shoes:{type:'sneakers', c:'#ffffff'}, glasses:true, alt:'White polo, navy skort, white visor, golf shoes'}],
-         ['Him', {g:'m', top:{c:'#6fa0d8', sleeve:'short', neck:'polo', tucked:true}, belt:'#5a4332', bottom:{type:'pants', c:'#cbbd9f'}, hat:{type:'cap', c:'#1f2a44'}, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Light-blue polo, stone chinos, brown belt, navy cap'}]],
-   pack:['Collared polo','Tailored shorts, skort or trousers','Soft-spike golf shoes','Cap or visor','Sunscreen'],
-   tip:'NZ clubs usually expect collared shirts and tailored shorts or trousers, with no denim. Check each club’s dress code before you go.'},
-  {seg:'2', who:['huiling','chelsea'], places:['wai'], title:'Waiheke vineyard wedding', when:'Dec 29–30 · Huiling & Chelsea',
-   figs:[['Option A', {g:'f', dress:{c:'#f3b7c3', sleeve:'cap', len:258, fl:14, neck:'v'}, pattern:{bg:'#f3b7c3', a:'#ffffff', b:'#e98aa0'}, hat:{type:'sun', c:'#e6d3ad'}, shoes:{type:'wedges', c:'#c79f7a'}, bag:{type:'clutch', c:'#e6d3ad'}, alt:'Blush floral midi dress, straw sun hat, wedges'}],
-         ['Option B', {g:'f', hairStyle:'updo', top:{c:'#bcd6f0', sleeve:'none', neck:'v', tucked:true}, bottom:{type:'wide', c:'#e4d6c1'}, shoes:{type:'sandals', c:'#b98a5e'}, glasses:true, bag:{type:'clutch', c:'#b98a5e'}, alt:'Powder-blue top, sand wide-leg trousers, flat sandals'}]],
-   pack:['Floral midi or dressy separates','Block heels or wedges','Light wrap for the evening','Sun hat & SPF','Wedding gift'],
-   tip:'Vineyards mean grass and gravel, so skip stilettos. Avoid white, and bring a wrap for the breezy ferry and evening.'},
-  {seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot','hob'], title:"Rotorua New Year's & Hobbiton", when:'Dec 31–Jan 1',
-   figs:[['Her', {g:'f', top:{c:'#ffffff', sleeve:'short'}, coat:{c:'#b9a888', len:'hip', open:true}, bottom:{type:'pants', c:'#3d5a80'}, shoes:{type:'sneakers', c:'#ffffff'}, bag:{type:'crossbody', c:'#a2845e'}, alt:'Khaki utility jacket, white tee, jeans, sneakers'}],
-         ['Him', {g:'m', top:{c:'#ece6da', sleeve:'short'}, coat:{c:'#2c3e50', len:'hip', open:true}, bottom:{type:'pants', c:'#8a7f6d'}, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Navy bomber, cream tee, chinos, sneakers'}]],
-   pack:['Light jacket for the Redwoods at night','Comfortable walking shoes','Jeans or chinos','Something sparkly for New Year ✨'],
-   tip:"Leave silver jewelry at the hotel: Rotorua's geothermal air tarnishes it. Nights drop to about 12°C."},
-  {seg:'3', who:['shane','sharon','huiling','chelsea'], places:['rot'], title:'White-water rafting', when:'Sat, Jan 2 · Kaituna River',
-   figs:[['Her', {g:'f', hairStyle:'pony', top:{c:'#1f8a8a', sleeve:'long'}, bottom:{type:'shorts', c:'#1d1d1f'}, shoes:{type:'sandals', c:'#2c2c2e'}, alt:'Teal rash guard, black quick-dry shorts, sport sandals'}],
-         ['Him', {g:'m', top:{c:'#2c2c2e', sleeve:'short'}, bottom:{type:'shorts', c:'#e07b39'}, shoes:{type:'sandals', c:'#2c2c2e'}, alt:'Black rash guard, orange board shorts, sport sandals'}]],
-   pack:['Swimwear to wear underneath','Quick-dry shorts or rash guard','Shoes that strap on','Full change of clothes & towel','Dry bag for phones'],
-   tip:"Operators usually supply wetsuits, helmets and life jackets. Skip cotton and anything you'd mind losing over the 7 m Tutea Falls."},
-  {seg:'4', who:['shane','sharon','huiling'], places:['syd','gc'], title:'Sydney & Gold Coast summer', when:'Jan 3–5',
-   figs:[['Her', {g:'f', dress:{c:'#f2c14e', sleeve:'none', len:236, fl:10, neck:'v'}, hat:{type:'sun', c:'#e6d3ad'}, glasses:true, shoes:{type:'sandals', c:'#b98a5e'}, bag:{type:'tote', c:'#e6d3ad'}, alt:'Yellow sundress, straw hat, sunglasses, sandals, tote'}],
-         ['Him', {g:'m', top:{c:'#dbe8f4', sleeve:'short', neck:'shirt'}, bottom:{type:'shorts', c:'#cbbd9f'}, hat:{type:'panama', c:'#e6d3ad'}, glasses:true, shoes:{type:'sneakers', c:'#ffffff'}, alt:'Sky-blue linen shirt, stone shorts, panama hat, white sneakers'}]],
-   pack:['Linen & breathable cotton','Swimwear & rash guard','Wide-brim hat','Sunglasses & SPF 50+','One smart-casual outfit for dinners'],
-   tip:'January UV is extreme, so reapply sunscreen every 2 hours. Beachwear is fine at the beach, but restaurants like Rick Shores expect smart casual.'},
-  {seg:'4', who:['sharon','huiling'], places:['mel','gor','phi'], title:'Melbourne, coast & penguins', when:'Jan 6–8 · Sharon & Huiling',
-   figs:[['Daytime', {g:'f', top:{c:'#ffffff', sleeve:'long'}, coat:{c:'#c8a978', len:'knee', belt:true}, bottom:{type:'pants', c:'#2f3e55'}, shoes:{type:'sneakers', c:'#ffffff'}, bag:{type:'crossbody', c:'#1d1d1f'}, alt:'Belted trench, dark jeans, white sneakers'}],
-         ['Penguin Parade night', {g:'f', hairStyle:'pony', top:{c:'#efe6da', sleeve:'long'}, coat:{c:'#2b2d31', len:'hip', puffer:true}, bottom:{type:'pants', c:'#2f3e55'}, hat:{type:'beanie', c:'#c9a27e'}, scarf:'#ece6dc', shoes:{type:'sneakers', c:'#8e8e93'}, alt:'Short black puffer, camel beanie, cream scarf, jeans'}]],
-   pack:['Trench or light jacket','Jeans + layers','Puffer & beanie for the penguins','Comfortable shoes for lookouts'],
-   tip:'Melbourne can do "four seasons in one day", and the Phillip Island beach stands get cold and windy after sunset.'},
-];
-
-(function lookbook(){
-  const deg = n => (n < 0 ? '−' + Math.abs(n) : n) + '°';
-  $('#lookList').innerHTML = LOOKS.map(L => {
-    const segs = L.seg.split(' '), S = segs.length === 1 ? SEGMENTS[segs[0]] : null;
-    const pl = L.places.map(id => PLACES[id]).filter(p => p && p.hi !== undefined);
-    const temp = pl.length ? (() => { const lo = Math.min(...pl.map(p => p.lo)), hi = Math.max(...pl.map(p => p.hi)); return `${deg(lo)} to ${deg(hi)}C · ${deg(toF(lo))} to ${deg(toF(hi))}F`; })() : 'Cabins run cool';
-    return `<article class="look" data-seg="${L.seg}" data-who="${L.who.join(' ')}" style="--sc:${S ? S.color : '#1d1d1f'}">
-      <div><div class="lk-eyebrow">${S ? `Part ${segs[0]} · ${S.short}` : 'Every part'}</div><h3>${L.title}</h3><div class="lk-when">${L.when}</div></div>
-      <div class="lk-stage">${L.figs.map(([label, o]) => `<figure>${figure(o)}<figcaption>${label}</figcaption></figure>`).join('')}</div>
-      <div class="lk-meta"><span class="lk-temp">${temp}</span><span class="lk-faces">${L.who.map(avatar).join('')}</span></div>
-      <ul class="lk-pack">${L.pack.map(x => `<li>${x}</li>`).join('')}</ul>
-      <p class="lk-tip">${L.tip}</p>
-    </article>`;
-  }).join('');
-})();
 
 /* ============================================================
    Map
@@ -1160,7 +1068,7 @@ if (startPart !== 'all') setPart(startPart);
         const hi = Math.round(dd.temperature_2m_max[i]), lo = Math.round(dd.temperature_2m_min[i]);
         const rain = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
         const el = document.getElementById('wx-' + ds); if (!el) return;
-        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${num(toF(hi))}°/${num(toF(lo))}°F · ${num(hi)}°/${num(lo)}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
+        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${num(hi)}°/${num(lo)}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
       });
     } catch (e) { /* keep typical values */ }
   }));
