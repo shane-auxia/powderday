@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ & Australia 2026–27 Trip</title>
+<meta name="description" content="Day-by-day plan for the Dec 2026 – Jan 2027 China, New Zealand & Australia trip: who's where, flights, stays, weather and local tips.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M6 23 13 11l4 6 3-4 6 10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8; --bg:#f8fafc; --card:#fff; --line:#e2e8f0;
+  --cn:#dbeafe; --cn-ink:#1d4ed8; --nz:#d1fae5; --nz-ink:#047857; --au:#fef3c7; --au-ink:#b45309;
+  --air:#eef2f7; --home:#f1f5f9;
+  --shane:#2563eb; --sharon:#e11d74; --huiling:#7c3aed; --chelsea:#0d9488;
+  --radius:18px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#f1f5f9;color:var(--ink2);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,#0b1736 0%,#13315c 45%,#0f766e 100%);padding:64px 0 40px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.hero .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4rem);margin:12px 0 10px;font-weight:700}
+.hero p.sub{font-size:clamp(1rem,1.6vw,1.2rem);opacity:.85;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:1.35rem;font-family:Fraunces,serif}
+.stat span{font-size:.78rem;opacity:.8}
+.status{margin-top:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.status .big{font-family:Fraunces,serif;font-size:1.3rem}
+.status .now{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.status .now img,.status .now svg{width:28px;height:28px}
+
+/* ---------- people bar ---------- */
+.people{position:sticky;top:0;z-index:1000;background:rgba(248,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.people .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.people .label{font-size:.78rem;font-weight:600;color:var(--ink2);margin-right:4px;white-space:nowrap}
+.pbtn{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px 4px 4px;font:600 .88rem Inter,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;transition:.15s}
+.pbtn svg{width:32px;height:32px;flex:none}
+.pbtn.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.pbtn.all{padding:8px 14px}
+.navlinks{margin-left:auto;display:flex;gap:14px;font-size:.85rem;font-weight:600;color:var(--ink2);white-space:nowrap}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{padding:48px 0 8px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.sh p{color:var(--ink2);max-width:640px}
+
+/* ---------- matrix ---------- */
+.matrix{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+.matrix table{border-collapse:separate;border-spacing:0;min-width:1080px;width:100%}
+.matrix th,.matrix td{padding:6px 4px;text-align:center;font-size:.72rem}
+.matrix thead th{font-weight:600;color:var(--ink2);position:sticky;top:0;background:#fff}
+.matrix thead th .d{display:block;font-size:.95rem;color:var(--ink);font-weight:700}
+.matrix thead th.today .d{color:#fff;background:var(--ink);border-radius:8px;padding:1px 4px}
+.matrix tbody th{position:sticky;left:0;background:#fff;z-index:1;text-align:left;padding:6px 10px;min-width:128px;border-right:1px solid var(--line)}
+.matrix tbody th div{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600}
+.matrix tbody th svg{width:30px;height:30px}
+.cell{display:block;border-radius:8px;padding:7px 2px;font-weight:700;letter-spacing:.02em;cursor:pointer;min-width:38px;text-decoration:none}
+.cell.cn,.cell.kr{background:var(--cn);color:var(--cn-ink)} .cell.nz{background:var(--nz);color:var(--nz-ink)}
+.cell.au{background:var(--au);color:var(--au-ink)} .cell.air{background:var(--air);color:var(--ink2)}
+.cell.home{background:var(--home);color:var(--ink3)} .cell.none{color:#cbd5e1;cursor:default}
+.cell.unsure{outline:2px dashed #94a3b8;outline-offset:-2px}
+tr.dim{opacity:.28}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:.76rem;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+/* ---------- map ---------- */
+#map{height:460px;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);z-index:1}
+.mapbtns{display:flex;gap:8px;flex-wrap:wrap}
+.mapbtns button{font:600 .8rem Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.leaflet-popup-content{font:400 .85rem/1.45 Inter,sans-serif}
+.leaflet-popup-content b{font-size:.95rem}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);font:700 .65rem Inter,sans-serif;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* ---------- segments & days ---------- */
+.seg{margin:34px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg .num{font:700 .78rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--sc);border-radius:999px;padding:4px 12px}
+.seg h3{font-size:1.45rem}
+.seg .who{color:var(--ink2);font-size:.9rem}
+.days{display:grid;gap:16px}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:118px 1fr;overflow:hidden;scroll-margin-top:72px;transition:opacity .2s}
+.day.dim{opacity:.35}
+.day.today{box-shadow:0 0 0 3px var(--ink),var(--shadow)}
+.day .date{background:var(--sc);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.day .date .dow{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85;font-weight:600}
+.day .date .dn{font:700 2.4rem/1 Fraunces,serif}
+.day .date .mo{font-size:.9rem;font-weight:600;opacity:.9}
+.day .date .type{margin-top:auto;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 8px;align-self:flex-start}
+.day .body{padding:16px 18px 18px;display:grid;gap:12px;min-width:0}
+.day .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.day h4{font:700 1.2rem Fraunces,serif}
+.wx{font-size:.8rem;font-weight:600;background:#f1f5f9;border-radius:12px;padding:6px 10px;color:var(--ink2);text-align:right}
+.wx .src{display:block;font-weight:500;font-size:.68rem;color:var(--ink3)}
+.where{display:flex;flex-wrap:wrap;gap:8px}
+.grp{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 4px;font-size:.82rem;font-weight:600}
+.grp .faces{display:flex}
+.grp .faces svg{width:26px;height:26px;margin-left:-6px;border:2px solid #fff;border-radius:50%}
+.grp .faces svg:first-child{margin-left:0}
+.grp.unsure{border-style:dashed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#f8fafc;border-radius:12px;padding:10px 12px;font-size:.86rem}
+.box .k{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px}
+.box .row{display:flex;gap:6px;align-items:flex-start;margin-top:2px}
+.box .row .faces{display:flex;flex:none;margin-top:1px}
+.box .row .faces svg{width:18px;height:18px;margin-right:-4px;border:1.5px solid #fff;border-radius:50%}
+.box .row .faces + span{margin-left:6px}
+.acts{list-style:none;display:grid;gap:6px}
+.acts li{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:.9rem;align-items:baseline}
+.acts .t{font-size:.78rem;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ok{background:#dcfce7;color:#166534}
+.tip{font-size:.84rem;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 12px;color:#78350f}
+.tip + .tip{margin-top:-4px}
+
+/* ---------- guides ---------- */
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:grid;gap:10px;align-content:start}
+.guide .gh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.guide h3{font-size:1.25rem}
+.guide .when{font-size:.8rem;color:var(--ink2);font-weight:600}
+.guide .gfaces{display:flex}
+.guide .gfaces svg{width:26px;height:26px;margin-left:-6px;border:2px solid #fff;border-radius:50%}
+.guide .clim{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem}
+.guide .clim span{background:#f1f5f9;border-radius:999px;padding:3px 10px;font-weight:600;color:var(--ink2)}
+.guide h5{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:4px}
+.guide ul{padding-left:18px;font-size:.88rem;display:grid;gap:3px}
+
+/* ---------- practical ---------- */
+.prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.pcard h3{font-size:1.1rem;margin-bottom:8px}
+.pcard ul{padding-left:18px;font-size:.88rem;display:grid;gap:5px}
+.pcard table{width:100%;border-collapse:collapse;font-size:.84rem}
+.pcard td{padding:5px 0;border-bottom:1px solid #f1f5f9}
+.pcard td:last-child{text-align:right;font-weight:600}
+footer{padding:48px 0 60px;color:var(--ink3);font-size:.8rem}
+
+@media (max-width:760px){
+  .day{grid-template-columns:1fr}
+  .day .date{flex-direction:row;align-items:baseline;gap:10px;padding:12px 16px}
+  .day .date .dn{font-size:1.8rem}
+  .day .date .type{margin:0 0 0 auto}
+  .grid2{grid-template-columns:1fr}
+  .acts li{grid-template-columns:1fr;gap:0}
+  .navlinks{display:none}
+  #map{height:380px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#fff">
+      <circle cx="90" cy="60" r="1.6" opacity=".8"/><circle cx="220" cy="120" r="1.1" opacity=".6"/><circle cx="340" cy="40" r="1.4" opacity=".7"/>
+      <circle cx="510" cy="90" r="1" opacity=".5"/><circle cx="640" cy="30" r="1.5" opacity=".8"/><circle cx="760" cy="110" r="1.2" opacity=".6"/>
+      <circle cx="1080" cy="140" r="1.1" opacity=".6"/><circle cx="1150" cy="50" r="1.4" opacity=".8"/><circle cx="420" cy="150" r="1" opacity=".5"/>
+      <!-- Southern Cross -->
+      <circle cx="930" cy="70" r="3" opacity=".95"/><circle cx="968" cy="120" r="2.4" opacity=".9"/><circle cx="906" cy="126" r="2.6" opacity=".9"/>
+      <circle cx="944" cy="170" r="3.2" opacity=".95"/><circle cx="952" cy="132" r="1.4" opacity=".7"/>
+    </g>
+    <path d="M0 420 L0 330 L120 270 L210 310 L330 230 L420 290 L520 250 L640 320 L760 240 L860 300 L980 220 L1080 290 L1200 250 L1200 420 Z" fill="#0b2d3f" opacity=".55"/>
+    <path d="M0 420 L0 370 L150 320 L270 360 L400 300 L520 350 L650 310 L790 360 L920 315 L1050 355 L1200 320 L1200 420 Z" fill="#082230" opacity=".7"/>
+    <path d="M330 230 l-24 28 h48 z M760 240 l-22 26 h44 z M980 220 l-26 30 h52 z" fill="#fff" opacity=".55"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Dec 17, 2026 → Jan 9, 2027 · China · New Zealand · Australia</div>
+    <h1>Winter up north,<br>summer down under.</h1>
+    <p class="sub">Shenyang snow and Shanghai wedding lights, Christmas on a Queenstown gondola, New Year's Eve in geothermal Rotorua, then koalas, surf and penguins across Australia.</p>
+    <div class="stats" id="stats"></div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<nav class="people" aria-label="Filter by person">
+  <div class="wrap" id="peoplebar">
+    <span class="label">Show:</span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="whos-where">
+    <div class="sh">
+      <div><h2>Who's where</h2><p>Each cell is where that person sleeps that night. Tap a cell to jump to the day.</p></div>
+    </div>
+    <div class="matrix"><table id="matrix"></table>
+      <div class="legend">
+        <span><i style="background:var(--cn)"></i>China / Korea (winter)</span>
+        <span><i style="background:var(--nz)"></i>New Zealand</span>
+        <span><i style="background:var(--au)"></i>Australia</span>
+        <span><i style="background:var(--air)"></i>In the air</span>
+        <span><i style="background:var(--home)"></i>Home</span>
+        <span><i style="background:#fff;outline:2px dashed #94a3b8;outline-offset:-2px"></i>Not confirmed in the plan</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="map-section">
+    <div class="sh">
+      <div><h2>The route</h2><p>Pick a person above to trace their path. Tap a stop for dates.</p></div>
+      <div class="mapbtns">
+        <button data-zoom="all">Everything</button><button data-zoom="cn">China</button><button data-zoom="nz">New Zealand</button><button data-zoom="au">Australia</button>
+      </div>
+    </div>
+    <div id="map" role="region" aria-label="Map of the trip route"></div>
+  </section>
+
+  <section id="itinerary">
+    <div class="sh">
+      <div><h2>Day by day</h2><p>Times are local. Weather shows a live forecast once a day is within about two weeks; before that, it's the typical range for the season.</p></div>
+      <button class="pill" id="jumpToday" style="border:0;cursor:pointer;display:none">Jump to today ↓</button>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <section id="guides">
+    <div class="sh">
+      <div><h2>Local guide</h2><p>Typical weather, what to do and what to eat in each stop, beyond what's already booked.</p></div>
+    </div>
+    <div class="guides" id="guideList"></div>
+  </section>
+
+  <section id="practical">
+    <div class="sh"><div><h2>Good to know</h2><p>Rules change, so double-check entry requirements on the official sites before flying.</p></div></div>
+    <div class="prac">
+      <div class="pcard">
+        <h3>🛂 Entry documents</h3>
+        <ul>
+          <li><b>New Zealand:</b> US passport holders need an <b>NZeTA</b> (plus the visitor levy), applied for in the NZeTA app before departure. Other passports, e.g. Chinese, usually need a visitor visa. Check <a href="https://www.immigration.govt.nz">immigration.govt.nz</a>.</li>
+          <li><b>Australia:</b> US passports need an <b>ETA</b> through the AustralianETA app. Other passports may need a visitor visa. Check <a href="https://immi.homeaffairs.gov.au">homeaffairs.gov.au</a>.</li>
+          <li><b>China:</b> depends on passport. Coming from Korea and leaving for Australia may qualify for China's <b>240-hour visa-free transit</b>. Confirm with the airline or consulate before booking.</li>
+          <li>Passports should be valid for at least 6 months past the return date.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>🕒 Time zones</h3>
+        <table>
+          <tr><td>California (PST)</td><td>UTC−8</td></tr>
+          <tr><td>Seoul (layover)</td><td>UTC+9 · +17 h</td></tr>
+          <tr><td>Shenyang / Shanghai / Beijing</td><td>UTC+8 · +16 h</td></tr>
+          <tr><td>New Zealand (summer time)</td><td>UTC+13 · +21 h</td></tr>
+          <tr><td>Sydney & Melbourne (summer time)</td><td>UTC+11 · +19 h</td></tr>
+          <tr><td>Gold Coast (Queensland, no DST)</td><td>UTC+10 · +18 h</td></tr>
+        </table>
+        <p class="muted" style="font-size:.8rem;margin-top:8px">Flying home crosses the date line, so you land in California "earlier" than you left.</p>
+      </div>
+      <div class="pcard">
+        <h3>💳 Money & phones</h3>
+        <ul>
+          <li><b>NZ & Australia:</b> tap-to-pay works almost everywhere. Tipping isn't expected.</li>
+          <li><b>China:</b> set up <b>Alipay</b> and/or <b>WeChat Pay</b> with a linked Visa/Mastercard before you go; many places don't take cards. Carry a little cash.</li>
+          <li>Google, Gmail and WhatsApp are blocked on Chinese Wi-Fi. A roaming plan or travel eSIM from home usually works around this.</li>
+          <li>Sydney trains and ferries take contactless cards directly. Melbourne trams are free inside the CBD Free Tram Zone.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>🚗 Driving in New Zealand</h3>
+        <ul>
+          <li>Drive on the <b>left</b>. A valid US licence in English is fine for visitors.</li>
+          <li>Drives take longer than the map suggests: narrow roads, one-lane bridges (watch the give-way signs) and slow campervans.</li>
+          <li>There's no turning on red. Speed cameras are common.</li>
+          <li>Fill up before Lindis Pass (Cromwell or Omarama) and before long rural stretches.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>🎒 Packing for two seasons</h3>
+        <ul>
+          <li><b>China (−15 °C nights in Shenyang):</b> down jacket, thermals, hat, gloves, lip balm (Beijing is very dry).</li>
+          <li><b>NZ & Australia summer:</b> SPF 50+ (UV is extreme), sunglasses, hat, swimwear, and layers for cool evenings.</li>
+          <li>Rain jacket and sandfly repellent for Fiordland, plus a warm layer for stargazing and the penguins.</li>
+          <li>Wedding outfits (Shanghai and Waiheke), golf gear, walking shoes, and a change of clothes for rafting and ZORB.</li>
+          <li>Plug adapters: NZ and Australia use Type I (230 V); China uses A/C/I (220 V).</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>🎄 Holidays & emergencies</h3>
+        <ul>
+          <li><b>Christmas Day (Dec 25):</b> most NZ shops and supermarkets are closed.</li>
+          <li><b>Boxing Day, New Year's Day:</b> public holidays in NZ and Australia. Cafés often add a holiday surcharge.</li>
+          <li><b>Emergency numbers:</b> NZ <b>111</b> · Australia <b>000</b> · China <b>110</b> police / <b>120</b> ambulance.</li>
+          <li>Save hotel addresses offline, and share live location within the group.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Built from the "2026–27 NZ/Australia Planning" sheet. Bookings are as listed there; confirm times with each provider.
+  Map data © OpenStreetMap contributors. Forecasts from Open-Meteo.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ============================================================
+   People + memoji-style avatars
+   ============================================================ */
+const PEOPLE = [
+  {id:'shane',   name:'Shane',   color:'#2563eb', bg:'#dbeafe', skin:'#f2c8a0', hair:'#1f1712', style:'short', extra:'goggles'},
+  {id:'sharon',  name:'Sharon',  color:'#e11d74', bg:'#fce7f3', skin:'#f6d2b2', hair:'#21160f', style:'long',  extra:'none'},
+  {id:'huiling', name:'Huiling', color:'#7c3aed', bg:'#ede9fe', skin:'#f3cba7', hair:'#24190f', style:'bun',   extra:'pin'},
+  {id:'chelsea', name:'Chelsea', color:'#0d9488', bg:'#ccfbf1', skin:'#f5d0ae', hair:'#4a2f1f', style:'pony',  extra:'band'},
+];
+const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+let avatarSeq = 0;
+function shade(hex, amt){ // amt -1..1
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = v => Math.max(0, Math.min(255, Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt)));
+  return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function avatar(id){
+  const p = P[id]; const u = 'av' + (avatarSeq++);
+  const skin = p.skin, skinD = shade(p.skin, -.18), hair = p.hair, hairL = shade(p.hair, .25);
+  let back = '', front = '', extra = '';
+  if (p.style === 'short') {
+    front = `<path d="M25.5 46 C23 27 36 15.5 51 15.5 C66 15.5 78 26 74.5 46 C72 37 66 31 58 29.5 C52 33 41 33.5 33 31 C29 35 26.5 40 25.5 46 Z" fill="${hair}"/>
+             <path d="M36 21 C44 17 58 17 66 22" stroke="${hairL}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  } else if (p.style === 'long') {
+    back = `<path d="M21 48 C19 22 35 13 50 13 C66 13 81 22 79 48 L81 84 C68 90 32 90 19 84 Z" fill="${hair}"/>`;
+    front = `<path d="M25.5 47 C24 27 37 17 51 17 C64 17 76 26 75 44 C67 40 56 31 47 24 C43 33 34 40 25.5 47 Z" fill="${hair}"/>
+             <path d="M58 20 C66 23 72 29 74 37" stroke="${hairL}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>`;
+  } else if (p.style === 'bun') {
+    back = `<circle cx="50" cy="13.5" r="10.5" fill="${hair}"/><circle cx="46" cy="10" r="3" fill="${hairL}" opacity=".5"/>`;
+    front = `<path d="M26.5 46 C24.5 28 37 18.5 50 18.5 C63 18.5 76 28 73.5 46 C70 35 61 27.5 50 27.5 C39 27.5 30 35 26.5 46 Z" fill="${hair}"/>`;
+    extra = `<circle cx="61" cy="10" r="3.6" fill="#fbbf24"/><circle cx="61" cy="10" r="1.4" fill="#f59e0b"/>`;
+  } else if (p.style === 'pony') {
+    back = `<path d="M69 23 C88 24 93 46 86 67 C83 54 77 45 69 40 Z" fill="${hair}"/>`;
+    front = `<path d="M25.5 45 C23.5 27 37 16.5 51 16.5 C65 16.5 77.5 26.5 74.5 45 C72.5 38 68.5 33 62.5 31 L58.5 37 L54.5 31 L49.5 37 L45.5 31 C37 32 30 37 25.5 45 Z" fill="${hair}"/>`;
+    extra = `<path d="M27 35 C34 21 66 21 73 35" stroke="${p.color}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+  if (p.extra === 'goggles') {
+    extra = `<rect x="23" y="27" width="54" height="5" rx="2.5" fill="#1e293b"/>
+             <rect x="33" y="23.5" width="34" height="12" rx="6" fill="url(#gg${u})" stroke="#1e293b" stroke-width="1.6"/>
+             <path d="M38 27 h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${p.name}">
+  <defs>
+    <clipPath id="c${u}"><circle cx="50" cy="50" r="50"/></clipPath>
+    <radialGradient id="s${u}" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${shade(skin, .12)}"/><stop offset="1" stop-color="${skin}"/></radialGradient>
+    <linearGradient id="gg${u}" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c${u})">
+    <circle cx="50" cy="50" r="50" fill="${p.bg}"/>
+    ${back}
+    <path d="M13 102 C16 80 33 73 50 73 C67 73 84 80 87 102 Z" fill="${p.color}"/>
+    <path d="M40 73 C43 79 57 79 60 73" fill="none" stroke="${shade(p.color, .35)}" stroke-width="2.5"/>
+    <rect x="42" y="60" width="16" height="15" rx="7" fill="${skinD}"/>
+    <ellipse cx="26.5" cy="50" rx="4.6" ry="6.4" fill="${skinD}"/><ellipse cx="73.5" cy="50" rx="4.6" ry="6.4" fill="${skinD}"/>
+    <ellipse cx="50" cy="46" rx="23.5" ry="26" fill="url(#s${u})"/>
+    <path d="M36 40.5 q5 -3 10 0" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M54 40.5 q5 -3 10 0" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="41" cy="48" rx="3" ry="3.7" fill="#2a1d17"/><ellipse cx="59" cy="48" rx="3" ry="3.7" fill="#2a1d17"/>
+    <circle cx="42.1" cy="46.6" r="1.05" fill="#fff"/><circle cx="60.1" cy="46.6" r="1.05" fill="#fff"/>
+    <ellipse cx="36" cy="56" rx="4.2" ry="2.5" fill="#fb7185" opacity=".3"/><ellipse cx="64" cy="56" rx="4.2" ry="2.5" fill="#fb7185" opacity=".3"/>
+    <path d="M50 50 q-2.2 4.6 0.2 5.6" stroke="${skinD}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M42.5 59 Q50 67.5 57.5 59 Q50 61.5 42.5 59 Z" fill="#8a2f2a"/><path d="M44.5 59.6 Q50 61.2 55.5 59.6 L55 61 Q50 62.2 45 61 Z" fill="#fff"/>
+    ${front}
+    ${extra}
+  </g></svg>`;
+}
+
+/* ============================================================
+   Places (typical weather = seasonal averages, °C)
+   ============================================================ */
+const PLACES = {
+  icn:{name:'Seoul (Incheon)', code:'ICN', region:'kr', lat:37.46, lon:126.44, hi:3, lo:-5, icon:'🥶', note:'Layover only'},
+  she:{name:'Shenyang', code:'SHE', region:'cn', lat:41.81, lon:123.43, hi:-4, lo:-15, icon:'❄️', note:'Bitterly cold, dry, windy', sunset:'~4:20 PM',
+       todo:['Mukden Palace (Shenyang Imperial Palace), a UNESCO site','Zhongjie pedestrian street for snacks and shopping','Beiling Park and the Zhaoling tomb, beautiful in snow'],
+       eat:['锅包肉 Guobaorou (crispy sweet-and-sour pork)','老边饺子 Laobian dumplings','东北烧烤 Dongbei barbecue'],
+       know:['Phone batteries drain fast in the cold; keep them in an inside pocket','Hand warmers help on the walk from car to door']},
+  sha:{name:'Shanghai', code:'SHA', region:'cn', lat:31.23, lon:121.47, hi:11, lo:3, icon:'🌥️', note:'Damp chill; many buildings lightly heated', sunset:'~4:55 PM',
+       todo:['The Bund at night, looking across to Lujiazui','Yu Garden and the old town','Wukang Road and the Former French Concession on foot','Shanghai Tower observation deck'],
+       eat:['小笼包 Xiaolongbao','生煎 Shengjian (pan-fried buns)','葱油拌面 Scallion-oil noodles'],
+       know:["Cora's wedding banquet is Dec 20; pack the outfit in your carry-on"]},
+  pek:{name:'Beijing', code:'BJS', region:'cn', lat:39.90, lon:116.41, hi:3, lo:-8, icon:'☀️', note:'Sunny, very dry, cold wind', sunset:'~4:55 PM',
+       todo:['Forbidden City (book online in advance with a passport; closed Mondays)','Temple of Heaven in the morning','Hutongs around Shichahai. Houhai becomes an ice rink once it freezes (usually late Dec)','Jingshan Park for the view over the palace'],
+       eat:['北京烤鸭 Peking duck','铜锅涮肉 Copper-pot lamb hotpot','炸酱面 Zhajiangmian'],
+       know:['Real-name bookings: have passports handy for sights and trains','Lip balm and moisturizer: it is very dry','Red-eye CA 165 leaves 1:15 AM Dec 24, so you leave the evening of Dec 23']},
+  mel:{name:'Melbourne', code:'MEL', region:'au', lat:-37.81, lon:144.96, hi:26, lo:14, icon:'🌤️', note:'"Four seasons in one day"; heatwaves possible', sunset:'~8:45 PM',
+       todo:['Hosier Lane and the laneways (Degraves St, Centre Place)','Queen Victoria Market: open Tue/Thu/Fri/Sat/Sun; Summer Night Market on Wednesday evenings','Royal Botanic Gardens and the Shrine of Remembrance','Federation Square and a Yarra River walk'],
+       eat:['Flat whites and brunch, a Melbourne specialty','Lune Croissanterie','Dumplings in Chinatown (Little Bourke St)'],
+       know:['Trams are free inside the CBD Free Tram Zone','Carry a layer: temperatures can swing 15 °C in a day']},
+  zqn:{name:'Queenstown', code:'ZQN', region:'nz', lat:-45.03, lon:168.66, hi:21, lo:8, icon:'⛅', note:'Changeable mountain weather; long evenings', sunset:'~9:45 PM',
+       todo:['Shotover Jet through the canyon','Onsen Hot Pools (cedar tubs over the Shotover River)','Arrowtown, a historic gold-rush village 20 min away','Queenstown Hill or Bob\'s Cove walk'],
+       eat:['Fergburger (expect lines; order ahead)','Patagonia Chocolates (ice cream on the waterfront)','Cookie Time Cookie Bar'],
+       know:['Christmas Day: most shops and supermarkets are closed','It stays light until about 10 PM, so plan dinners late']},
+  dsd:{name:'Doubtful Sound', code:'DS', region:'nz', lat:-45.30, lon:166.98, hi:17, lo:9, icon:'🌧️', note:"One of NZ's wettest places; rain means waterfalls",
+       todo:['Day trip: coach to Manapouri, boat across Lake Manapouri, over Wilmot Pass, then the cruise','Look for dolphins, fur seals and penguins'],
+       know:['Bring a rain jacket, warm layer and sandfly repellent','Check whether lunch is included; pack snacks either way']},
+  tek:{name:'Lake Tekapo', code:'TEK', region:'nz', lat:-44.00, lon:170.48, hi:20, lo:6, icon:'✨', note:'Dry and clear; cold nights', sunset:'~9:35 PM',
+       todo:['Church of the Good Shepherd at sunset','Tekapo Springs hot pools','Mt John summit and Astro Café','Lake Pukaki lookout over Aoraki/Mt Cook'],
+       eat:['Mt Cook Alpine Salmon (shop at Lake Pukaki)'],
+       know:['Part of the Aoraki Mackenzie Dark Sky Reserve. The 10:30 PM stargazing can be near freezing, so wear the warmest layer','Lupins bloom around the lakes in early summer']},
+  chc:{name:'Christchurch', code:'CHC', region:'nz', lat:-43.53, lon:172.64, hi:22, lo:11, icon:'⛅', note:'Mild, can be windy (nor\'westers)', sunset:'~9:10 PM',
+       todo:['Hay Station farm experience (booked)','Botanic Gardens and the Avon River','Riverside Market for a quick bite'],
+       know:['Return the car by 5:30 PM, before the evening flights']},
+  npe:{name:'Napier & Hawke\'s Bay', code:'NPE', region:'nz', lat:-39.49, lon:176.91, hi:24, lo:13, icon:'☀️', note:'One of NZ\'s sunniest regions', sunset:'~8:45 PM',
+       todo:['Art Deco walk: the city was rebuilt in Art Deco style after the 1931 earthquake','Marine Parade at sunset','Te Mata Peak views (Havelock North)','Cape Kidnappers golf (booked); the gannet colony is nearby'],
+       eat:['Hawke\'s Bay wineries: Craggy Range, Mission Estate'],
+       know:['Return the Avis at Napier Airport by 4:00 PM on Dec 30']},
+  cap:{name:'Cape Kidnappers', code:'CK', region:'nz', lat:-39.64, lon:177.07},
+  akl:{name:'Auckland', code:'AKL', region:'nz', lat:-36.85, lon:174.76, hi:23, lo:16, icon:'🌦️', note:'Warm and humid, passing showers', sunset:'~8:40 PM',
+       todo:['Viaduct Harbour and Wynyard Quarter','Maungawhau / Mt Eden summit','Sky Tower'],
+       know:["Shane & Sharon's Auckland hotel for Dec 30 is still TBD in the plan",'Allow 3 hours for the Rotorua ↔ Auckland Airport drive']},
+  wai:{name:'Waiheke Island', code:'WHK', region:'nz', lat:-36.80, lon:175.10, hi:23, lo:16, icon:'🌤️', note:'Beachy and warm', sunset:'~8:40 PM',
+       todo:['Wedding festivities (Huiling & Chelsea, Dec 30)','Vineyards: Mudbrick, Cable Bay','Oneroa Beach'],
+       know:['The ferry from downtown Auckland takes about 40 min']},
+  rot:{name:'Rotorua', code:'ROT', region:'nz', lat:-38.14, lon:176.25, hi:23, lo:12, icon:'⛅', note:'Mild; geothermal steam everywhere', sunset:'~8:40 PM',
+       todo:['Te Puia evening experience and Redwoods Nightlights (booked for NYE)','Polynesian Spa hot pools on the lake','Kuirau Park: free bubbling mud pools in town','Eat Streat for dinner'],
+       eat:['Hāngī-style food (it is part of the Te Puia buffet)'],
+       know:['The sulphur smell is normal and you stop noticing it','Holiday surcharges at cafés on Dec 31–Jan 1']},
+  hob:{name:'Hobbiton', code:'HOB', region:'nz', lat:-37.87, lon:175.68, hi:23, lo:12, icon:'🌿', note:'Rolling farmland near Matamata',
+       todo:['Movie Set tour (booked, Jan 1)'],
+       know:['The standard tour includes a drink at the Green Dragon Inn','About 1 hr drive from Rotorua']},
+  kai:{name:'Kaituna River', code:'KAI', region:'nz', lat:-38.03, lon:176.35},
+  syd:{name:'Sydney', code:'SYD', region:'au', lat:-33.87, lon:151.21, hi:27, lo:20, icon:'☀️', note:'Hot, humid, extreme UV', sunset:'~8:05 PM',
+       todo:['Opera House tour (booked)','Harbour Bridge walk or BridgeClimb','Manly ferry from Circular Quay, the best-value harbour cruise','The Rocks Markets (weekends)','Coogee to Bondi coastal walk (planned Jan 4)'],
+       eat:["Bar Totti's (booked)",'Sydney Fish Market (planned lunch)','Single O Surry Hills (planned brunch)'],
+       know:['Tap any contactless card on trains and ferries','Swim between the red-and-yellow flags']},
+  gc:{name:'Gold Coast', code:'OOL', region:'au', lat:-28.09, lon:153.45, hi:29, lo:22, icon:'⛈️', note:'Hot and humid; afternoon storms', sunset:'~6:45 PM',
+       todo:['Currumbin Wildlife Sanctuary (booked)','Burleigh Heads National Park headland walk','SkyPoint observation deck at Surfers Paradise'],
+       eat:['Rick Shores (booked)','Burleigh Pavilion for sunset drinks'],
+       know:['Queensland has no daylight saving: 1 hr behind Sydney and Melbourne','Sun sets around 6:45 PM, much earlier than in Sydney']},
+  gor:{name:'Great Ocean Road', code:'GOR', region:'au', lat:-38.67, lon:143.10, hi:22, lo:13, icon:'🌬️', note:'Coastal and changeable; windy at the cliffs',
+       todo:['Twelve Apostles and Loch Ard Gorge','Koala spotting around Kennett River','Rainforest stop in the Otways'],
+       know:['13-hour day on winding roads; take motion-sickness tablets if needed']},
+  phi:{name:'Phillip Island', code:'PHI', region:'au', lat:-38.49, lon:145.23, hi:23, lo:13, icon:'🐧', note:'Cold and windy after dark',
+       todo:['Penguin Parade at sunset (booked)','Nobbies boardwalk and Koala Conservation Reserve if time allows'],
+       know:['Photos are not allowed at the Penguin Parade','Bring a warm jacket: it is cold on the beach stands at night']},
+};
+
+/* ============================================================
+   Days (from the planning sheet). where = night location per person.
+   ============================================================ */
+const SEGMENTS = {
+  1:{name:'China & Melbourne', range:'Dec 17–24', who:'Shane & Sharon (Huiling at home in Shenyang)', color:'#475569'},
+  2:{name:'NZ: Queenstown → Tekapo → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea joins on Waiheke Dec 30', color:'#047857'},
+  3:{name:'NZ: Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone', color:'#0369a1'},
+  4:{name:'Australia', range:'Jan 3–9', who:'Sharon & Huiling (Shane until Jan 4)', color:'#b45309'},
+};
+const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'], ALL4 = ['shane','sharon','huiling','chelsea'];
+const DAYS = [
+  {d:'2026-12-17', seg:1, type:'Remote work', title:'Fly to Asia', wx:null,
+   where:{shane:{p:'air',label:'SJC → Seoul'}, sharon:{p:'air',label:'SJC → Seoul'}, huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'AS 762 / AS 119 · SJC 6:15 AM → ICN 5:35 PM (+1)']],
+   acts:['6:15 AM|Depart San Jose (SJC)','In transit|Remote work during layovers & transit (8 hrs)'],
+   tips:['Long haul: download work files for offline use and keep a power bank handy.']},
+  {d:'2026-12-18', seg:1, type:'Out of office', title:'Seoul layover → Shenyang', wx:'she', stops:['icn','she'],
+   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'CZ 672 · ICN 9:50 PM → SHE 10:50 PM']], stay:'Shenyang',
+   acts:['9:00 AM – 5:00 PM|Remote work during the Seoul layover (8 hrs)','5:35 PM|Arrive Seoul Incheon (ICN) · 4h 15m layover','10:50 PM|Arrive Shenyang (SHE)','11:30 PM|Late-night food & check-in'],
+   tips:['Shenyang nights drop to about −15 °C (5 °F). Keep the down jacket in your carry-on.']},
+  {d:'2026-12-19', seg:1, type:'Weekend', title:'Shenyang with Huiling', wx:'she', stops:['she'],
+   where:{shane:'she', sharon:'she', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Shenyang',
+   acts:['10:00 AM – 6:00 PM|Family visit & activities with Huiling','6:30 PM – 8:30 PM|Welcome dinner in Shenyang']},
+  {d:'2026-12-20', seg:1, type:'Weekend', title:"Shanghai: Cora's wedding", wx:'sha', stops:['sha'],
+   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'MU 5602 · SHE 9:15 AM → PVG 11:40 AM']], stay:'Shanghai',
+   acts:['11:40 AM|Arrive Shanghai Pudong (PVG) & check in','1:00 PM – 4:30 PM|Rest & wedding prep','5:30 PM – 9:30 PM|Cora\'s wedding banquet & reception 💍']},
+  {d:'2026-12-21', seg:1, type:'Remote work', title:'Shanghai', wx:'sha', stops:['sha'],
+   where:{shane:'sha', sharon:'sha', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Shanghai',
+   acts:['9:00 AM – 5:00 PM|Remote work','6:00 PM – 9:30 PM|Dinner & hangout with the YY family']},
+  {d:'2026-12-22', seg:1, type:'Remote work', title:'Fly to Beijing', wx:'pek', stops:['pek'],
+   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'MU 5153 · SHA 9:30 AM → PEK 12:00 PM']], stay:'Beijing',
+   acts:['9:30 AM|Fly Shanghai Hongqiao (SHA) → Beijing (PEK)','1:30 PM – 5:30 PM|Remote work & errands','6:00 PM – 8:30 PM|Family dinner in Beijing']},
+  {d:'2026-12-23', seg:1, type:'Remote work', title:'Beijing', wx:'pek', stops:['pek'],
+   where:{shane:'pek', sharon:'pek', huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Beijing (until the red-eye)',
+   acts:['9:00 AM – 5:00 PM|Remote work','6:00 PM – 9:00 PM|Final packing & pre-flight rest'],
+   tips:['Red-eye: CA 165 departs 1:15 AM, just after midnight tonight. Head to Beijing Capital (PEK) this evening.']},
+  {d:'2026-12-24', seg:1, type:'Holiday', title:'Christmas Eve in Melbourne', wx:'mel', stops:['mel'],
+   where:{shane:'mel', sharon:'mel', huiling:{p:'she',label:'Shenyang → NZ'}, chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'CA 165 · PEK 1:15 AM → MEL 3:40 PM']], stay:'PARKROYAL Melbourne Airport (1 night)',
+   acts:['3:40 PM|Arrive Melbourne Airport (MEL T2)','4:30 PM|Check in to PARKROYAL Melbourne Airport','6:00 PM – 8:30 PM|Dinner & an early night'],
+   booked:['PARKROYAL Melbourne Airport'],
+   tips:['The airport hotel sets up the 8:00 AM flight to Queenstown tomorrow. 🎄']},
+
+  {d:'2026-12-25', seg:2, type:'Holiday', title:'Christmas in Queenstown', wx:'zqn', stops:['zqn'],
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'VA 143 · MEL 8:00 AM → ZQN 1:10 PM'],[['huiling'],'Shenyang → ZQN · arrives 12:40 PM']], stay:'Queenstown Airbnb (3 nights)',
+   acts:['1:30 PM|Meet at the airport & taxi to town (30 min)','3:00 PM|Check in to the Queenstown Airbnb','5:15 PM – 7:30 PM|Skyline Gondola & Christmas dinner 🎄','7:30 PM – 8:30 PM|Skyline Luge rides'],
+   booked:['Skyline Gondola & Christmas dinner'],
+   tips:['Huiling lands 12:40 PM and Shane & Sharon 1:10 PM, so meet at arrivals.','Christmas Day: most NZ shops and supermarkets are closed. Grab breakfast supplies at the airport.']},
+  {d:'2026-12-26', seg:2, type:'Weekend', title:'Doubtful Sound', wx:'dsd', stops:['dsd','zqn'],
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Queenstown Airbnb',
+   acts:['7:30 AM – 7:30 PM|Doubtful Sound full-day wilderness cruise (12 hrs)'],
+   booked:['Doubtful Sound cruise'],
+   tips:['Fiordland is one of the wettest places in NZ: bring a rain jacket, warm layer and sandfly repellent.']},
+  {d:'2026-12-27', seg:2, type:'Weekend', title:'Nevis Swing & the lakefront', wx:'zqn', stops:['zqn'],
+   where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Queenstown Airbnb',
+   car:'Avis one-way ZQN → Christchurch: pick up Dec 27, 7:00 PM',
+   acts:['9:30 AM – 1:00 PM|Nevis Swing 🎢','2:00 PM – 5:30 PM|Queenstown Gardens & waterfront walk','7:00 PM – 7:45 PM|Pick up the Avis rental at ZQN Airport'],
+   booked:['Nevis Swing','Avis (ZQN → CHC)']},
+  {d:'2026-12-28', seg:2, type:'Out of office', title:'Golf, Lindis Pass & the stars', wx:'tek', stops:['zqn','tek'],
+   where:{shane:'tek', sharon:'tek', huiling:'tek', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Lake Tekapo Airbnb (1 night)',
+   acts:['8:00 AM – 12:30 PM|Golf at Jack\'s Point (18 holes) ⛳','1:30 PM – 5:00 PM|Scenic drive to Lake Tekapo via Lindis Pass (3.5 hrs)','10:30 PM – 11:45 PM|Tekapo stargazing (Chinese-language tour) ✨'],
+   booked:["Jack's Point golf",'Stargazing'],
+   tips:['Fuel up in Cromwell or Omarama: Lindis Pass is a long mountain stretch.','Stargazing starts after 10:30 PM and it gets cold, so bring the warmest layer.']},
+  {d:'2026-12-29', seg:2, type:'Out of office', title:'Farm day, then the group splits', wx:'chc',
+   stops:['chc',{p:'npe',who:SS},{p:'akl',who:['huiling']}],
+   where:{shane:'npe', sharon:'npe', huiling:'akl', chelsea:{p:null,label:'Joins Dec 30'}},
+   flights:[[SS,'NZ 5776 · CHC 6:40 PM → NPE 8:15 PM'],[['huiling'],'NZ 566 · CHC 6:10 PM → AKL 7:35 PM']],
+   car:'Return the Avis in Christchurch by 5:30 PM · Shane & Sharon pick up Avis at Napier Airport',
+   stay:'Shane & Sharon: Swiss-Belhotel Napier (1 night)',
+   acts:['11:45 AM – 1:45 PM|Hay Station farm experience 🐑','2:00 PM – 5:00 PM|Scenic drive to Christchurch; return the car by 5:30 PM','6:10 PM|Huiling flies Christchurch → Auckland','6:40 PM|Shane & Sharon fly Christchurch → Napier','8:15 PM – 9:00 PM|Pick up the Avis at Napier Airport & check in'],
+   booked:['Hay Station','Air NZ flights','Avis Napier','Swiss-Belhotel Napier']},
+  {d:'2026-12-30', seg:2, type:'Out of office', title:'Cape Kidnappers & Waiheke', wx:'akl',
+   stops:[{p:'cap',who:SS},{p:'akl',who:SS},{p:'wai',who:['huiling','chelsea']}],
+   where:{shane:{p:'akl',label:'Auckland (hotel TBD)'}, sharon:{p:'akl',label:'Auckland (hotel TBD)'}, huiling:'wai', chelsea:'wai'},
+   flights:[[SS,'NZ 5020 · NPE 3:55 PM → AKL 5:10 PM']],
+   car:'Return the Avis at NPE by 4:00 PM · Pick up the Avis SUV at AKL 6:00 PM (until Jan 2)',
+   stay:'Shane & Sharon: Auckland (hotel TBD) · Huiling & Chelsea: Waiheke Island',
+   acts:['8:45 AM – 1:30 PM|Shane & Sharon: Cape Kidnappers golf ⛳','2:30 PM – 3:30 PM|Return the Avis at Napier Airport','3:55 PM – 5:10 PM|Fly Napier → Auckland & check in','6:00 PM|Pick up the Avis SUV at Auckland Airport','10:00 AM – 10:00 PM|Huiling & Chelsea: Waiheke Island wedding festivities 💍'],
+   booked:['Cape Kidnappers golf','NZ 5020','Avis (NPE + AKL)']},
+
+  {d:'2026-12-31', seg:3, type:'Holiday', title:"New Year's Eve in Rotorua", wx:'rot', stops:['akl','rot'],
+   where:{shane:'rot', sharon:'rot', huiling:'rot', chelsea:'rot'}, stay:'JetPark Hotel Rotorua (2 nights)',
+   acts:['9:30 AM – 1:00 PM|Meet up in Auckland & drive to Rotorua (3.5 hrs)','1:30 PM|Check in to JetPark Hotel Rotorua','3:00 PM – 4:30 PM|ZORB Rotorua','5:30 PM – 8:15 PM|Te Puia "Te Pō" evening experience & buffet','9:20 PM – 11:00 PM|Redwoods Nightlights 🎆'],
+   booked:['ZORB','Te Puia NYE'],
+   tips:['New Zealand is one of the first countries to ring in 2027. 🥂']},
+  {d:'2027-01-01', seg:3, type:'Holiday', title:'Hobbiton', wx:'rot', stops:['rot','hob'],
+   where:{shane:'rot', sharon:'rot', huiling:'rot', chelsea:'rot'}, stay:'JetPark Hotel Rotorua',
+   acts:['11:00 AM – 1:00 PM|Wai Whakaora (The Restorative Journey)','1:00 PM – 2:30 PM|Drive to Hobbiton','3:00 PM – 5:30 PM|Hobbiton Movie Set tour 🧙'],
+   booked:['Hobbiton tour'],
+   tips:['New Year\'s Day public holiday: many cafés add a surcharge (often ~15%).']},
+  {d:'2027-01-02', seg:3, type:'Weekend', title:'Rafting, then Sydney', wx:'rot', stops:['kai','akl','syd'],
+   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:'syd',unsure:true,label:'Sydney?'}},
+   flights:[[ALL4,'QF 116 · AKL 5:30 PM → SYD 7:05 PM', ['chelsea']]],
+   car:'Return the Avis at Auckland Airport',
+   stay:'Hyatt Regency Sydney (2 nights)',
+   acts:['9:45 AM – 12:00 PM|Kaituna River white-water rafting 🚣','1:00 PM – 4:00 PM|Drive to Auckland Airport & return the car (3 hrs)','5:30 PM|QF 116 to Sydney','9:30 PM – 11:00 PM|Late dinner at Bar Totti\'s'],
+   booked:['Kaituna rafting',"Bar Totti's"],
+   tips:['The Kaituna includes Tutea Falls, a 7 m drop. Bring a full change of clothes.','Tight day: rafting ends at noon, the drive is about 3 hrs, and QF 116 leaves 5:30 PM. Don\'t linger.']},
+
+  {d:'2027-01-03', seg:4, type:'Weekend', title:'Sydney Harbour', wx:'syd', stops:['syd'],
+   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Hyatt Regency Sydney',
+   acts:['9:45 AM – 11:00 AM|Sydney Opera House guided tour 🎭','11:30 AM – 1:30 PM|Lunch at Sydney Fish Market','2:00 PM – 6:00 PM|Circular Quay, Observatory Hill & Art Gallery of NSW','9:00 PM – 11:00 PM|Drinks at The Baxter Inn'],
+   booked:['Opera House tour'],
+   tips:["It's Sunday, so The Rocks Markets are running right next to Circular Quay."]},
+  {d:'2027-01-04', seg:4, type:'Out of office', title:'Coogee to Bondi; Shane heads home', wx:'syd', stops:['syd',{p:'gc',who:['sharon','huiling']}],
+   where:{shane:{p:'air',label:'SYD → SFO'}, sharon:'gc', huiling:'gc', chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   flights:[[['shane'],'SYD 9:40 PM → SFO 7:25 PM (same day)'],[['sharon','huiling'],'SYD 7:20 PM → Gold Coast (OOL) 7:45 PM']],
+   stay:'Sharon & Huiling: Dorsett Gold Coast (2 nights)',
+   acts:['9:00 AM – 10:30 AM|Brunch at Single O Surry Hills','11:00 AM – 2:30 PM|Coogee to Bondi coastal walk (6 km) 🌊','3:15 PM – 4:45 PM|Late lunch at Deux Frères, Bondi','5:30 PM|Transfer to Sydney Airport'],
+   booked:['Deux Frères lunch'],
+   tips:['Queensland has no daylight saving: Gold Coast clocks are 1 hr behind Sydney, which is why the flight "lands" 25 min after takeoff.','Shane crosses the date line and lands in SFO at 7:25 PM the same day.']},
+  {d:'2027-01-05', seg:4, type:'Out of office', title:'Koalas & surf', wx:'gc', stops:['gc'],
+   where:{shane:'home', sharon:'gc', huiling:'gc', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Dorsett Gold Coast',
+   acts:['9:30 AM – 12:30 PM|Currumbin Wildlife Sanctuary & koala photo 🐨','1:00 PM – 3:30 PM|Go Ride a Wave surf lesson 🏄','6:00 PM – 8:30 PM|Dinner at Rick Shores, Burleigh Heads'],
+   booked:['Koala photo','Surf lesson','Rick Shores'],
+   tips:['Always swim between the red-and-yellow flags.']},
+  {d:'2027-01-06', seg:4, type:'Out of office', title:'Melbourne laneways', wx:'mel', stops:['mel'],
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   flights:[[['sharon','huiling'],'OOL 9:25 AM → MEL 12:50 PM']], stay:'Lanson Place Parliament Gardens (3 nights)',
+   acts:['12:50 PM|Arrive Melbourne & transfer to the city (1 hr)','3:00 PM|Check in to Lanson Place Parliament Gardens','4:00 PM – 7:30 PM|Laneways, Flinders Street & the Yarra','8:00 PM – 9:30 PM|Dinner in the CBD'],
+   tips:["It's Wednesday: Queen Victoria Market's Summer Night Market usually runs tonight, an easy dinner option. The day market is closed Wednesdays."]},
+  {d:'2027-01-07', seg:4, type:'Out of office', title:'Great Ocean Road', wx:'gor', stops:['gor','mel'],
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Lanson Place Parliament Gardens',
+   acts:['6:50 AM – 8:00 PM|Great Ocean Road full-day tour (13 hrs) 🏞️'],
+   booked:['Great Ocean Road tour'],
+   tips:['Winding roads all day, so take motion-sickness tablets if needed. Koalas are often seen near Kennett River.']},
+  {d:'2027-01-08', seg:4, type:'Out of office', title:'Phillip Island penguins', wx:'phi', stops:['phi','mel'],
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Lanson Place Parliament Gardens',
+   acts:['Morning|Free: Queen Victoria Market is open Fridays','1:00 PM – 11:00 PM|Phillip Island day trip & Penguin Parade 🐧'],
+   booked:['Phillip Island penguins'],
+   tips:['Photos aren\'t allowed at the Penguin Parade, and it gets cold and windy after sunset. Bring a jacket.']},
+  {d:'2027-01-09', seg:4, type:'Weekend', title:'Flying home', wx:'mel', stops:['mel'],
+   where:{shane:'home', sharon:{p:'air',label:'MEL → SFO'}, huiling:{p:'air',label:'MEL → Shenyang'}, chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   flights:[[['sharon'],'UA 61 · MEL 12:45 PM → SFO 8:10 AM (same day)'],[['huiling'],'MEL 12:00 PM → SHE 11:50 PM']],
+   acts:['9:30 AM|Check out & transfer to Melbourne Airport (45 min)','12:00 PM|Huiling departs for Shenyang','12:45 PM|Sharon departs for San Francisco (UA 61)'],
+   tips:['Safe travels! ✈️']},
+];
+
+/* Per-person routes for the map (in order) */
+const ROUTES = {
+  shane:  ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd'],
+  sharon: ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel'],
+  huiling:['she','zqn','dsd','zqn','tek','chc','akl','wai','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel','she'],
+  chelsea:['wai','akl','rot','hob','rot','kai','akl','syd'],
+};
+
+/* ============================================================
+   Helpers
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const toF = c => Math.round(c * 9 / 5 + 32);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function parseD(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function ymd(dt){ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
+function W(day, pid){ const w = day.where[pid]; return (w && typeof w === 'object') ? w : {p:w}; }
+function placeLabel(w){ if (w.label) return w.label; if (w.p === 'air') return 'In the air'; if (w.p === 'home') return 'Home'; if (!w.p) return '—'; return PLACES[w.p].name; }
+function cellInfo(w){
+  if (!w.p) return {cls:'none', txt:'·'};
+  if (w.p === 'air') return {cls:'air', txt:'✈︎'};
+  if (w.p === 'home') return {cls:'home', txt:'🏠'};
+  return {cls:PLACES[w.p].region, txt:PLACES[w.p].code};
+}
+const faces = ids => `<span class="faces">${ids.map(avatar).join('')}</span>`;
+const names = ids => ids.map(i => P[i].name).join(ids.length === 2 ? ' & ' : ', ').replace(/, ([^,]*)$/, ' & $1');
+const typical = pl => `${pl.icon} ${toF(pl.hi)}°/${toF(pl.lo)}°F · ${pl.hi}°/${pl.lo}°C`;
+let active = 'all';
+const todayStr = ymd(new Date());
+
+/* ============================================================
+   Hero stats + status
+   ============================================================ */
+(function hero(){
+  const flights = new Set(); DAYS.forEach(d => (d.flights||[]).forEach(f => flights.add(f[1])));
+  const booked = DAYS.reduce((n, d) => n + (d.booked||[]).length, 0);
+  const stops = new Set(); DAYS.forEach(d => (d.stops||[]).forEach(s => stops.add(typeof s === 'string' ? s : s.p)));
+  $('#stats').innerHTML = [[DAYS.length,'days'],[3,'countries + a Seoul layover'],[stops.size,'stops'],[flights.size,'flights'],[booked,'bookings confirmed']]
+    .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  const first = parseD(DAYS[0].d), last = parseD(DAYS[DAYS.length-1].d), now = parseD(todayStr);
+  const msDay = 86400000;
+  let html;
+  if (now < first) {
+    const n = Math.round((first - now) / msDay);
+    html = `<span class="big">${n} day${n===1?'':'s'} to go ✈️</span><span>First flight: Thu, Dec 17 at 6:15 AM from San Jose.</span>`;
+  } else if (now > last) {
+    html = `<span class="big">That's a wrap. Welcome home! 🏡</span>`;
+  } else {
+    const day = DAYS.find(d => d.d === todayStr);
+    html = `<span class="big">Today: ${day ? day.title : 'on the road'}</span>` + (day ? PEOPLE.map(p => {
+      const w = W(day, p.id); return `<span class="now">${avatar(p.id)} ${p.name}: <b>${placeLabel(w)}</b></span>`; }).join('') : '');
+    $('#jumpToday').style.display = 'inline-flex';
+  }
+  $('#status').innerHTML = html;
+})();
+
+/* ============================================================
+   People filter bar
+   ============================================================ */
+(function bar(){
+  const el = $('#peoplebar');
+  el.insertAdjacentHTML('beforeend', `<button class="pbtn all on" data-p="all" style="--c:#0f172a">Everyone</button>` +
+    PEOPLE.map(p => `<button class="pbtn" data-p="${p.id}" style="--c:${p.color}">${avatar(p.id)}${p.name}</button>`).join('') +
+    `<div class="navlinks"><a href="#whos-where">Who's where</a><a href="#map-section">Map</a><a href="#itinerary">Days</a><a href="#guides">Guide</a><a href="#practical">Good to know</a></div>`);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.pbtn'); if (!b) return;
+    active = b.dataset.p;
+    el.querySelectorAll('.pbtn').forEach(x => x.classList.toggle('on', x === b));
+    applyFilter();
+  });
+})();
+
+/* ============================================================
+   Who's-where matrix
+   ============================================================ */
+(function matrix(){
+  let h = '<thead><tr><th></th>' + DAYS.map(d => {
+    const dt = parseD(d.d);
+    return `<th class="${d.d===todayStr?'today':''}">${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span>${dt.getDate()===1||d===DAYS[0]?MONTHS[dt.getMonth()]:''}</th>`;
+  }).join('') + '</tr></thead><tbody>';
+  PEOPLE.forEach(p => {
+    h += `<tr data-p="${p.id}"><th><div>${avatar(p.id)}${p.name}</div></th>` + DAYS.map(d => {
+      const w = W(d, p.id), c = cellInfo(w);
+      return `<td><a class="cell ${c.cls}${w.unsure?' unsure':''}" href="#day-${d.d}" title="${p.name}, ${d.d}: ${placeLabel(w)}">${c.txt}</a></td>`;
+    }).join('') + '</tr>';
+  });
+  $('#matrix').innerHTML = h + '</tbody>';
+})();
+
+/* ============================================================
+   Day cards
+   ============================================================ */
+(function days(){
+  let html = '', seg = 0;
+  DAYS.forEach(d => {
+    const S = SEGMENTS[d.seg];
+    if (d.seg !== seg) {
+      if (seg) html += '</div>';
+      seg = d.seg;
+      html += `<div class="seg" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days">`;
+    }
+    const dt = parseD(d.d);
+    // group people by where
+    const groups = {};
+    PEOPLE.forEach(p => { const w = W(d, p.id); if (!w.p || w.p === 'home') return;
+      const k = placeLabel(w) + (w.unsure ? '?' : ''); (groups[k] = groups[k] || {ids:[], unsure:w.unsure}).ids.push(p.id); });
+    const whereHtml = Object.entries(groups).map(([k, g]) =>
+      `<span class="grp${g.unsure?' unsure':''}">${faces(g.ids)}${k.replace(/\?$/, '')}${g.unsure?' <span class="faint">(confirm)</span>':''}</span>`).join('');
+    const wx = d.wx ? PLACES[d.wx] : null;
+    const flights = (d.flights||[]).map(([who, txt, unsure]) =>
+      `<div class="row">${faces(who)}<span>${txt}${unsure&&unsure.length?` <span class="faint">(${names(unsure)}: confirm)</span>`:''}</span></div>`).join('');
+    const logistics = [
+      flights && `<div class="box"><div class="k">✈️ Flights</div>${flights}</div>`,
+      d.stay && `<div class="box"><div class="k">🏨 Stay</div>${d.stay}</div>`,
+      d.car && `<div class="box"><div class="k">🚗 Car</div>${d.car}</div>`,
+    ].filter(Boolean).join('');
+    html += `<article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return w.p && w.p !== 'home'; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
+      <div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${MONTHS[dt.getMonth()]} ${dt.getFullYear()}</span><span class="type">${d.type}</span></div>
+      <div class="body">
+        <div class="top"><div><h4>${d.title}</h4></div>
+          ${wx ? `<div class="wx" id="wx-${d.d}">${wx.name.split(' (')[0]} · ${typical(wx)}<span class="src">typical for the season</span></div>` : ''}</div>
+        <div class="where">${whereHtml}</div>
+        ${logistics ? `<div class="grid2">${logistics}</div>` : ''}
+        <ul class="acts">${d.acts.map(a => { const [t, x] = a.split('|'); return `<li><span class="t">${t}</span><span>${x}</span></li>`; }).join('')}</ul>
+        ${d.booked ? `<div class="chips">${d.booked.map(b => `<span class="pill ok">✓ ${b}</span>`).join('')}</div>` : ''}
+        ${(d.tips||[]).map(t => `<div class="tip">💡 ${t}</div>`).join('')}
+      </div></article>`;
+  });
+  $('#days').innerHTML = html + '</div>';
+  $('#jumpToday').addEventListener('click', () => { const el = document.getElementById('day-' + todayStr); if (el) el.scrollIntoView(); });
+  const t = document.getElementById('day-' + todayStr); if (t) t.classList.add('today');
+})();
+
+/* ============================================================
+   Local guide cards
+   ============================================================ */
+(function guides(){
+  const order = ['she','sha','pek','mel','zqn','dsd','tek','chc','npe','akl','wai','rot','hob','syd','gc','gor','phi'];
+  const html = order.map(id => {
+    const pl = PLACES[id];
+    const dates = [], who = new Set();
+    DAYS.forEach(d => {
+      (d.stops||[]).forEach(s => { const sp = typeof s === 'string' ? s : s.p; if (sp !== id) return;
+        dates.push(d.d);
+        const ws = typeof s === 'string' ? PEOPLE.map(p => p.id).filter(pid => { const w = W(d,pid); return w.p && w.p!=='home' && w.p!=='air'; }) : s.who;
+        ws.forEach(x => who.add(x)); });
+    });
+    const fmt = s => { const t = parseD(s); return `${MONTHS[t.getMonth()]} ${t.getDate()}`; };
+    const when = dates.length ? (dates.length === 1 ? fmt(dates[0]) : `${fmt(dates[0])} – ${fmt(dates[dates.length-1])}`) : '';
+    const list = (h, arr) => arr && arr.length ? `<h5>${h}</h5><ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+    return `<div class="guide" data-who="${[...who].join(' ')}">
+      <div class="gh"><div><h3>${pl.name}</h3><div class="when">${when}</div></div><div class="gfaces">${[...who].map(avatar).join('')}</div></div>
+      <div class="clim"><span>${typical(pl)}</span>${pl.sunset?`<span>🌅 Sunset ${pl.sunset}</span>`:''}</div>
+      <div class="muted" style="font-size:.85rem">${pl.note}</div>
+      ${list('Do', pl.todo)}${list('Eat & drink', pl.eat)}${list('Know', pl.know)}
+    </div>`;
+  }).join('');
+  $('#guideList').innerHTML = html;
+})();
+
+/* ============================================================
+   Map
+   ============================================================ */
+let map, layers = {}, routeLayer;
+(function initMap(){
+  if (!window.L) { $('#map').innerHTML = '<p style="padding:20px">Map unavailable offline.</p>'; return; }
+  map = L.map('map', {scrollWheelZoom:false, worldCopyJump:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom:18}).addTo(map);
+  const visits = {};
+  DAYS.forEach(d => (d.stops||[]).forEach(s => {
+    const id = typeof s === 'string' ? s : s.p;
+    const who = typeof s === 'string' ? PEOPLE.map(p=>p.id).filter(pid => { const w = W(d,pid); return w.p && w.p!=='home' && w.p!=='air'; }) : s.who;
+    (visits[id] = visits[id] || []).push({d:d.d, who});
+  }));
+  Object.entries(visits).forEach(([id, vs]) => {
+    const pl = PLACES[id];
+    const icon = L.divIcon({className:'', html:`<div class="pin">${pl.code}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
+    const fmt = s => { const t = parseD(s); return `${DOW[t.getDay()]} ${MONTHS[t.getMonth()]} ${t.getDate()}`; };
+    const rows = vs.map(v => `<div><a href="#day-${v.d}">${fmt(v.d)}</a> · ${names(v.who)}</div>`).join('');
+    layers[id] = L.marker([pl.lat, pl.lon], {icon}).addTo(map).bindPopup(`<b>${pl.name}</b>${pl.hi!==undefined?`<div class="muted">${typical(pl)}</div>`:''}${rows}`);
+  });
+  drawRoutes();
+  zoom('all');
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoom(b.dataset.zoom)));
+})();
+function drawRoutes(){
+  if (!map) return;
+  if (routeLayer) routeLayer.remove();
+  routeLayer = L.layerGroup().addTo(map);
+  const ids = active === 'all' ? PEOPLE.map(p => p.id) : [active];
+  ids.forEach((pid, i) => {
+    const pts = ROUTES[pid].map(id => [PLACES[id].lat, PLACES[id].lon]);
+    L.polyline(pts, {color:P[pid].color, weight: active==='all'?2.5:4, opacity:.85, dashArray: active==='all' ? (i%2? '6 6':null) : null}).addTo(routeLayer);
+  });
+}
+function zoom(z){
+  if (!map) return;
+  const sets = {cn:['she','sha','pek','icn'], nz:['zqn','dsd','tek','chc','npe','akl','wai','rot','hob'], au:['syd','gc','mel','gor','phi']};
+  const ids = z === 'all' ? Object.keys(layers) : sets[z].filter(id => layers[id]);
+  map.fitBounds(L.latLngBounds(ids.map(id => [PLACES[id].lat, PLACES[id].lon])), {padding:[30,30]});
+}
+
+/* ============================================================
+   Filter
+   ============================================================ */
+function applyFilter(){
+  document.querySelectorAll('#matrix tbody tr').forEach(tr => tr.classList.toggle('dim', active !== 'all' && tr.dataset.p !== active));
+  document.querySelectorAll('.day, .guide').forEach(el => el.classList.toggle('dim', active !== 'all' && !el.dataset.who.split(' ').includes(active)));
+  drawRoutes();
+  if (map && active !== 'all') {
+    const pts = ROUTES[active].map(id => [PLACES[id].lat, PLACES[id].lon]);
+    map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
+  } else if (map) zoom('all');
+}
+
+/* ============================================================
+   Live forecasts (Open-Meteo, up to ~16 days ahead)
+   ============================================================ */
+(async function forecasts(){
+  const now = parseD(todayStr), horizon = new Date(now.getTime() + 15 * 86400000);
+  const want = DAYS.filter(d => d.wx && parseD(d.d) >= now && parseD(d.d) <= horizon);
+  if (!want.length) return;
+  const byPlace = {};
+  want.forEach(d => (byPlace[d.wx] = byPlace[d.wx] || []).push(d.d));
+  const codeIcon = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️';
+  await Promise.all(Object.entries(byPlace).map(async ([id, dates]) => {
+    const pl = PLACES[id];
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${pl.lat}&longitude=${pl.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`;
+      const r = await fetch(url); if (!r.ok) return;
+      const j = await r.json(), dd = j.daily; if (!dd) return;
+      const codes = dd.weather_code || dd.weathercode || [];
+      dates.forEach(ds => {
+        const i = dd.time.indexOf(ds); if (i < 0) return;
+        const hi = Math.round(dd.temperature_2m_max[i]), lo = Math.round(dd.temperature_2m_min[i]);
+        const rain = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
+        const el = document.getElementById('wx-' + ds); if (!el) return;
+        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${toF(hi)}°/${toF(lo)}°F · ${hi}°/${lo}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
+      });
+    } catch (e) { /* keep typical values */ }
+  }));
+})();
+</script>
+</body>
+</html>
