@@ -207,7 +207,6 @@ footer{padding:48px 0 60px;color:var(--ink3);font-size:.8rem}
         <span><i style="background:var(--au)"></i>Australia</span>
         <span><i style="background:var(--air)"></i>In the air</span>
         <span><i style="background:var(--home)"></i>Home</span>
-        <span><i style="background:#fff;outline:2px dashed #94a3b8;outline-offset:-2px"></i>Not confirmed in the plan</span>
       </div>
     </div>
   </section>
@@ -398,7 +397,7 @@ const PLACES = {
        eat:['Flat whites and brunch, a Melbourne specialty','Lune Croissanterie','Dumplings in Chinatown (Little Bourke St)'],
        know:['Trams are free inside the CBD Free Tram Zone','Carry a layer: temperatures can swing 15 °C in a day']},
   zqn:{name:'Queenstown', code:'ZQN', region:'nz', lat:-45.03, lon:168.66, hi:21, lo:8, icon:'⛅', note:'Changeable mountain weather; long evenings', sunset:'~9:45 PM',
-       todo:['Shotover Jet through the canyon','Onsen Hot Pools (cedar tubs over the Shotover River)','Arrowtown, a historic gold-rush village 20 min away','Queenstown Hill or Bob\'s Cove walk'],
+       todo:['Shotover Jet through the canyon (booked Dec 27)','Onsen Hot Pools (cedar tubs over the Shotover River)','Arrowtown, a historic gold-rush village 20 min away','Queenstown Hill or Bob\'s Cove walk'],
        eat:['Fergburger (expect lines; order ahead)','Patagonia Chocolates (ice cream on the waterfront)','Cookie Time Cookie Bar'],
        know:['Christmas Day: most shops and supermarkets are closed','It stays light until about 10 PM, so plan dinners late']},
   dsd:{name:'Doubtful Sound', code:'DS', region:'nz', lat:-45.30, lon:166.98, hi:17, lo:9, icon:'🌧️', note:"One of NZ's wettest places; rain means waterfalls",
@@ -452,10 +451,10 @@ const PLACES = {
 const SEGMENTS = {
   1:{name:'China & Melbourne', range:'Dec 17–24', who:'Shane & Sharon (Huiling at home in Shenyang)', color:'#475569'},
   2:{name:'NZ: Queenstown → Tekapo → Napier', range:'Dec 25–30', who:'Shane, Sharon & Huiling; Chelsea joins on Waiheke Dec 30', color:'#047857'},
-  3:{name:'NZ: Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone', color:'#0369a1'},
+  3:{name:'NZ: Auckland & Rotorua', range:'Dec 31–Jan 2', who:'Everyone (Chelsea stays behind when the rest fly to Sydney Jan 2)', color:'#0369a1'},
   4:{name:'Australia', range:'Jan 3–9', who:'Sharon & Huiling (Shane until Jan 4)', color:'#b45309'},
 };
-const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'], ALL4 = ['shane','sharon','huiling','chelsea'];
+const SS = ['shane','sharon'], SSH = ['shane','sharon','huiling'];
 const DAYS = [
   {d:'2026-12-17', seg:1, type:'Remote work', title:'Fly to Asia', wx:null,
    where:{shane:{p:'air',label:'SJC → Seoul'}, sharon:{p:'air',label:'SJC → Seoul'}, huiling:'she', chelsea:{p:null,label:'Joins Dec 30'}},
@@ -503,11 +502,12 @@ const DAYS = [
    acts:['7:30 AM – 7:30 PM|Doubtful Sound full-day wilderness cruise (12 hrs)'],
    booked:['Doubtful Sound cruise'],
    tips:['Fiordland is one of the wettest places in NZ: bring a rain jacket, warm layer and sandfly repellent.']},
-  {d:'2026-12-27', seg:2, type:'Weekend', title:'Nevis Swing & the lakefront', wx:'zqn', stops:['zqn'],
+  {d:'2026-12-27', seg:2, type:'Weekend', title:'Nevis Swing & Shotover Jet', wx:'zqn', stops:['zqn'],
    where:{shane:'zqn', sharon:'zqn', huiling:'zqn', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Queenstown Airbnb',
    car:'Avis one-way ZQN → Christchurch: pick up Dec 27, 7:00 PM',
-   acts:['9:30 AM – 1:00 PM|Nevis Swing 🎢','2:00 PM – 5:30 PM|Queenstown Gardens & waterfront walk','7:00 PM – 7:45 PM|Pick up the Avis rental at ZQN Airport'],
-   booked:['Nevis Swing','Avis (ZQN → CHC)']},
+   acts:['9:30 AM – 1:00 PM|Nevis Swing 🎢','Afternoon|Shotover Jet through the Shotover River canyons 🚤 (exact time on the booking)','Late afternoon|Queenstown Gardens & waterfront walk','7:00 PM – 7:45 PM|Pick up the Avis rental at ZQN Airport'],
+   booked:['Nevis Swing','Shotover Jet','Avis (ZQN → CHC)'],
+   tips:['Shotover Jet leaves from Arthurs Point, about 10 min from town. Expect spray, so wear layers you don\'t mind getting damp.']},
   {d:'2026-12-28', seg:2, type:'Out of office', title:'Golf, Lindis Pass & the stars', wx:'tek', stops:['zqn','tek'],
    where:{shane:'tek', sharon:'tek', huiling:'tek', chelsea:{p:null,label:'Joins Dec 30'}}, stay:'Lake Tekapo Airbnb (1 night)',
    acts:['8:00 AM – 12:30 PM|Golf at Jack\'s Point (18 holes) ⛳','1:30 PM – 5:00 PM|Scenic drive to Lake Tekapo via Lindis Pass (3.5 hrs)','10:30 PM – 11:45 PM|Tekapo stargazing (Chinese-language tour) ✨'],
@@ -541,8 +541,8 @@ const DAYS = [
    booked:['Hobbiton tour'],
    tips:['New Year\'s Day public holiday: many cafés add a surcharge (often ~15%).']},
   {d:'2027-01-02', seg:3, type:'Weekend', title:'Rafting, then Sydney', wx:'rot', stops:['kai','akl','syd'],
-   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:'syd',unsure:true,label:'Sydney?'}},
-   flights:[[ALL4,'QF 116 · AKL 5:30 PM → SYD 7:05 PM', ['chelsea']]],
+   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,label:'Leaves the group in Auckland'}},
+   flights:[[SSH,'QF 116 · AKL 5:30 PM → SYD 7:05 PM']],
    car:'Return the Avis at Auckland Airport',
    stay:'Hyatt Regency Sydney (2 nights)',
    acts:['9:45 AM – 12:00 PM|Kaituna River white-water rafting 🚣','1:00 PM – 4:00 PM|Drive to Auckland Airport & return the car (3 hrs)','5:30 PM|QF 116 to Sydney','9:30 PM – 11:00 PM|Late dinner at Bar Totti\'s'],
@@ -550,39 +550,39 @@ const DAYS = [
    tips:['The Kaituna includes Tutea Falls, a 7 m drop. Bring a full change of clothes.','Tight day: rafting ends at noon, the drive is about 3 hrs, and QF 116 leaves 5:30 PM. Don\'t linger.']},
 
   {d:'2027-01-03', seg:4, type:'Weekend', title:'Sydney Harbour', wx:'syd', stops:['syd'],
-   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Hyatt Regency Sydney',
+   where:{shane:'syd', sharon:'syd', huiling:'syd', chelsea:{p:null,label:'Not on the Australia leg'}}, stay:'Hyatt Regency Sydney',
    acts:['9:45 AM – 11:00 AM|Sydney Opera House guided tour 🎭','11:30 AM – 1:30 PM|Lunch at Sydney Fish Market','2:00 PM – 6:00 PM|Circular Quay, Observatory Hill & Art Gallery of NSW','9:00 PM – 11:00 PM|Drinks at The Baxter Inn'],
    booked:['Opera House tour'],
    tips:["It's Sunday, so The Rocks Markets are running right next to Circular Quay."]},
   {d:'2027-01-04', seg:4, type:'Out of office', title:'Coogee to Bondi; Shane heads home', wx:'syd', stops:['syd',{p:'gc',who:['sharon','huiling']}],
-   where:{shane:{p:'air',label:'SYD → SFO'}, sharon:'gc', huiling:'gc', chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   where:{shane:{p:'air',label:'SYD → SFO'}, sharon:'gc', huiling:'gc', chelsea:{p:null,label:'Not on the Australia leg'}},
    flights:[[['shane'],'SYD 9:40 PM → SFO 7:25 PM (same day)'],[['sharon','huiling'],'SYD 7:20 PM → Gold Coast (OOL) 7:45 PM']],
    stay:'Sharon & Huiling: Dorsett Gold Coast (2 nights)',
    acts:['9:00 AM – 10:30 AM|Brunch at Single O Surry Hills','11:00 AM – 2:30 PM|Coogee to Bondi coastal walk (6 km) 🌊','3:15 PM – 4:45 PM|Late lunch at Deux Frères, Bondi','5:30 PM|Transfer to Sydney Airport'],
    booked:['Deux Frères lunch'],
    tips:['Queensland has no daylight saving: Gold Coast clocks are 1 hr behind Sydney, which is why the flight "lands" 25 min after takeoff.','Shane crosses the date line and lands in SFO at 7:25 PM the same day.']},
   {d:'2027-01-05', seg:4, type:'Out of office', title:'Koalas & surf', wx:'gc', stops:['gc'],
-   where:{shane:'home', sharon:'gc', huiling:'gc', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Dorsett Gold Coast',
+   where:{shane:'home', sharon:'gc', huiling:'gc', chelsea:{p:null,label:'Not on the Australia leg'}}, stay:'Dorsett Gold Coast',
    acts:['9:30 AM – 12:30 PM|Currumbin Wildlife Sanctuary & koala photo 🐨','1:00 PM – 3:30 PM|Go Ride a Wave surf lesson 🏄','6:00 PM – 8:30 PM|Dinner at Rick Shores, Burleigh Heads'],
    booked:['Koala photo','Surf lesson','Rick Shores'],
    tips:['Always swim between the red-and-yellow flags.']},
   {d:'2027-01-06', seg:4, type:'Out of office', title:'Melbourne laneways', wx:'mel', stops:['mel'],
-   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,label:'Not on the Australia leg'}},
    flights:[[['sharon','huiling'],'OOL 9:25 AM → MEL 12:50 PM']], stay:'Lanson Place Parliament Gardens (3 nights)',
    acts:['12:50 PM|Arrive Melbourne & transfer to the city (1 hr)','3:00 PM|Check in to Lanson Place Parliament Gardens','4:00 PM – 7:30 PM|Laneways, Flinders Street & the Yarra','8:00 PM – 9:30 PM|Dinner in the CBD'],
    tips:["It's Wednesday: Queen Victoria Market's Summer Night Market usually runs tonight, an easy dinner option. The day market is closed Wednesdays."]},
   {d:'2027-01-07', seg:4, type:'Out of office', title:'Great Ocean Road', wx:'gor', stops:['gor','mel'],
-   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Lanson Place Parliament Gardens',
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,label:'Not on the Australia leg'}}, stay:'Lanson Place Parliament Gardens',
    acts:['6:50 AM – 8:00 PM|Great Ocean Road full-day tour (13 hrs) 🏞️'],
    booked:['Great Ocean Road tour'],
    tips:['Winding roads all day, so take motion-sickness tablets if needed. Koalas are often seen near Kennett River.']},
   {d:'2027-01-08', seg:4, type:'Out of office', title:'Phillip Island penguins', wx:'phi', stops:['phi','mel'],
-   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,unsure:true,label:'Not in plan'}}, stay:'Lanson Place Parliament Gardens',
+   where:{shane:'home', sharon:'mel', huiling:'mel', chelsea:{p:null,label:'Not on the Australia leg'}}, stay:'Lanson Place Parliament Gardens',
    acts:['Morning|Free: Queen Victoria Market is open Fridays','1:00 PM – 11:00 PM|Phillip Island day trip & Penguin Parade 🐧'],
    booked:['Phillip Island penguins'],
    tips:['Photos aren\'t allowed at the Penguin Parade, and it gets cold and windy after sunset. Bring a jacket.']},
   {d:'2027-01-09', seg:4, type:'Weekend', title:'Flying home', wx:'mel', stops:['mel'],
-   where:{shane:'home', sharon:{p:'air',label:'MEL → SFO'}, huiling:{p:'air',label:'MEL → Shenyang'}, chelsea:{p:null,unsure:true,label:'Not in plan'}},
+   where:{shane:'home', sharon:{p:'air',label:'MEL → SFO'}, huiling:{p:'air',label:'MEL → Shenyang'}, chelsea:{p:null,label:'Not on the Australia leg'}},
    flights:[[['sharon'],'UA 61 · MEL 12:45 PM → SFO 8:10 AM (same day)'],[['huiling'],'MEL 12:00 PM → SHE 11:50 PM']],
    acts:['9:30 AM|Check out & transfer to Melbourne Airport (45 min)','12:00 PM|Huiling departs for Shenyang','12:45 PM|Sharon departs for San Francisco (UA 61)'],
    tips:['Safe travels! ✈️']},
@@ -593,7 +593,7 @@ const ROUTES = {
   shane:  ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd'],
   sharon: ['she','sha','pek','mel','zqn','dsd','zqn','tek','chc','npe','cap','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel'],
   huiling:['she','zqn','dsd','zqn','tek','chc','akl','wai','akl','rot','hob','rot','kai','akl','syd','gc','mel','gor','mel','phi','mel','she'],
-  chelsea:['wai','akl','rot','hob','rot','kai','akl','syd'],
+  chelsea:['wai','akl','rot','hob','rot','kai','akl'],
 };
 
 /* ============================================================
