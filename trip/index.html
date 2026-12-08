@@ -6,6 +6,7 @@
 <title>NZ & Australia 2026–27 Trip</title>
 <meta name="description" content="Day-by-day plan for the Dec 2026 – Jan 2027 China, New Zealand & Australia trip: who's where, flights, stays, weather and local tips.">
 <meta name="robots" content="noindex, nofollow">
+<script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("trip-lang");l=(q==="zh"||q==="en")?q:(s==="zh"||s==="en")?s:/^zh/i.test(navigator.language||"")?"zh":"en";}catch(e){}document.documentElement.lang=l==="zh"?"zh-Hans":"en";})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d1d1f'/%3E%3Cpath d='M6 23 13 11l4 6 3-4 6 10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,10 +243,24 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
   .matrix tbody th{min-width:120px;padding-left:14px}
   #map{height:400px}
 }
+/* Language switch: pinned to the top-right corner */
+.lang{position:fixed;top:10px;right:max(12px,env(safe-area-inset-right));z-index:1100;display:flex;gap:2px;padding:3px;border-radius:980px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.08)}
+.lang button{font:600 12px/1 var(--font);letter-spacing:0;border:0;background:none;color:var(--ink2);padding:7px 10px;border-radius:980px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button:hover{color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff;cursor:default}
+.lang button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.navlinks{margin-right:104px}
+@media (max-width:1068px){ #peoplebar{padding-right:96px;padding-left:96px} }
+@media (max-width:734px){ .lang{position:absolute} #peoplebar{padding-left:0;padding-right:0} }
+/* Simplified Chinese */
+html:lang(zh){--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Helvetica Neue",Inter,Helvetica,Arial,sans-serif}
+html:lang(zh) body,html:lang(zh) body *{letter-spacing:0 !important}
+html:lang(zh) .hero h1{line-height:1.15}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button></div>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -378,6 +393,40 @@ footer{margin-top:96px;padding-top:18px;padding-bottom:44px;border-top:1px solid
   Map data © OpenStreetMap contributors. Forecasts from Open-Meteo.
 </footer>
 
+<script>
+/* ============================================================
+   Language: English / Simplified Chinese
+   ============================================================ */
+const LANG = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+const ZH = {"Shenyang":"沈阳","Bitterly cold, dry, windy":"严寒、干燥、多风","Mukden Palace (Shenyang Imperial Palace), a UNESCO site":"沈阳故宫，世界文化遗产","Zhongjie pedestrian street for snacks and shopping":"中街步行街，吃小吃、逛街","Beiling Park and the Zhaoling tomb, beautiful in snow":"北陵公园和昭陵，雪景很美","锅包肉 Guobaorou (crispy sweet-and-sour pork)":"锅包肉","老边饺子 Laobian dumplings":"老边饺子","东北烧烤 Dongbei barbecue":"东北烧烤","Phone batteries drain fast in the cold; keep them in an inside pocket":"天冷手机掉电快，放在贴身的内袋里","Hand warmers help on the walk from car to door":"从车到门口这一小段路，暖宝宝很管用","Shanghai":"上海","Damp chill; many buildings lightly heated":"湿冷；很多室内暖气不足","The Bund at night, looking across to Lujiazui":"夜游外滩，眺望陆家嘴","Yu Garden and the old town":"豫园和老城厢","Wukang Road and the Former French Concession on foot":"步行武康路和老法租界","Shanghai Tower observation deck":"上海中心观光厅","小笼包 Xiaolongbao":"小笼包","生煎 Shengjian (pan-fried buns)":"生煎","葱油拌面 Scallion-oil noodles":"葱油拌面","Cora's wedding banquet is Dec 20; pack the outfit in your carry-on":"Cora 的婚宴在12月20日，礼服放随身行李","Beijing":"北京","Sunny, very dry, cold wind":"晴朗、非常干燥、寒风大","Forbidden City (book online in advance with a passport; closed Mondays)":"故宫（需凭护照提前网上预约；周一闭馆）","Temple of Heaven in the morning":"上午逛天坛","Hutongs around Shichahai. Houhai becomes an ice rink once it freezes (usually late Dec)":"什刹海一带的胡同。后海结冰后会变成冰场（通常在12月下旬）","Jingshan Park for the view over the palace":"登景山公园俯瞰故宫","北京烤鸭 Peking duck":"北京烤鸭","铜锅涮肉 Copper-pot lamb hotpot":"铜锅涮肉","炸酱面 Zhajiangmian":"炸酱面","Real-name bookings: have passports handy for sights and trains":"景点和火车都是实名制，护照随身带好","Lip balm and moisturizer: it is very dry":"带上润唇膏和保湿霜：非常干燥","Red-eye CA 165 leaves 1:15 AM Dec 24, so you leave the evening of Dec 23":"红眼航班 CA 165 于12月24日凌晨1:15起飞，所以23日晚上就要出发","Melbourne":"墨尔本","\"Four seasons in one day\"; heatwaves possible":"“一天四季”；可能遇到热浪","Hosier Lane and the laneways (Degraves St, Centre Place)":"霍西尔涂鸦巷和各条小巷（Degraves St、Centre Place）","Queen Victoria Market: open Tue/Thu/Fri/Sat/Sun; Summer Night Market on Wednesday evenings":"维多利亚女王市场：周二、四、五、六、日开放；周三晚上有夏日夜市","Royal Botanic Gardens and the Shrine of Remembrance":"皇家植物园和战争纪念馆","Federation Square and a Yarra River walk":"联邦广场，沿亚拉河散步","Flat whites and brunch, a Melbourne specialty":"馥芮白和早午餐，墨尔本特色","Lune Croissanterie":"Lune 可颂店","Dumplings in Chinatown (Little Bourke St)":"唐人街（Little Bourke St）吃饺子","Trams are free inside the CBD Free Tram Zone":"CBD 免费电车区内坐电车免费","Carry a layer: temperatures can swing 15 °C in a day":"多带一件外套：一天温差可达 15 °C","Queenstown":"皇后镇","Changeable mountain weather; long evenings":"山区天气多变；傍晚很长","Shotover Jet through the canyon (booked Dec 27)":"Shotover 喷射快艇穿越峡谷（已订12月27日）","Onsen Hot Pools (cedar tubs over the Shotover River)":"Onsen 温泉（俯瞰 Shotover 河的雪松木桶）","Arrowtown, a historic gold-rush village 20 min away":"箭镇，20分钟车程的淘金热历史小镇","Queenstown Hill or Bob's Cove walk":"皇后镇山或 Bob's Cove 步道","Fergburger (expect lines; order ahead)":"Fergburger 汉堡（要排队，可以提前点单）","Patagonia Chocolates (ice cream on the waterfront)":"Patagonia Chocolates（湖边吃冰淇淋）","Cookie Time Cookie Bar":"Cookie Time 饼干店","Christmas Day: most shops and supermarkets are closed":"圣诞节当天大多数商店和超市关门","It stays light until about 10 PM, so plan dinners late":"天要到晚上10点左右才黑，晚饭可以安排晚一点","Doubtful Sound":"神奇湾","One of NZ's wettest places; rain means waterfalls":"新西兰最多雨的地方之一；下雨就有瀑布","Day trip: coach to Manapouri, boat across Lake Manapouri, over Wilmot Pass, then the cruise":"一日游：大巴到马纳普里，乘船横渡马纳普里湖，翻过威尔莫特山口，再坐游船","Look for dolphins, fur seals and penguins":"留意海豚、海狗和企鹅","Bring a rain jacket, warm layer and sandfly repellent":"带上雨衣、保暖衣物和防沙蝇驱虫剂","Check whether lunch is included; pack snacks either way":"确认是否含午餐；无论如何都带些零食","Lake Tekapo":"特卡波湖","Dry and clear; cold nights":"干燥晴朗；夜里冷","Church of the Good Shepherd at sunset":"日落时的好牧羊人教堂","Tekapo Springs hot pools":"Tekapo Springs 温泉","Mt John summit and Astro Café":"约翰山山顶和 Astro Café","Lake Pukaki lookout over Aoraki/Mt Cook":"普卡基湖观景点，远眺奥拉基/库克山","Mt Cook Alpine Salmon (shop at Lake Pukaki)":"库克山高山三文鱼（普卡基湖边的店）","Part of the Aoraki Mackenzie Dark Sky Reserve. The 10:30 PM stargazing can be near freezing, so wear the warmest layer":"这里属于奥拉基麦肯齐国际暗夜保护区。晚上22:30观星时气温可能接近冰点，穿上最厚的衣服","Lupins bloom around the lakes in early summer":"初夏湖边开满鲁冰花","Christchurch":"基督城","Mild, can be windy (nor'westers)":"温和，可能刮大风（西北风）","Hay Station farm experience (booked)":"Hay Station 农场体验（已预订）","Botanic Gardens and the Avon River":"植物园和雅芳河","Riverside Market for a quick bite":"河畔市场简单吃点","Return the car by 5:30 PM, before the evening flights":"17:30前还车，赶傍晚的航班","Napier & Hawke's Bay":"纳皮尔与霍克斯湾","One of NZ's sunniest regions":"新西兰日照最充足的地区之一","Art Deco walk: the city was rebuilt in Art Deco style after the 1931 earthquake":"装饰艺术建筑漫步：1931年地震后，全城按装饰艺术风格重建","Marine Parade at sunset":"日落时的海滨大道","Te Mata Peak views (Havelock North)":"蒂马塔峰观景（Havelock North）","Cape Kidnappers golf (booked); the gannet colony is nearby":"绑匪角高尔夫（已预订）；附近有塘鹅栖息地","Hawke's Bay wineries: Craggy Range, Mission Estate":"霍克斯湾酒庄：Craggy Range、Mission Estate","Return the Avis at Napier Airport by 4:00 PM on Dec 30":"12月30日16:00前在纳皮尔机场归还 Avis 租车","Cape Kidnappers":"绑匪角","Auckland":"奥克兰","Warm and humid, passing showers":"温暖潮湿，偶有阵雨","Viaduct Harbour and Wynyard Quarter":"高架桥港和温耶德区","Maungawhau / Mt Eden summit":"伊甸山（Maungawhau）山顶","Sky Tower":"天空塔","Shane & Sharon's Auckland hotel for Dec 30 is still TBD in the plan":"Shane 和 Sharon 12月30日在奥克兰的酒店还没定","Allow 3 hours for the Rotorua ↔ Auckland Airport drive":"罗托鲁瓦 ↔ 奥克兰机场开车要留出3小时","Waiheke Island":"激流岛","Beachy and warm":"海滩风情，温暖","Wedding festivities (Huiling & Chelsea, Dec 30)":"婚礼庆典（Huiling 和 Chelsea，12月30日）","Vineyards: Mudbrick, Cable Bay":"酒庄：Mudbrick、Cable Bay","Oneroa Beach":"奥尼罗阿海滩","The ferry from downtown Auckland takes about 40 min":"从奥克兰市中心坐渡轮约40分钟","Rotorua":"罗托鲁瓦","Mild; geothermal steam everywhere":"温和；到处冒着地热蒸汽","Te Puia evening experience and Redwoods Nightlights (booked for NYE)":"Te Puia 夜间体验和红木森林灯光秀（已订跨年夜）","Polynesian Spa hot pools on the lake":"湖边的波利尼西亚温泉","Kuirau Park: free bubbling mud pools in town":"奎劳公园：市区里免费看冒泡的泥浆池","Eat Streat for dinner":"Eat Streat 美食街吃晚饭","Hāngī-style food (it is part of the Te Puia buffet)":"毛利 Hāngī 地热焖烤（Te Puia 自助餐里就有）","The sulphur smell is normal and you stop noticing it":"硫磺味很正常，待一会儿就闻不到了","Holiday surcharges at cafés on Dec 31–Jan 1":"12月31日至1月1日咖啡馆收节假日附加费","Hobbiton":"霍比特人村","Rolling farmland near Matamata":"马塔马塔附近连绵起伏的农场","Movie Set tour (booked, Jan 1)":"电影片场导览（已预订，1月1日）","The standard tour includes a drink at the Green Dragon Inn":"标准团含在绿龙酒馆喝一杯","About 1 hr drive from Rotorua":"距罗托鲁瓦约1小时车程","Kaituna River":"凯图纳河","Sydney":"悉尼","Hot, humid, extreme UV":"炎热潮湿，紫外线极强","Opera House tour (booked)":"歌剧院导览（已预订）","Harbour Bridge walk or BridgeClimb":"步行海港大桥或攀爬大桥","Manly ferry from Circular Quay, the best-value harbour cruise":"从环形码头坐渡轮去曼利，性价比最高的海港游船","The Rocks Markets (weekends)":"岩石区市集（周末）","Coogee to Bondi coastal walk (planned Jan 4)":"库吉到邦迪海岸步道（计划1月4日）","Bar Totti's (booked)":"Bar Totti's（已预订）","Sydney Fish Market (planned lunch)":"悉尼鱼市场（计划午餐）","Single O Surry Hills (planned brunch)":"Single O Surry Hills（计划早午餐）","Tap any contactless card on trains and ferries":"火车和渡轮直接刷非接触式银行卡","Swim between the red-and-yellow flags":"在红黄旗之间游泳","Gold Coast":"黄金海岸","Hot and humid; afternoon storms":"炎热潮湿；午后常有雷雨","Currumbin Wildlife Sanctuary (booked)":"可伦宾野生动物保护区（已预订）","Burleigh Heads National Park headland walk":"伯利角国家公园海岬步道","SkyPoint observation deck at Surfers Paradise":"冲浪者天堂 SkyPoint 观景台","Rick Shores (booked)":"Rick Shores（已预订）","Burleigh Pavilion for sunset drinks":"Burleigh Pavilion 看日落喝一杯","Queensland has no daylight saving: 1 hr behind Sydney and Melbourne":"昆士兰没有夏令时：比悉尼和墨尔本晚1小时","Sun sets around 6:45 PM, much earlier than in Sydney":"日落约在18:45，比悉尼早很多","Great Ocean Road":"大洋路","Coastal and changeable; windy at the cliffs":"海岸天气多变；悬崖边风大","Twelve Apostles and Loch Ard Gorge":"十二门徒岩和洛克阿德峡谷","Koala spotting around Kennett River":"在肯尼特河一带找考拉","Rainforest stop in the Otways":"奥特威雨林停留","13-hour day on winding roads; take motion-sickness tablets if needed":"一整天13小时都是弯弯曲曲的山路；需要的话吃晕车药","Phillip Island":"菲利普岛","Cold and windy after dark":"天黑后又冷又大风","Penguin Parade at sunset (booked)":"日落企鹅归巢（已预订）","Nobbies boardwalk and Koala Conservation Reserve if time allows":"有时间的话去 Nobbies 木栈道和考拉保护区","Photos are not allowed at the Penguin Parade":"企鹅归巢禁止拍照","Bring a warm jacket: it is cold on the beach stands at night":"带件保暖外套：晚上海滩看台很冷","China & Melbourne":"中国与墨尔本","Shane & Sharon (Huiling at home in Shenyang)":"Shane 和 Sharon（Huiling 在沈阳家里）","NZ: Queenstown → Tekapo → Napier":"新西兰：皇后镇 → 特卡波 → 纳皮尔","Queenstown → Napier":"皇后镇 → 纳皮尔","Shane, Sharon & Huiling; Chelsea lands in Auckland Dec 27 and heads to Waiheke with Huiling Dec 29":"Shane、Sharon 和 Huiling；Chelsea 12月27日到奥克兰，12月29日和 Huiling 去激流岛","NZ: Auckland & Rotorua":"新西兰：奥克兰与罗托鲁瓦","Auckland & Rotorua":"奥克兰与罗托鲁瓦","Everyone (Chelsea stays behind when the rest fly to Sydney Jan 2)":"全员（1月2日其他人飞悉尼，Chelsea 留下）","Australia":"澳大利亚","Sharon & Huiling (Shane until Jan 4)":"Sharon 和 Huiling（Shane 待到1月4日）","Remote work":"远程办公","Fly to Asia":"飞往亚洲","Flying to Shenyang":"飞往沈阳","Arrives Dec 27":"12月27日到","Depart San Jose (SJC)":"从圣何塞（SJC）出发","In transit":"转机途中","Remote work during layovers & transit (8 hrs)":"转机和中转时远程办公（8小时）","Long haul: download work files for offline use and keep a power bank handy.":"长途飞行：提前下载工作文件以便离线使用，备好充电宝。","Out of office":"休假","Arrive in Shenyang":"抵达沈阳","Connect at Incheon (ICN), staying airside · 4h 15m":"仁川（ICN）转机，不出机场 · 4小时15分","CZ 672 to Shenyang":"乘 CZ 672 飞沈阳","Arrive Shenyang (SHE)":"抵达沈阳（SHE）","Late-night food & check-in":"吃宵夜，办理入住","Shenyang nights drop to about −15 °C. Keep the down jacket in your carry-on.":"沈阳夜间低至约 −15 °C。羽绒服放随身行李。","Weekend":"周末","Shenyang with Huiling":"和 Huiling 在沈阳","Family visit & activities with Huiling":"和 Huiling 探亲、活动","Welcome dinner in Shenyang":"沈阳接风晚宴","Shanghai: Cora's wedding":"上海：Cora 的婚礼","Arrive Shanghai Pudong (PVG) & check in":"抵达上海浦东（PVG），办理入住","Rest & wedding prep":"休息，准备婚礼","Cora's wedding banquet & reception 💍":"Cora 的婚宴 💍","Dinner & hangout with the YY family":"和 YY 一家吃饭聚会","Fly to Beijing":"飞往北京","Fly Shanghai Hongqiao (SHA) → Beijing (PEK)":"上海虹桥（SHA）飞北京（PEK）","Remote work & errands":"远程办公，办点杂事","Family dinner in Beijing":"北京家宴","Beijing (until the red-eye)":"北京（待到红眼航班）","Final packing & pre-flight rest":"最后收拾行李，起飞前休息","Red-eye: CA 165 departs 1:15 AM, just after midnight tonight. Head to Beijing Capital (PEK) this evening.":"红眼航班：CA 165 今晚过了午夜、凌晨1:15起飞。傍晚就去北京首都机场（PEK）。","Holiday":"假期","Christmas Eve in Melbourne":"墨尔本平安夜","Shenyang → NZ":"沈阳 → 新西兰","PARKROYAL Melbourne Airport (1 night)":"PARKROYAL 墨尔本机场酒店（1晚）","Arrive Melbourne Airport (MEL T2)":"抵达墨尔本机场（MEL T2）","Check in to PARKROYAL Melbourne Airport":"入住 PARKROYAL 墨尔本机场酒店","Dinner & an early night":"吃晚饭，早点休息","PARKROYAL Melbourne Airport":"PARKROYAL 墨尔本机场酒店","The airport hotel sets up the 8:00 AM flight to Queenstown tomorrow. 🎄":"住机场酒店，方便明早8:00飞皇后镇。🎄","Christmas in Queenstown":"皇后镇过圣诞","Shenyang → ZQN · arrives 12:40 PM":"沈阳 → ZQN · 12:40 到达","Queenstown Airbnb (3 nights)":"皇后镇 Airbnb（3晚）","Meet at the airport & taxi to town (30 min)":"机场会合，打车进城（30分钟）","Check in to the Queenstown Airbnb":"入住皇后镇 Airbnb","Skyline Gondola & Christmas dinner 🎄":"天际线缆车和圣诞晚餐 🎄","Skyline Luge rides":"天际线滑车","Skyline Gondola & Christmas dinner":"天际线缆车和圣诞晚餐","Huiling lands 12:40 PM and Shane & Sharon 1:10 PM, so meet at arrivals.":"Huiling 12:40 落地，Shane 和 Sharon 13:10 落地，在到达厅会合。","Christmas Day: most NZ shops and supermarkets are closed. Grab breakfast supplies at the airport.":"圣诞节当天新西兰大多数商店和超市关门。在机场买好早餐。","Queenstown Airbnb":"皇后镇 Airbnb","Doubtful Sound full-day wilderness cruise (12 hrs)":"神奇湾全天荒野游船（12小时）","Doubtful Sound cruise":"神奇湾游船","Fiordland is one of the wettest places in NZ: bring a rain jacket, warm layer and sandfly repellent.":"峡湾地区是新西兰最多雨的地方之一：带上雨衣、保暖衣物和防沙蝇驱虫剂。","Nevis Swing & Shotover Jet":"内维斯大秋千和 Shotover 喷射快艇","Auckland (lands tonight)":"奥克兰（今晚到）","Avis one-way ZQN → Christchurch: pick up Dec 27, 7:00 PM":"Avis 单程租车 ZQN → 基督城：12月27日19:00取车","Nevis Swing 🎢":"内维斯大秋千 🎢","Shotover Jet through the Shotover River canyons 🚤 (Shane, Sharon & Huiling)":"Shotover 喷射快艇穿越 Shotover 河峡谷 🚤（Shane、Sharon 和 Huiling）","Late afternoon":"傍晚","Queenstown Gardens & waterfront walk":"皇后镇花园和湖边散步","Pick up the Avis rental at ZQN Airport":"在 ZQN 机场取 Avis 租车","Night":"晚上","Chelsea lands in Auckland ✈️":"Chelsea 抵达奥克兰 ✈️","Nevis Swing":"内维斯大秋千","Shotover Jet":"Shotover 喷射快艇","Avis (ZQN → CHC)":"Avis（ZQN → CHC）","Shotover Jet leaves from Arthurs Point, about 10 min from town, so head out by 2:30 PM. Expect spray, so wear layers you don't mind getting damp.":"Shotover 喷射快艇从 Arthurs Point 出发，离镇上约10分钟，14:30前出门。会溅水，穿不怕弄湿的衣服。","Golf, Lindis Pass & the stars":"高尔夫、林迪斯山口和星空","Lake Tekapo Airbnb (1 night)":"特卡波湖 Airbnb（1晚）","Golf at Jack's Point (18 holes) ⛳":"在 Jack's Point 打高尔夫（18洞）⛳","Scenic drive to Lake Tekapo via Lindis Pass (3.5 hrs)":"经林迪斯山口自驾去特卡波湖（3.5小时）","Tekapo stargazing (Chinese-language tour) ✨":"特卡波观星（中文团）✨","Jack's Point golf":"Jack's Point 高尔夫","Stargazing":"观星","Fuel up in Cromwell or Omarama: Lindis Pass is a long mountain stretch.":"在克伦威尔或奥马拉马加满油：林迪斯山口是很长的一段山路。","Stargazing starts after 10:30 PM and it gets cold, so bring the warmest layer.":"观星22:30以后开始，会很冷，带上最厚的衣服。","Farm day, then the group splits":"农场一日，然后分头行动","Swiss-Belhotel Napier (1 night)":"Swiss-Belhotel Napier（1晚）","Return the Avis in Christchurch by 5:30 PM":"17:30前在基督城归还 Avis","Shane & Sharon pick up Avis at Napier Airport":"Shane 和 Sharon 在纳皮尔机场取 Avis","Hay Station farm experience 🐑":"Hay Station 农场体验 🐑","Scenic drive to Christchurch; return the car by 5:30 PM":"自驾去基督城；17:30前还车","Huiling flies Christchurch → Auckland":"Huiling 从基督城飞奥克兰","Shane & Sharon fly Christchurch → Napier":"Shane 和 Sharon 从基督城飞纳皮尔","Huiling lands in Auckland and meets Chelsea":"Huiling 抵达奥克兰，和 Chelsea 会合","Shane & Sharon pick up the Avis at Napier Airport & check in":"Shane 和 Sharon 在纳皮尔机场取 Avis，办理入住","Evening":"晚上","Huiling & Chelsea take the ferry to Waiheke Island ⛴️":"Huiling 和 Chelsea 坐渡轮去激流岛 ⛴️","Hay Station":"Hay Station 农场","Air NZ flights":"新西兰航空航班","Avis Napier":"Avis 纳皮尔","Swiss-Belhotel Napier":"Swiss-Belhotel Napier","Cape Kidnappers & Waiheke":"绑匪角和激流岛","Auckland (hotel TBD)":"奥克兰（酒店待定）","Return the Avis at NPE by 4:00 PM":"16:00前在 NPE 归还 Avis","Pick up the Avis SUV at AKL 6:00 PM (until Jan 2)":"18:00在 AKL 取 Avis SUV（租到1月2日）","Shane & Sharon: Cape Kidnappers golf ⛳":"Shane 和 Sharon：绑匪角高尔夫 ⛳","Return the Avis at Napier Airport":"在纳皮尔机场归还 Avis","Fly Napier → Auckland & check in":"纳皮尔飞奥克兰，办理入住","Pick up the Avis SUV at Auckland Airport":"在奥克兰机场取 Avis SUV","Huiling & Chelsea: Waiheke Island wedding festivities 💍":"Huiling 和 Chelsea：激流岛婚礼庆典 💍","Cape Kidnappers golf":"绑匪角高尔夫","Avis (NPE + AKL)":"Avis（NPE + AKL）","New Year's Eve in Rotorua":"罗托鲁瓦跨年","JetPark Hotel Rotorua (2 nights)":"JetPark Hotel Rotorua（2晚）","Meet up in Auckland & drive to Rotorua (3.5 hrs)":"奥克兰会合，开车去罗托鲁瓦（3.5小时）","Check in to JetPark Hotel Rotorua":"入住 JetPark Hotel Rotorua","ZORB Rotorua":"罗托鲁瓦 ZORB 悠波球","Te Puia \"Te Pō\" evening experience & buffet":"Te Puia “Te Pō” 夜间体验和自助餐","Redwoods Nightlights 🎆":"红木森林灯光秀 🎆","ZORB":"ZORB 悠波球","Te Puia NYE":"Te Puia 跨年夜","New Zealand is one of the first countries to ring in 2027. 🥂":"新西兰是全球最早迎来2027年的国家之一。🥂","JetPark Hotel Rotorua":"JetPark Hotel Rotorua","Wai Whakaora (The Restorative Journey)":"Wai Whakaora 疗愈温泉之旅","Drive to Hobbiton":"开车去霍比特人村","Hobbiton Movie Set tour 🧙":"霍比特人村电影片场导览 🧙","Hobbiton tour":"霍比特人村导览","New Year's Day public holiday: many cafés add a surcharge (often ~15%).":"元旦公众假期：很多咖啡馆加收附加费（通常约15%）。","Rafting, then Sydney":"漂流，然后飞悉尼","Rafting, then leaves the group in Auckland":"漂流后在奥克兰和大家分开","Hyatt Regency Sydney (2 nights)":"悉尼凯悦酒店（2晚）","Return the Avis at Auckland Airport":"在奥克兰机场归还 Avis","Kaituna River white-water rafting, all four of you (Chelsea too) 🚣":"凯图纳河激流漂流，四个人一起（包括 Chelsea）🚣","Drive to Auckland Airport & return the car (3 hrs)":"开车去奥克兰机场还车（3小时）","QF 116 to Sydney":"乘 QF 116 飞悉尼","Late dinner at Bar Totti's":"Bar Totti's 晚餐","Kaituna rafting":"凯图纳漂流","Bar Totti's":"Bar Totti's","The Kaituna includes Tutea Falls, a 7 m drop. Bring a full change of clothes.":"凯图纳河有一段7米落差的 Tutea 瀑布。带一整套换洗衣服。","Tight day: rafting ends at noon, the drive is about 3 hrs, and QF 116 leaves 5:30 PM. Don't linger.":"行程很紧：漂流中午结束，开车约3小时，QF 116 17:30起飞。别耽搁。","Sydney Harbour":"悉尼港","Not on the Australia leg":"不参加澳大利亚段","Hyatt Regency Sydney":"悉尼凯悦酒店","Sydney Opera House guided tour 🎭":"悉尼歌剧院导览 🎭","Lunch at Sydney Fish Market":"悉尼鱼市场午餐","Circular Quay, Observatory Hill & Art Gallery of NSW":"环形码头、天文台山和新南威尔士美术馆","Drinks at The Baxter Inn":"在 The Baxter Inn 喝一杯","Opera House tour":"歌剧院导览","It's Sunday, so The Rocks Markets are running right next to Circular Quay.":"今天周日，环形码头旁边的岩石区市集开着。","Coogee to Bondi; Shane heads home":"库吉到邦迪；Shane 回家","SYD 7:20 PM → Gold Coast (OOL) 7:45 PM":"SYD 19:20 → 黄金海岸（OOL）19:45","Dorsett Gold Coast (2 nights)":"Dorsett 黄金海岸酒店（2晚）","Brunch at Single O Surry Hills":"Single O Surry Hills 早午餐","Coogee to Bondi coastal walk (6 km) 🌊":"库吉到邦迪海岸步道（6公里）🌊","Late lunch at Deux Frères, Bondi":"邦迪 Deux Frères 午餐","Transfer to Sydney Airport":"前往悉尼机场","Deux Frères lunch":"Deux Frères 午餐","Queensland has no daylight saving: Gold Coast clocks are 1 hr behind Sydney, which is why the flight \"lands\" 25 min after takeoff.":"昆士兰没有夏令时：黄金海岸比悉尼晚1小时，所以航班起飞25分钟就“落地”了。","Shane crosses the date line and lands in SFO at 7:25 PM the same day.":"Shane 跨过国际日期变更线，同一天19:25落地 SFO。","Koalas & surf":"考拉和冲浪","Dorsett Gold Coast":"Dorsett 黄金海岸酒店","Currumbin Wildlife Sanctuary & koala photo 🐨":"可伦宾野生动物保护区，和考拉合影 🐨","Go Ride a Wave surf lesson 🏄":"Go Ride a Wave 冲浪课 🏄","Dinner at Rick Shores, Burleigh Heads":"伯利角 Rick Shores 晚餐","Koala photo":"考拉合影","Surf lesson":"冲浪课","Rick Shores":"Rick Shores","Always swim between the red-and-yellow flags.":"一定要在红黄旗之间游泳。","Melbourne laneways":"墨尔本小巷","Lanson Place Parliament Gardens (3 nights)":"Lanson Place Parliament Gardens（3晚）","Arrive Melbourne & transfer to the city (1 hr)":"抵达墨尔本，进城（1小时）","Check in to Lanson Place Parliament Gardens":"入住 Lanson Place Parliament Gardens","Laneways, Flinders Street & the Yarra":"小巷、弗林德斯街和亚拉河","Dinner in the CBD":"CBD 晚餐","It's Wednesday: Queen Victoria Market's Summer Night Market usually runs tonight, an easy dinner option. The day market is closed Wednesdays.":"今天周三：维多利亚女王市场的夏日夜市通常今晚开，晚饭很方便。白天的市场周三不开。","Lanson Place Parliament Gardens":"Lanson Place Parliament Gardens","Great Ocean Road full-day tour (13 hrs) 🏞️":"大洋路一日游（13小时）🏞️","Great Ocean Road tour":"大洋路一日游","Winding roads all day, so take motion-sickness tablets if needed. Koalas are often seen near Kennett River.":"一整天都是弯弯曲曲的山路，需要的话吃晕车药。肯尼特河附近常能看到考拉。","Phillip Island penguins":"菲利普岛企鹅","Morning":"上午","Free: Queen Victoria Market is open Fridays":"自由活动：维多利亚女王市场周五开放","Phillip Island day trip & Penguin Parade 🐧":"菲利普岛一日游和企鹅归巢 🐧","Photos aren't allowed at the Penguin Parade, and it gets cold and windy after sunset. Bring a jacket.":"企鹅归巢禁止拍照，日落后又冷又大风。带件外套。","Flying home":"回家","MEL → Shenyang":"MEL → 沈阳","Check out & transfer to Melbourne Airport (45 min)":"退房，前往墨尔本机场（45分钟）","Huiling departs for Shenyang":"Huiling 飞回沈阳","Sharon departs for San Francisco (UA 61)":"Sharon 飞往旧金山（UA 61）","Safe travels! ✈️":"一路平安！✈️","Cozy travel layers: long cardigan, joggers and slip-on sneakers":"舒适的旅行叠穿：长款开衫、束脚裤和一脚蹬运动鞋","Long black puffer, beanie, scarf and snow boots for a −15°C arrival":"黑色长款羽绒服、毛线帽、围巾和雪地靴，迎接 −15°C","Cream puffer with a red scarf and beanie, and grippy snow boots":"奶油色羽绒服配红围巾和毛线帽，防滑雪地靴","Emerald midi dress, gold heels and clutch. Skip white, black and bright red":"祖母绿中长裙、金色高跟鞋和手拿包。避开白色、黑色和大红色","Camel wool coat, turtleneck, trousers and loafers for work and dinner":"驼色羊毛大衣、高领毛衣、西裤和乐福鞋，上班、吃饭都合适","Burgundy knee-length puffer, cream scarf and ankle boots":"酒红色及膝羽绒服、奶油色围巾和短靴","Navy wool coat, knit beanie and warm boots for a dry, cold day":"藏青色羊毛大衣、针织帽和保暖靴，应对干冷天气","Summer again: a red tee and linen trousers for Christmas Eve dinner":"又回到夏天：红色T恤配亚麻长裤，去吃平安夜晚餐","Red midi with a denim jacket and sneakers, ready for the luge":"红色中长裙配牛仔外套和运动鞋，方便玩滑车","Waterproof shell, fleece, quick-dry pants and a cap (it rains most days)":"防水冲锋衣、抓绒、速干裤和棒球帽（这里多数日子都下雨）","Windproof jacket, leggings and secure sneakers. Nothing loose for the swing":"防风外套、紧身裤和跟脚的运动鞋。荡秋千别穿宽松的","White polo, navy skort, visor and soft-spike shoes for Jack's Point":"白色 Polo 衫、藏青色裙裤、遮阳帽和软钉球鞋，去 Jack's Point","Jeans, an easy olive layer and boots you don't mind getting muddy":"牛仔裤、一件好穿的橄榄绿外套和不怕弄脏的靴子","Pink polo, charcoal skort and a cap; the clifftop course gets windy":"粉色 Polo 衫、炭灰色裙裤和棒球帽；崖顶球场风大","Something sparkly with a leather jacket; the Redwoods night walk is about 12°C":"闪亮单品配皮夹克；红木森林夜游约 12°C","Utility jacket, white tee, jeans and comfy sneakers for the walking tour":"工装外套、白T恤、牛仔裤和舒适的运动鞋，方便步行导览","Swimsuit under a rash guard, quick-dry shorts and strap-on sandals; helmet and vest are supplied":"防晒衣里面穿泳衣，速干短裤和绑带凉鞋；头盔和救生衣由对方提供","Sundress, straw hat, sunglasses and comfy sandals for the harbour":"吊带裙、草帽、墨镜和舒适的凉鞋，逛海港","Tank, bike shorts, cap and sneakers for 6 km of coast; swimsuit underneath":"背心、骑行短裤、棒球帽和运动鞋，走6公里海岸；里面穿泳衣","Linen shirt, shorts and a wide-brim hat; swimsuit for the surf lesson":"亚麻衬衫、短裤和宽檐帽；冲浪课穿泳衣","Belted trench, white tee, dark jeans and sneakers for the laneways":"系带风衣、白T恤、深色牛仔裤和运动鞋，逛小巷","Light jacket over layers and jeans; the coast is windy and it is a 13-hour day":"轻薄外套叠穿加牛仔裤；海边风大，一整天13小时","Short puffer, beanie and scarf; the beach stands get cold after sunset":"短款羽绒服、毛线帽和围巾；日落后海滩看台很冷","Comfy layers for the long flight home":"舒适叠穿，坐长途航班回家","Dec 17, 2026 – Jan 9, 2027":"2026年12月17日 – 2027年1月9日","China · New Zealand · Australia":"中国 · 新西兰 · 澳大利亚","Shenyang snow and Shanghai wedding lights, Christmas on a Queenstown gondola, New Year's Eve in geothermal Rotorua, then koalas, surf and penguins across Australia.":"沈阳的雪、上海婚礼的灯光、皇后镇缆车上的圣诞节、地热之城罗托鲁瓦的跨年夜，然后在澳大利亚看考拉、冲浪、看企鹅。","See the plan":"查看行程","Who's where ›":"谁在哪里 ›","NZ & Australia":"新澳之旅","Who's where":"谁在哪里","Map":"地图","Days":"每日行程","Guide":"当地指南","Good to know":"实用信息","Each cell is where that person sleeps that night. Tap a cell to jump to the day.":"每一格是这个人当晚住的地方。点格子可跳到那一天。","China (winter)":"中国（冬季）","New Zealand":"新西兰","In the air":"飞行中","Home":"在家","The route":"路线","Pick a person above to trace their path. Tap a stop for dates.":"在上方选一个人查看路线。点站点可看日期。","Everything":"全部","China":"中国","Day by day":"每日行程","Times are local. Weather shows a live forecast once a day is within about two weeks; before that, it's the typical range for the season. Next to each day: an outfit idea for Sharon.":"时间均为当地时间。日期在两周以内时显示实时天气预报，更早则显示往年同期的气温范围。每天旁边附上 Sharon 的穿搭建议。","Jump to today":"跳到今天","Local guide":"当地指南","Typical weather, what to do and what to eat in each stop, beyond what's already booked.":"每一站的典型天气、玩什么、吃什么（已预订项目以外）。","Rules change, so double-check entry requirements on the official sites before flying.":"政策会变，出发前请在官网再次确认入境要求。","🛂 Entry documents":"🛂 入境证件","Passports should be valid for at least 6 months past the return date.":"护照有效期应比回程日期多出至少6个月。","🕒 Time zones":"🕒 时区","California (PST)":"加州（PST）","Shenyang / Shanghai / Beijing":"沈阳 / 上海 / 北京","UTC+8 · +16 h":"UTC+8 · +16 小时","New Zealand (summer time)":"新西兰（夏令时）","UTC+13 · +21 h":"UTC+13 · +21 小时","Sydney & Melbourne (summer time)":"悉尼和墨尔本（夏令时）","UTC+11 · +19 h":"UTC+11 · +19 小时","Gold Coast (Queensland, no DST)":"黄金海岸（昆士兰，无夏令时）","UTC+10 · +18 h":"UTC+10 · +18 小时","Flying home crosses the date line, so you land in California \"earlier\" than you left.":"回程跨越国际日期变更线，所以落地加州的时间会比出发时间“更早”。","💳 Money & phones":"💳 支付与手机","Google, Gmail and WhatsApp are blocked on Chinese Wi-Fi. A roaming plan or travel eSIM from home usually works around this.":"在中国用 Wi-Fi 无法访问 Google、Gmail 和 WhatsApp。用国外的漫游套餐或旅行 eSIM 通常可以解决。","Sydney trains and ferries take contactless cards directly. Melbourne trams are free inside the CBD Free Tram Zone.":"悉尼的火车和渡轮可以直接刷非接触式银行卡。墨尔本 CBD 免费电车区内坐电车免费。","🚗 Driving in New Zealand":"🚗 在新西兰开车","Drives take longer than the map suggests: narrow roads, one-lane bridges (watch the give-way signs) and slow campervans.":"开车时间比地图显示的长：路窄、单车道桥（注意让行标志），还有慢吞吞的房车。","There's no turning on red. Speed cameras are common.":"红灯不能转弯。测速摄像头很多。","Fill up before Lindis Pass (Cromwell or Omarama) and before long rural stretches.":"过林迪斯山口前（在克伦威尔或奥马拉马）和长段乡间公路前都要加满油。","🎒 Packing for two seasons":"🎒 两季行李清单","Rain jacket and sandfly repellent for Fiordland, plus a warm layer for stargazing and the penguins.":"峡湾地区要带雨衣和防沙蝇驱虫剂，观星和看企鹅要带保暖衣物。","Wedding outfits (Shanghai and Waiheke), golf gear, walking shoes, and a change of clothes for rafting and ZORB.":"婚礼服装（上海和激流岛）、高尔夫装备、步行鞋，以及漂流和 ZORB 用的换洗衣服。","Plug adapters: NZ and Australia use Type I (230 V); China uses A/C/I (220 V).":"转换插头：新西兰和澳大利亚用 I 型（230 V）；中国用 A/C/I 型（220 V）。","🎄 Holidays & emergencies":"🎄 节假日与紧急情况","Save hotel addresses offline, and share live location within the group.":"离线保存酒店地址，组内共享实时位置。","Winter up north,<br><span class=\"grad\">summer down under.</span>":"北半球过冬，<br><span class=\"grad\">南半球过夏。</span>","<b>New Zealand:</b> US passport holders need an <b>NZeTA</b> (plus the visitor levy), applied for in the NZeTA app before departure. Other passports, e.g. Chinese, usually need a visitor visa. Check <a href=\"https://www.immigration.govt.nz\">immigration.govt.nz</a>.":"<b>新西兰：</b>美国护照需在出发前通过 NZeTA app 申请 <b>NZeTA</b>（并缴纳旅客税）。其他护照（如中国护照）通常需要访客签证。详见 <a href=\"https://www.immigration.govt.nz\">immigration.govt.nz</a>。","<b>Australia:</b> US passports need an <b>ETA</b> through the AustralianETA app. Other passports may need a visitor visa. Check <a href=\"https://immi.homeaffairs.gov.au\">homeaffairs.gov.au</a>.":"<b>澳大利亚：</b>美国护照需通过 AustralianETA app 申请 <b>ETA</b>。其他护照可能需要访客签证。详见 <a href=\"https://immi.homeaffairs.gov.au\">homeaffairs.gov.au</a>。","<b>China:</b> depends on passport. Flying in via Seoul and out to Australia may qualify for China's <b>240-hour visa-free transit</b>. Confirm with the airline or consulate before booking.":"<b>中国：</b>视护照而定。经首尔入境、离境飞往澳大利亚，可能符合中国的 <b>240小时过境免签</b>。订票前请向航空公司或领事馆确认。","<b>NZ & Australia:</b> tap-to-pay works almost everywhere. Tipping isn't expected.":"<b>新西兰和澳大利亚：</b>几乎所有地方都能刷卡或手机感应支付。不需要给小费。","<b>China:</b> set up <b>Alipay</b> and/or <b>WeChat Pay</b> with a linked Visa/Mastercard before you go; many places don't take cards. Carry a little cash.":"<b>中国：</b>出发前开通 <b>支付宝</b> 和/或 <b>微信支付</b>，并绑定 Visa/Mastercard；很多地方不收银行卡。带一点现金。","Drive on the <b>left</b>. A valid US licence in English is fine for visitors.":"<b>靠左</b>行驶。游客持有效的英文美国驾照即可。","<b>China (−15 °C nights in Shenyang):</b> down jacket, thermals, hat, gloves, lip balm (Beijing is very dry).":"<b>中国（沈阳夜间 −15 °C）：</b>羽绒服、保暖内衣、帽子、手套、润唇膏（北京很干燥）。","<b>NZ & Australia summer:</b> SPF 50+ (UV is extreme), sunglasses, hat, swimwear, and layers for cool evenings.":"<b>新西兰和澳大利亚的夏天：</b>SPF 50+ 防晒霜（紫外线极强）、墨镜、帽子、泳衣，以及晚上降温时加的衣服。","<b>Christmas Day (Dec 25):</b> most NZ shops and supermarkets are closed.":"<b>圣诞节（12月25日）：</b>新西兰大多数商店和超市关门。","<b>Boxing Day, New Year's Day:</b> public holidays in NZ and Australia. Cafés often add a holiday surcharge.":"<b>节礼日、元旦：</b>新西兰和澳大利亚的公众假期。咖啡馆常加收节假日附加费。","<b>Emergency numbers:</b> NZ <b>111</b> · Australia <b>000</b> · China <b>110</b> police / <b>120</b> ambulance.":"<b>紧急电话：</b>新西兰 <b>111</b> · 澳大利亚 <b>000</b> · 中国 <b>110</b> 报警 / <b>120</b> 急救。","Built from the \"2026–27 NZ/Australia Planning\" sheet. Bookings are as listed there; confirm times with each provider. Map data © OpenStreetMap contributors. Forecasts from Open-Meteo.":"根据“2026–27 NZ/Australia Planning”表格制作。预订以表格为准，具体时间请与各商家确认。地图数据 © OpenStreetMap 贡献者。天气预报来自 Open-Meteo。","NZ & Australia 2026–27 Trip":"2026–27 新西兰与澳大利亚之旅","Trip navigation and filters":"行程导航和筛选","Show one person":"只看一个人","Show one part of the trip":"只看一段行程","Map of the trip route":"行程路线地图","days":"天","countries":"个国家","stops":"个地点","flights":"段航班","bookings confirmed":"项预订已确认","First flight: Thu, Dec 17 at 6:15 AM from San Jose.":"首段航班：12月17日（周四）06:15 从圣何塞起飞。","That's a wrap. Welcome home! 🏡":"旅程圆满结束，欢迎回家！🏡","on the road":"在路上","Everyone":"所有人","Show everyone":"显示所有人","All parts":"全部行程","See all parts ›":"查看全部行程 ›","Flights":"航班","Stay":"住宿","Car":"租车","typical for the season":"往年同期","live forecast":"实时预报","Do":"玩什么","Eat & drink":"吃什么","Know":"须知","Sharon's look":"Sharon 的穿搭","Map unavailable offline.":"离线时无法显示地图。","Dec 17–24":"12月17–24日","Dec 25–30":"12月25–30日","Dec 31–Jan 2":"12月31日–1月2日","Jan 3–9":"1月3–9日"};
+// 12-hour clock -> 24-hour clock ("9:30 AM - 1:00 PM" -> "09:30 - 13:00")
+const tm = s => s.replace(/(\d{1,2}):(\d{2}) ?(AM|PM)/g, (_, h, m, ap) => String(h % 12 + (ap === 'PM' ? 12 : 0)).padStart(2, '0') + ':' + m).replace(/ ?\(same day\)/, '（当天）');
+// t(): translate a data string (exact match, else just convert times)
+const t = s => LANG !== 'zh' || s == null ? s : (ZH[s] ?? tm(String(s)));
+// tx(): pick between an English and a Chinese template
+const tx = (en, zh) => LANG === 'zh' ? zh : en;
+(function i18nStatic(){
+  document.querySelectorAll('.lang [data-lang]').forEach(b => { const on = b.dataset.lang === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelector('.lang').addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return;
+    try { localStorage.setItem('trip-lang', b.dataset.lang); } catch (_) {}
+    const q = new URLSearchParams(location.search);
+    if (b.dataset.lang === 'zh') q.set('lang', 'zh'); else q.delete('lang');
+    const qs = q.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    location.reload();
+  });
+  if (LANG !== 'zh') return;
+  document.title = t(document.title);
+  const norm = s => s.replace(/\s+/g, ' ').replace(/&amp;/g, '&').trim();
+  document.querySelectorAll('.hero h1, #practical li, footer').forEach(el => { const z = ZH[norm(el.innerHTML)]; if (z) el.innerHTML = z; });
+  document.querySelectorAll('.hero, nav.people, .sh, .legend, #practical, footer, #map').forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (k && ZH[k]) n.nodeValue = n.nodeValue.replace(k, () => ZH[k]); }
+    [root, ...root.querySelectorAll('[aria-label],[title]')].forEach(el => ['aria-label', 'title'].forEach(a => { const v = el.getAttribute(a); if (v && ZH[v]) el.setAttribute(a, ZH[v]); }));
+  });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ============================================================
@@ -676,7 +725,12 @@ const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function parseD(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
 function ymd(dt){ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
 function W(day, pid){ const w = day.where[pid]; return (w && typeof w === 'object') ? w : {p:w}; }
-function placeLabel(w){ if (w.label) return w.label; if (w.p === 'air') return 'In the air'; if (w.p === 'home') return 'Home'; if (!w.p) return '—'; return PLACES[w.p].name; }
+function placeLabel(w){ if (w.label) return t(w.label); if (w.p === 'air') return t('In the air'); if (w.p === 'home') return t('Home'); if (!w.p) return '—'; return t(PLACES[w.p].name); }
+// dates: "Dec 18" / "12月18日", "Fri" / "周五"
+const DOW_ZH = ['周日','周一','周二','周三','周四','周五','周六'];
+const dow = dt => LANG === 'zh' ? DOW_ZH[dt.getDay()] : DOW[dt.getDay()];
+const mon = dt => LANG === 'zh' ? (dt.getMonth() + 1) + '月' : MONTHS[dt.getMonth()];
+const md = dt => LANG === 'zh' ? `${dt.getMonth() + 1}月${dt.getDate()}日` : `${MONTHS[dt.getMonth()]} ${dt.getDate()}`;
 function cellInfo(w){
   if (!w.p) return {cls:'none', txt:'·'};
   if (w.p === 'air') return {cls:'air', txt:'✈︎'};
@@ -684,7 +738,9 @@ function cellInfo(w){
   return {cls:PLACES[w.p].region, txt:PLACES[w.p].code};
 }
 const faces = ids => `<span class="faces">${ids.map(avatar).join('')}</span>`;
-const names = ids => ids.map(i => P[i].name).join(ids.length === 2 ? ' & ' : ', ').replace(/, ([^,]*)$/, ' & $1');
+const names = ids => LANG === 'zh'
+  ? ids.map(i => P[i].name).join('、').replace(/、([^、]*)$/, ' 和 $1')
+  : ids.map(i => P[i].name).join(ids.length === 2 ? ' & ' : ', ').replace(/, ([^,]*)$/, ' & $1');
 const num = n => n < 0 ? '−' + Math.abs(n) : String(n);
 const typical = pl => `${pl.icon} ${num(pl.hi)}°/${num(pl.lo)}°C`;
 let active = 'all';
@@ -698,19 +754,19 @@ const todayStr = ymd(new Date());
   const booked = DAYS.reduce((n, d) => n + (d.booked||[]).length, 0);
   const stops = new Set(); DAYS.forEach(d => (d.stops||[]).forEach(s => stops.add(typeof s === 'string' ? s : s.p)));
   $('#stats').innerHTML = [[DAYS.length,'days'],[3,'countries'],[stops.size,'stops'],[flights.size,'flights'],[booked,'bookings confirmed']]
-    .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+    .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${t(s)}</span></div>`).join('');
   const first = parseD(DAYS[0].d), last = parseD(DAYS[DAYS.length-1].d), now = parseD(todayStr);
   const msDay = 86400000;
   let html;
   if (now < first) {
     const n = Math.round((first - now) / msDay);
-    html = `<span class="big">${n} day${n===1?'':'s'} to go ✈️</span><span>First flight: Thu, Dec 17 at 6:15 AM from San Jose.</span>`;
+    html = `<span class="big">${tx(`${n} day${n===1?'':'s'} to go`, `还有 ${n} 天出发`)} ✈️</span><span>${t('First flight: Thu, Dec 17 at 6:15 AM from San Jose.')}</span>`;
   } else if (now > last) {
-    html = `<span class="big">That's a wrap. Welcome home! 🏡</span>`;
+    html = `<span class="big">${t("That's a wrap. Welcome home! 🏡")}</span>`;
   } else {
     const day = DAYS.find(d => d.d === todayStr);
-    html = `<span class="big">Today: ${day ? day.title : 'on the road'}</span>` + (day ? PEOPLE.map(p => {
-      const w = W(day, p.id); return `<span class="now">${avatar(p.id)} ${p.name}: <b>${placeLabel(w)}</b></span>`; }).join('') : '');
+    html = `<span class="big">${tx('Today: ', '今天：')}${t(day ? day.title : 'on the road')}</span>` + (day ? PEOPLE.map(p => {
+      const w = W(day, p.id); return `<span class="now">${avatar(p.id)} ${p.name}${tx(': ', '：')}<b>${placeLabel(w)}</b></span>`; }).join('') : '');
     $('#jumpToday').style.display = 'inline-flex';
   }
   $('#status').innerHTML = html;
@@ -722,14 +778,14 @@ const todayStr = ymd(new Date());
 (function bar(){
   const el = $('#peoplebar');
   const multi = `conic-gradient(${PEOPLE.map((p, i) => `${p.color} ${i*25}% ${(i+1)*25}%`).join(',')})`;
-  el.innerHTML = `<button class="pbtn all on" data-p="all" title="Everyone" aria-label="Show everyone" aria-pressed="true"><i style="background:${multi}"></i></button>` +
-    PEOPLE.map(p => `<button class="pbtn" data-p="${p.id}" title="${p.name}" aria-label="Show ${p.name}" aria-pressed="false">${avatar(p.id)}</button>`).join('') +
-    `<span class="plabel" id="plabel" aria-live="polite">Everyone</span>`;
+  el.innerHTML = `<button class="pbtn all on" data-p="all" title="${t('Everyone')}" aria-label="${t('Show everyone')}" aria-pressed="true"><i style="background:${multi}"></i></button>` +
+    PEOPLE.map(p => `<button class="pbtn" data-p="${p.id}" title="${p.name}" aria-label="${tx('Show ', '只看 ')}${p.name}" aria-pressed="false">${avatar(p.id)}</button>`).join('') +
+    `<span class="plabel" id="plabel" aria-live="polite">${t('Everyone')}</span>`;
   el.addEventListener('click', e => {
     const b = e.target.closest('.pbtn'); if (!b) return;
     active = b.dataset.p;
     el.querySelectorAll('.pbtn').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    $('#plabel').textContent = active === 'all' ? 'Everyone' : P[active].name;
+    $('#plabel').textContent = active === 'all' ? t('Everyone') : P[active].name;
     applyFilter();
   });
 })();
@@ -737,8 +793,8 @@ const startPart = (q => SEGMENTS[q] ? q : 'all')(new URLSearchParams(location.se
 let part = 'all';
 (function partbar(){
   const el = $('#partbar');
-  el.innerHTML = `<div class="segctl"><button class="sbtn all${startPart==='all'?' on':''}" data-s="all">All parts</button>` +
-    Object.entries(SEGMENTS).map(([n, S]) => `<button class="sbtn${startPart===n?' on':''}" data-s="${n}" title="${S.range}" style="--sc:${S.color}"><span class="n">${n}</span>${S.short}<span class="r">${S.range}</span></button>`).join('') + '</div>';
+  el.innerHTML = `<div class="segctl"><button class="sbtn all${startPart==='all'?' on':''}" data-s="all">${t('All parts')}</button>` +
+    Object.entries(SEGMENTS).map(([n, S]) => `<button class="sbtn${startPart===n?' on':''}" data-s="${n}" title="${t(S.range)}" style="--sc:${S.color}"><span class="n">${n}</span>${t(S.short)}<span class="r">${t(S.range)}</span></button>`).join('') + '</div>';
   el.addEventListener('click', e => { const b = e.target.closest('.sbtn'); if (b) setPart(b.dataset.s, true); });
 })();
 
@@ -748,12 +804,12 @@ let part = 'all';
 (function matrix(){
   let h = '<thead><tr><th></th>' + DAYS.map((d, i) => {
     const dt = parseD(d.d);
-    return `<th data-seg="${d.seg}" class="${d.d===todayStr?'today':''}">${dt.getDate()===1||i===0 ? `<span class="m">${MONTHS[dt.getMonth()]}</span>` : DAYS[i-1].seg!==d.seg ? `<span class="m ps">${MONTHS[dt.getMonth()]}</span>` : '<span class="m">&nbsp;</span>'}${DOW[dt.getDay()]}<span class="d">${dt.getDate()}</span></th>`;
+    return `<th data-seg="${d.seg}" class="${d.d===todayStr?'today':''}">${dt.getDate()===1||i===0 ? `<span class="m">${mon(dt)}</span>` : DAYS[i-1].seg!==d.seg ? `<span class="m ps">${mon(dt)}</span>` : '<span class="m">&nbsp;</span>'}${dow(dt)}<span class="d">${dt.getDate()}</span></th>`;
   }).join('') + '</tr></thead><tbody>';
   PEOPLE.forEach(p => {
     h += `<tr data-p="${p.id}"><th><div>${avatar(p.id)}${p.name}</div></th>` + DAYS.map(d => {
       const w = W(d, p.id), c = cellInfo(w);
-      return `<td data-seg="${d.seg}"><a class="cell ${c.cls}${w.unsure?' unsure':''}" href="#day-${d.d}" title="${p.name}, ${d.d}: ${placeLabel(w)}">${c.txt}</a></td>`;
+      return `<td data-seg="${d.seg}"><a class="cell ${c.cls}${w.unsure?' unsure':''}" href="#day-${d.d}" title="${p.name}${tx(', ', '，')}${d.d}${tx(': ', '：')}${placeLabel(w)}">${c.txt}</a></td>`;
     }).join('') + '</tr>';
   });
   $('#matrix').innerHTML = h + '</tbody>';
@@ -1117,8 +1173,8 @@ function sharonLook(ds){
   const fig = figure({g:'f', skin:'#f6d2b2', hair:'#21160f', ...L.fig})
     .replace(/^<svg viewBox="0 0 160 340" role="img" aria-label="[^"]*">/, '<svg x="66" y="50" width="108" height="230" viewBox="0 0 160 340">');
   return `<figure class="ootd" data-who="sharon">
-      <div class="pic"><svg viewBox="0 0 240 300" role="img" aria-label="Illustration of Sharon: ${L.cap}">${back}${fig}${front}</svg></div>
-      <figcaption><span class="ow">${avatar('sharon')}Sharon's look</span><span class="oc">${L.cap}</span></figcaption>
+      <div class="pic"><svg viewBox="0 0 240 300" role="img" aria-label="${tx('Illustration of Sharon: ', 'Sharon 的穿搭插画：')}${t(L.cap)}">${back}${fig}${front}</svg></div>
+      <figcaption><span class="ow">${avatar('sharon')}${t("Sharon's look")}</span><span class="oc">${t(L.cap)}</span></figcaption>
     </figure>`;
 }
 
@@ -1132,7 +1188,7 @@ function sharonLook(ds){
     if (d.seg !== seg) {
       if (seg) html += '</div>';
       seg = d.seg;
-      html += `<div class="seg" data-seg="${seg}" style="--sc:${S.color}"><span class="num">Part ${seg}</span><h3>${S.name}</h3><span class="who">${S.range} · ${S.who}</span></div><div class="days" data-seg="${seg}">`;
+      html += `<div class="seg" data-seg="${seg}" style="--sc:${S.color}"><span class="num">${tx(`Part ${seg}`, `第 ${seg} 段`)}</span><h3>${t(S.name)}</h3><span class="who">${t(S.range)} · ${t(S.who)}</span></div><div class="days" data-seg="${seg}">`;
     }
     const dt = parseD(d.d);
     // group people by where
@@ -1140,37 +1196,37 @@ function sharonLook(ds){
     PEOPLE.forEach(p => { const w = W(d, p.id); if ((!w.p && !w.with) || w.p === 'home') return;
       const k = placeLabel(w) + (w.unsure ? '?' : ''); (groups[k] = groups[k] || {ids:[], unsure:w.unsure}).ids.push(p.id); });
     const whereHtml = Object.entries(groups).map(([k, g]) =>
-      `<span class="grp${g.unsure?' unsure':''}">${faces(g.ids)}${k.replace(/\?$/, '')}${g.unsure?' <span class="faint">(confirm)</span>':''}</span>`).join('');
+      `<span class="grp${g.unsure?' unsure':''}">${faces(g.ids)}${k.replace(/\?$/, '')}${g.unsure?` <span class="faint">${tx('(confirm)', '（待确认）')}</span>`:''}</span>`).join('');
     const wx = d.wx ? PLACES[d.wx] : null;
     const flights = (d.flights||[]).map(([who, txt, unsure]) =>
-      `<div class="row">${faces(who)}<span>${txt}${unsure&&unsure.length?` <span class="faint">(${names(unsure)}: confirm)</span>`:''}</span></div>`).join('');
+      `<div class="row">${faces(who)}<span>${t(txt)}${unsure&&unsure.length?` <span class="faint">${tx(`(${names(unsure)}: confirm)`, `（${names(unsure)}：待确认）`)}</span>`:''}</span></div>`).join('');
     // "Shane & Sharon: Napier hotel · Chelsea: Auckland" -> one row per group, with faces
     const byName = Object.fromEntries(PEOPLE.map(p => [p.name, p.id]));
     const lines = txt => txt.split(' · ').map(part => {
       const m = part.match(/^([A-Z][a-z]+(?: & [A-Z][a-z]+)*): (.+)$/);
       const ids = m && m[1].split(' & ').map(n => byName[n]);
-      return ids && ids.every(Boolean) ? `<div class="row">${faces(ids)}<span>${m[2]}</span></div>` : `<div class="row"><span>${part}</span></div>`;
+      return ids && ids.every(Boolean) ? `<div class="row">${faces(ids)}<span>${t(m[2])}</span></div>` : `<div class="row"><span>${t(part)}</span></div>`;
     }).join('');
     const logistics = [
-      flights && `<div class="box"><div class="k">Flights</div>${flights}</div>`,
-      d.stay && `<div class="box"><div class="k">Stay</div>${lines(d.stay)}</div>`,
-      d.car && `<div class="box"><div class="k">Car</div>${lines(d.car)}</div>`,
+      flights && `<div class="box"><div class="k">${t('Flights')}</div>${flights}</div>`,
+      d.stay && `<div class="box"><div class="k">${t('Stay')}</div>${lines(d.stay)}</div>`,
+      d.car && `<div class="box"><div class="k">${t('Car')}</div>${lines(d.car)}</div>`,
     ].filter(Boolean).join('');
     html += `<div class="dayrow"><article class="day" id="day-${d.d}" data-who="${PEOPLE.filter(p => { const w = W(d,p.id); return (w.p && w.p !== 'home') || w.with; }).map(p=>p.id).join(' ')}" style="--sc:${S.color}">
-      <div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${MONTHS[dt.getMonth()]} ${dt.getFullYear()}</span><span class="type">${d.type}</span></div>
+      <div class="date"><span class="dow">${dow(dt)}</span><span class="dn">${dt.getDate()}</span><span class="mo">${tx(`${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`, `${dt.getFullYear()}年${dt.getMonth() + 1}月`)}</span><span class="type">${t(d.type)}</span></div>
       <div class="body">
-        <div class="top"><div><h4>${d.title}</h4></div>
-          ${wx ? `<div class="wx" id="wx-${d.d}">${wx.name.split(' (')[0]} · ${typical(wx)}<span class="src">typical for the season</span></div>` : ''}</div>
+        <div class="top"><div><h4>${t(d.title)}</h4></div>
+          ${wx ? `<div class="wx" id="wx-${d.d}">${t(wx.name).split(' (')[0]} · ${typical(wx)}<span class="src">${t('typical for the season')}</span></div>` : ''}</div>
         <div class="where">${whereHtml}</div>
         ${logistics ? `<div class="grid2">${logistics}</div>` : ''}
-        <ul class="acts">${d.acts.map(a => { const [t, x] = a.split('|'); return `<li><span class="t">${t}</span><span>${x}</span></li>`; }).join('')}</ul>
-        ${d.booked ? `<div class="chips">${d.booked.map(b => `<span class="pill ok">✓ ${b}</span>`).join('')}</div>` : ''}
-        ${(d.tips||[]).map(t => `<div class="tip">💡 ${t}</div>`).join('')}
+        <ul class="acts">${d.acts.map(a => { const [tt, x] = a.split('|'); return `<li><span class="t">${t(tt)}</span><span>${t(x)}</span></li>`; }).join('')}</ul>
+        ${d.booked ? `<div class="chips">${d.booked.map(b => `<span class="pill ok">✓ ${t(b)}</span>`).join('')}</div>` : ''}
+        ${(d.tips||[]).map(x => `<div class="tip">💡 ${t(x)}</div>`).join('')}
       </div></article>${sharonLook(d.d)}</div>`;
   });
   $('#days').innerHTML = html + '</div>';
   $('#jumpToday').addEventListener('click', () => { showDay(todayStr); const el = document.getElementById('day-' + todayStr); if (el) el.scrollIntoView(); });
-  const t = document.getElementById('day-' + todayStr); if (t) t.classList.add('today');
+  const td = document.getElementById('day-' + todayStr); if (td) td.classList.add('today');
 })();
 
 /* ============================================================
@@ -1187,13 +1243,13 @@ function sharonLook(ds){
         const ws = typeof s === 'string' ? PEOPLE.map(p => p.id).filter(pid => { const w = W(d,pid); return w.p && w.p!=='home' && w.p!=='air'; }) : s.who;
         ws.forEach(x => who.add(x)); });
     });
-    const fmt = s => { const t = parseD(s); return `${MONTHS[t.getMonth()]} ${t.getDate()}`; };
+    const fmt = s => md(parseD(s));
     const when = dates.length ? (dates.length === 1 ? fmt(dates[0]) : `${fmt(dates[0])} – ${fmt(dates[dates.length-1])}`) : '';
-    const list = (h, arr) => arr && arr.length ? `<h5>${h}</h5><ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+    const list = (h, arr) => arr && arr.length ? `<h5>${t(h)}</h5><ul>${arr.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : '';
     return `<div class="guide" data-who="${[...who].join(' ')}" data-seg="${[...segs].join(' ')}">
-      <div class="gh"><div><h3>${pl.name}</h3><div class="when">${when}</div></div><div class="gfaces">${[...who].map(avatar).join('')}</div></div>
-      <div class="clim"><span>${typical(pl)}</span>${pl.sunset?`<span>🌅 Sunset ${pl.sunset}</span>`:''}</div>
-      <div class="muted" style="font-size:.85rem">${pl.note}</div>
+      <div class="gh"><div><h3>${t(pl.name)}</h3><div class="when">${when}</div></div><div class="gfaces">${[...who].map(avatar).join('')}</div></div>
+      <div class="clim"><span>${typical(pl)}</span>${pl.sunset?`<span>🌅 ${tx('Sunset', '日落')} ${t(pl.sunset)}</span>`:''}</div>
+      <div class="muted" style="font-size:.85rem">${t(pl.note)}</div>
       ${list('Do', pl.todo)}${list('Eat & drink', pl.eat)}${list('Know', pl.know)}
     </div>`;
   }).join('');
@@ -1206,10 +1262,11 @@ function sharonLook(ds){
    ============================================================ */
 let map, layers = {}, routeLayer;
 (function initMap(){
-  if (!window.L) { $('#map').innerHTML = '<p style="padding:20px">Map unavailable offline.</p>'; return; }
-  map = L.map('map', {scrollWheelZoom:false, worldCopyJump:false});
+  if (!window.L) { $('#map').innerHTML = `<p style="padding:20px">${t('Map unavailable offline.')}</p>`; return; }
+  map = L.map('map', {scrollWheelZoom:false, worldCopyJump:false, zoomControl:false});
+  L.control.zoom({zoomInTitle:tx('Zoom in', '放大'), zoomOutTitle:tx('Zoom out', '缩小')}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom:18}).addTo(map);
+    attribution:`&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ${tx('contributors', '贡献者')}`, maxZoom:18}).addTo(map);
   const visits = {};
   DAYS.forEach(d => (d.stops||[]).forEach(s => {
     const id = typeof s === 'string' ? s : s.p;
@@ -1219,9 +1276,9 @@ let map, layers = {}, routeLayer;
   Object.entries(visits).forEach(([id, vs]) => {
     const pl = PLACES[id];
     const icon = L.divIcon({className:'', html:`<div class="pin">${pl.code}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
-    const fmt = s => { const t = parseD(s); return `${DOW[t.getDay()]} ${MONTHS[t.getMonth()]} ${t.getDate()}`; };
+    const fmt = s => { const d = parseD(s); return tx(`${dow(d)} ${md(d)}`, `${md(d)} ${dow(d)}`); };
     const rows = vs.map(v => `<div><a href="#day-${v.d}">${fmt(v.d)}</a> · ${names(v.who)}</div>`).join('');
-    layers[id] = L.marker([pl.lat, pl.lon], {icon}).addTo(map).bindPopup(`<b>${pl.name}</b>${pl.hi!==undefined?`<div class="muted">${typical(pl)}</div>`:''}${rows}`);
+    layers[id] = L.marker([pl.lat, pl.lon], {icon}).addTo(map).bindPopup(`<b>${t(pl.name)}</b>${pl.hi!==undefined?`<div class="muted">${typical(pl)}</div>`:''}${rows}`);
   });
   drawRoutes();
   zoom('all');
@@ -1290,10 +1347,14 @@ function setPart(s, scroll){
   if (part === 'all') nav.innerHTML = '';
   else {
     const btn = (k, txt) => { const S = SEGMENTS[k]; return `<button class="sbtn${S?'':' all'}" data-go="${k}" style="--sc:${S ? S.color : '#0f172a'}">${txt}</button>`; };
-    nav.innerHTML = (SEGMENTS[n-1] ? btn(n-1, `‹ Part ${n-1}: ${SEGMENTS[n-1].short}`) : '<span></span>') +
-                    (SEGMENTS[n+1] ? btn(n+1, `Part ${n+1}: ${SEGMENTS[n+1].short} ›`) : btn('all', 'See all parts ›'));
+    const lbl = k => `${tx(`Part ${k}: `, `第 ${k} 段：`)}${t(SEGMENTS[k].short)}`;
+    nav.innerHTML = (SEGMENTS[n-1] ? btn(n-1, `‹ ${lbl(n-1)}`) : '<span></span>') +
+                    (SEGMENTS[n+1] ? btn(n+1, `${lbl(n+1)} ›`) : btn('all', t('See all parts ›')));
   }
-  history.replaceState(null, '', part === 'all' ? location.pathname : `${location.pathname}?part=${part}`);
+  const q = new URLSearchParams(location.search);
+  if (part === 'all') q.delete('part'); else q.set('part', part);
+  const qs = q.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   fitMap();
   if (scroll) {
     const top = $('#itinerary').getBoundingClientRect().top + window.scrollY - document.querySelector('.people').offsetHeight;
@@ -1327,7 +1388,7 @@ if (startPart !== 'all') setPart(startPart);
         const hi = Math.round(dd.temperature_2m_max[i]), lo = Math.round(dd.temperature_2m_min[i]);
         const rain = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
         const el = document.getElementById('wx-' + ds); if (!el) return;
-        el.innerHTML = `${pl.name.split(' (')[0]} · ${codeIcon(codes[i])} ${num(hi)}°/${num(lo)}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">live forecast</span>`;
+        el.innerHTML = `${t(pl.name).split(' (')[0]} · ${codeIcon(codes[i])} ${num(hi)}°/${num(lo)}°C${rain!=null?` · 💧${rain}%`:''}<span class="src">${t('live forecast')}</span>`;
       });
     } catch (e) { /* keep typical values */ }
   }));
